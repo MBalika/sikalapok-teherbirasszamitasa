@@ -57,6 +57,7 @@ sub,sup{line-height:0}
 .chaptertabs button{background:transparent;border:none;padding:14px 16px;cursor:pointer;font-family:'Inter';font-size:0.92rem;color:var(--ink-mute);border-bottom:3px solid transparent;white-space:nowrap;transition:all 0.15s;font-weight:500;letter-spacing:0.01em}
 .chaptertabs button:hover{color:var(--steel-dk)}
 .chaptertabs button.active{color:var(--steel-dk);border-bottom-color:var(--rebar);font-weight:600}
+@media(min-width:1024px){#chTabs{gap:0}#chTabs button{padding-left:7px;padding-right:7px;font-size:.86rem}#chTabs .ch-num{margin-right:6px}}
 .chaptertabs .ch-num{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--concrete-lt);font-size:0.72rem;line-height:22px;text-align:center;margin-right:8px;color:var(--ink-mute);font-weight:600;font-variant-numeric:tabular-nums}
 .chaptertabs button.active .ch-num{background:var(--rebar);color:#fff}
 .subnav{background:#EEE7DC;border-bottom:1px solid var(--line);position:sticky;top:51px;z-index:40}
@@ -113,7 +114,7 @@ table.dt.mc th:first-child,table.dt.mc td:first-child{text-align:left}
 .foot a{color:var(--gold)}
 .chapter-page{display:none}
 .chapter-page.active{display:block}
-section.subsection{scroll-margin-top:120px;padding-top:8px}
+section.subsection{scroll-margin-top:0;padding-top:8px}
 section.subsection h2{margin-top:0}
 .inline-math{font-family:'JetBrains Mono';background:#F1EEE7;padding:1px 6px;border-radius:4px;font-size:0.92em;color:var(--steel-dk)}
 .step{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--steel);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:12px 18px;margin:12px 0;box-shadow:var(--shadow)}
@@ -467,6 +468,103 @@ main ul.fleft li{text-align:left}
   window.__boxTitles=run;
 })();
 </script>
+<style id="teszt-css">
+/* ===== Teszt és fogalomtár: rendező játék, igaz/hamis lista, fogalomtár ===== */
+#page-teszt{--tt-card2:#F6F1E9;--tt-line2:#EEE7DC;--tt-ink2:#4A3F33;--tt-ok:#3F7A3A;--tt-ok-s:#E5EFE1;--tt-bad:#B83A22;--tt-bad-s:#F9E4DC;--tt-done-s:#F8EDD3;--tt-n:#4F7A45;--tt-ns:#E7F0E3;--tt-c:#C0512A;--tt-cs:#F8E6DD;--tt-c1:#7C5A38;--tt-c2:#2E7D8A;--tt-c3:#C0512A;--tt-c4:#4F7A45;--tt-c5:#A57A1E;--tt-c6:#6B5B95}
+#page-teszt sub,#page-teszt sup{line-height:0}
+.srt{padding:18px 20px}
+.srt-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.srt-score{font:600 .84rem/1.4 'JetBrains Mono',Menlo,monospace;color:var(--tt-ink2)}
+.srt-score b{color:var(--ink)}
+.srt-sp{flex:1}
+.srt-pool{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:8px;min-height:58px;padding:14px;border:1.5px dashed var(--line-strong);border-radius:var(--radius);background:var(--tt-card2)}
+.srt-chip{max-width:100%;border:1.5px solid var(--line-strong);background:#fff;color:var(--ink);border-radius:999px;padding:8px 15px;font:600 .9rem/1.3 'Inter',system-ui,sans-serif;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:border-color .15s,background .15s,box-shadow .15s;text-align:center}
+.srt-chip:hover{border-color:var(--rebar)}
+.srt-chip.sel{border-color:var(--gold);background:var(--tt-done-s);box-shadow:0 0 0 3px var(--tt-done-s)}
+.srt-chip.drag{position:relative;z-index:30;cursor:grabbing;box-shadow:var(--shadow);transition:none}
+.srt-chip.placed{cursor:default;touch-action:auto}
+.srt-bin[data-k=n] .srt-chip.placed{border-color:#A9C2A1;background:var(--tt-ns)}
+.srt-bin[data-k=c] .srt-chip.placed{border-color:#E2AE98;background:var(--tt-cs)}
+.srt-chip.bad{animation:srtShake .35s}
+@keyframes srtShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.srt-bins{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.srt-bin{border:2px solid var(--line);border-radius:var(--radius);background:#fff;min-height:150px;padding:12px;transition:border-color .15s,background .15s}
+.srt-bin[data-k=n]{border-top:5px solid var(--tt-n)}
+.srt-bin[data-k=c]{border-top:5px solid var(--tt-c)}
+.srt-bin.armed{cursor:pointer;border-style:dashed}
+.srt-bin.hover,.srt-bin.armed:hover{background:var(--tt-card2)}
+.srt-bin-h{text-align:center;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--tt-line2)}
+.srt-bin-h b{display:block;font:600 1.25rem/1.2 'Fraunces',Georgia,serif}
+.srt-bin[data-k=n] .srt-bin-h b{color:var(--tt-n)}
+.srt-bin[data-k=c] .srt-bin-h b{color:var(--tt-c)}
+.srt-bin-h small{display:block;margin-top:2px;color:var(--ink-mute);font-size:.82rem}
+.srt-bin-l{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.srt-fb{margin-top:14px;padding:14px 18px;border-radius:var(--radius);background:var(--tt-card2);border:1px solid var(--line);text-align:center;font-size:.95rem;line-height:1.5;color:var(--tt-ink2)}
+.srt-fb b{display:block;color:var(--ink);font-size:1.02rem;margin-bottom:3px}
+.srt-fb[data-s=ok]{background:var(--tt-ok-s);border-color:#B5CDAE}
+.srt-fb[data-s=bad]{background:var(--tt-bad-s);border-color:#E7B4A4}
+.srt-fb[data-s=done]{background:var(--tt-done-s);border-color:#E4C98B}
+.tf2{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.tf2-list{display:contents}
+.tf2-item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:6px 14px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--line-strong);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow)}
+.tf2-item .n{font:700 .82rem 'JetBrains Mono',Menlo,monospace;color:var(--ink-mute)}
+.tf2-item p.s{margin:0;text-align:center;font-size:1rem;line-height:1.5;color:var(--ink)}
+.tf2-btns{display:flex;gap:6px}
+.tf2-btns button{border:1.5px solid var(--line-strong);background:#fff;color:var(--ink);border-radius:10px;padding:7px 15px;font:600 .9rem 'Inter',system-ui,sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
+.tf2-btns button:hover:not(:disabled){border-color:var(--rebar);background:var(--tt-card2)}
+.tf2-btns button:disabled{cursor:default;opacity:.5}
+.tf2-btns button.right{background:var(--tt-ok);border-color:var(--tt-ok);color:#fff;opacity:1}
+.tf2-btns button.wrong{background:var(--tt-bad);border-color:var(--tt-bad);color:#fff;opacity:1}
+.tf2-item.ok{border-left-color:var(--tt-ok)}
+.tf2-item.bad{border-left-color:var(--tt-bad)}
+.tf2-item p.e{grid-column:1 / -1;margin:4px 0 0;padding-top:10px;border-top:1px solid var(--tt-line2);text-align:center;font-size:.92rem;line-height:1.5;color:var(--tt-ink2)}
+.tf2-item p.e b{color:var(--ink)}
+.tf2-item.ok p.e b{color:var(--tt-ok)}
+.tf2-item.bad p.e b{color:var(--tt-bad)}
+.tf2-score{position:sticky;bottom:14px;z-index:5;align-self:center;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;justify-content:center;margin-top:12px;padding:9px 10px 9px 20px;border-radius:999px;background:var(--steel-dk);color:#F3ECE1;font-size:.9rem;box-shadow:var(--shadow)}
+.tf2-score b{color:var(--gold)}
+.tf2-score button{border:0;border-radius:999px;padding:7px 15px;background:var(--gold);color:#2A1D0C;font:700 .86rem 'Inter',system-ui,sans-serif;cursor:pointer}
+.gl{margin-top:14px}
+.gl-bar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.gl-in{flex:1;min-width:0;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line-strong);background:#fff;color:var(--ink);font:inherit;font-size:1rem}
+.gl-in:focus{outline:none;border-color:var(--rebar);box-shadow:0 0 0 3px rgba(192,81,42,.18)}
+.gl-cnt{font:600 .82rem 'JetBrains Mono',Menlo,monospace;color:var(--ink-mute);white-space:nowrap}
+.gl-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:16px}
+.gl-chips button{border:1.5px solid var(--line-strong);background:#fff;color:var(--tt-ink2);border-radius:999px;padding:6px 14px;font:600 .84rem 'Inter',system-ui,sans-serif;cursor:pointer}
+.gl-chips button:hover{border-color:var(--rebar)}
+.gl-chips button.on{background:var(--steel-dk);border-color:var(--steel-dk);color:#fff}
+.gl-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.gl-i{position:relative;display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-top:4px solid var(--tt-c1);border-radius:var(--radius);padding:30px 16px 14px;box-shadow:var(--shadow);text-align:center}
+.gl-i[data-t=t2]{border-top-color:var(--tt-c2)}.gl-i[data-t=t3]{border-top-color:var(--tt-c3)}.gl-i[data-t=t4]{border-top-color:var(--tt-c4)}.gl-i[data-t=t5]{border-top-color:var(--tt-c5)}.gl-i[data-t=t6]{border-top-color:var(--tt-c6)}
+.gl-tp{position:absolute;top:9px;left:0;right:0;font:700 .66rem/1 'JetBrains Mono',Menlo,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--tt-c1)}
+.gl-i[data-t=t2] .gl-tp{color:var(--tt-c2)}.gl-i[data-t=t3] .gl-tp{color:var(--tt-c3)}.gl-i[data-t=t4] .gl-tp{color:var(--tt-c4)}.gl-i[data-t=t5] .gl-tp{color:var(--tt-c5)}.gl-i[data-t=t6] .gl-tp{color:var(--tt-c6)}
+.gl-i dt{font:600 1.05rem/1.3 'Fraunces',Georgia,serif;color:var(--ink);margin-bottom:6px}
+.gl-i dd{margin:0;display:flex;flex-direction:column;flex:1}
+.gl-i dd p{margin:0 0 10px;font-size:.92rem;line-height:1.5;color:var(--tt-ink2);text-align:center!important;text-align-last:center}
+.tf2-item p.s,.tf2-item p.e{text-align-last:center}
+.gl-i dd a{margin-top:auto;font-weight:600;font-size:.86rem;color:var(--steel-dk);border:0}
+.gl-i dd a:hover{text-decoration:underline}
+.gl-none{grid-column:1 / -1;text-align:center;color:var(--ink-mute)}
+.gl-back{text-align:center;margin:26px 0 0}
+.gl-back a{font-weight:600;color:var(--steel-dk)}
+@media (max-width:900px){.gl-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .srt{padding:12px}
+  .srt-bins{gap:8px}
+  .srt-bin{padding:8px;min-height:120px}
+  .srt-bin-h b{font-size:1.05rem}
+  .srt-chip{padding:7px 11px;font-size:.84rem}
+  .gl-list{grid-template-columns:1fr}
+  .gl-bar{flex-direction:column;align-items:stretch;gap:6px}
+  .gl-cnt{text-align:center}
+  .tf2-item{grid-template-columns:28px minmax(0,1fr);padding:12px}
+  .tf2-btns{grid-column:1 / -1;justify-content:center}
+  .tf2-btns button{flex:1;max-width:170px}
+  .tf2-score{padding:6px 6px 6px 12px;font-size:.78rem;gap:3px 10px;align-self:stretch;margin-right:48px;border-radius:18px}
+  .tf2-score span{white-space:nowrap}
+  .tf2-score button{padding:6px 10px;font-size:.78rem;white-space:nowrap}
+}
+</style>
 <style id="boxtext-css">/* Szövegdobozok: cím és szöveg középen (2026-11-20); felsorolás, táblázat, űrlap balra marad */.callout.formula,.panel,.step,.step p,.kcap,.kchk,.kchk *{text-align:center!important;text-align-last:center}.kchk{justify-content:center;align-items:center}.panel li,.panel ol,.panel ul,.step li,.xcard li,.callout li{text-align-last:auto!important}</style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script><script defer src="/_vercel/insights/script.js"></script></head>
 <body>
 
@@ -500,20 +598,21 @@ main ul.fleft li{text-align:left}
     <div class="meta">
       <span><b>Tárgy</b> Alapozás BSc · BMEEOGMAT45</span>
     </div>
-    <div class="stats"><span><b>11</b> mintapélda</span><span><b>1</b> rétegzett kalkulátor 3D-modellel</span><span><b>EC7</b> · MSZ EN 1997-1</span></div>
-    <div class="cta"><a onclick="setChapter('menete')">A számítás menete</a><a class="ghost" onclick="setChapter('drenezes')">Drénezett vagy drénezetlen?</a><a class="ghost" onclick="setChapter('keplet')">A képlet tagjai</a><a class="ghost" onclick="setChapter('mintapeldak')">Mintapéldák</a><a class="ghost" onclick="setChapter('kalkulator')">Kalkulátor</a></div>
+    <div class="stats"><span><b>11</b> mintapélda</span><span><b>1</b> rétegzett kalkulátor 3D-modellel</span><span><b>40</b> igaz/hamis állítás · <b>54</b> fogalom</span><span><b>EC7</b> · MSZ EN 1997-1</span></div>
+    <div class="cta"><a onclick="setChapter('menete')">A számítás menete</a><a class="ghost" onclick="setChapter('drenezes')">Drénezett vagy drénezetlen?</a><a class="ghost" onclick="setChapter('keplet')">A képlet tagjai</a><a class="ghost" onclick="setChapter('mintapeldak')">Mintapéldák</a><a class="ghost" onclick="setChapter('kalkulator')">Kalkulátor</a><a class="ghost" onclick="setChapter('teszt')">Teszt és fogalomtár</a></div>
   </div>
 
   <section class="subsection" id="b-utmutato">
     <h2>Útmutató ehhez az anyaghoz</h2>
     <div class="panel">
-      <p>A felső sávban a&nbsp;<b>fő fejezetek</b> között válthatsz, az&nbsp;alattuk megjelenő almenüvel pedig az&nbsp;adott fejezet szakaszai között. A&nbsp;bevezetésen túl öt fejezet épül egymásra:</p>
+      <p>A felső sávban a&nbsp;<b>fő fejezetek</b> között válthatsz, az&nbsp;alattuk megjelenő almenüvel pedig az&nbsp;adott fejezet szakaszai között. A&nbsp;bevezetésen túl öt fejezet épül egymásra, a&nbsp;hatodik a&nbsp;tudás ellenőrzését segíti:</p>
       <ol style="padding-left:22px;line-height:1.9">
         <li><b>A számítás menete</b> — a&nbsp;tervezés menete, majd a&nbsp;síkalap talajtöréssel szembeni <b>teherbírásának</b> teljes képlete <b>drénezett</b> és&nbsp;<b>drénezetlen</b> esetre, a&nbsp;dolgozó keresztmetszet és&nbsp;a&nbsp;talajvíz kezelése, a&nbsp;megfelelőség igazolása, végül az&nbsp;<b>elcsúszás-vizsgálat</b> (drénezett és&nbsp;drénezetlen).</li>
         <li><b>Drénezett vagy drénezetlen?</b> — miért kell kétféleképpen számolni: a&nbsp;pórusvíznyomás szerepe, a&nbsp;gyors és&nbsp;a&nbsp;lassú terhelés közötti különbség egy interaktív, 3D-s <b>silófeltöltésen</b>, a&nbsp;két számítási eset összevetése és&nbsp;a&nbsp;transconai gabonasiló tanulsága.</li>
       <li><b>A képlet tagjai</b> — forgatható 3D modellek mutatják meg, mit fejez ki a&nbsp;képlet három tagja, az&nbsp;alaki, a&nbsp;teherferdeségi és&nbsp;az&nbsp;alapsík-dőlési tényező, a&nbsp;takarás súlya és&nbsp;az&nbsp;N tényezők.</li>
       <li><b>Mintapéldák</b> — a&nbsp;gyakorlati anyag alapján rekonstruált, lépésről-lépésre levezetett <b>11 példa</b>: drénezett és&nbsp;drénezetlen sáv- és&nbsp;pilléralap, központos és&nbsp;külpontos, függőleges és&nbsp;ferde teher, a&nbsp;talajvíz hatása és&nbsp;mélysége, a&nbsp;vízszintes erő irányának hatása, a&nbsp;szükséges alapszélesség, valamint az&nbsp;<b>elcsúszás-vizsgálat</b> (drénezett és&nbsp;drénezetlen) passzív földellenállással.</li>
         <li><b>Kalkulátor</b> — egy rétegzett, interaktív kalkulátor: tetszőleges számú talajréteg, sáv- vagy pilléralap, külpontos és vízszintes teher, talajvíz; a program egyszerre számítja a drénezett és a drénezetlen R<sub>d</sub> tervezési ellenállást és az elcsúszást, lépésről lépésre levezetve. A modell 3D-ben forgatható, a mintapéldák adatai egy kattintással betölthetők.</li>
+        <li><b>Teszt és fogalomtár</b> — rendező játék (nő vagy csökken a&nbsp;teherbírás?), <b>40 igaz/hamis állítás</b> magyarázattal és&nbsp;egy <b>54 fogalmas</b> fogalomtár kereséssel, témakörszűrővel és&nbsp;ugrással a&nbsp;fogalom helyére.</li>
       </ol>
     </div>
   </section>
@@ -1846,6 +1945,32 @@ main ul.fleft li{text-align:left}
   </section>
 </div>
 
+<!-- ===================== TESZT ÉS FOGALOMTÁR ===================== -->
+<div class="chapter-page" id="page-teszt" data-ch="teszt">
+
+  <h1>Teszt és fogalomtár</h1>
+  <p class="lead">Végigértél a&nbsp;síkalapok teherbírásszámításán – most ellenőrizd, mennyi maradt meg! Előbb tizenhárom változásról döntsd el, hogy növeli vagy csökkenti a&nbsp;teherbírást, aztán negyven állításról, hogy igaz-e; minden válasz után rövid magyarázatot kapsz. A&nbsp;végén a&nbsp;kereshető fogalomtár segít az&nbsp;ismétlésben.</p>
+
+  <section class="subsection" id="tt-rendezo">
+    <h2>1. Nő vagy csökken a&nbsp;teherbírás?</h2>
+    <p>Mindegyik változás szerepel valamelyik mintapéldában vagy a&nbsp;képlet egyik tagjában. Húzd a&nbsp;kártyákat a&nbsp;megfelelő dobozba, vagy koppints egy kártyára, majd a&nbsp;dobozra.</p>
+    <div class="panel srt" id="srtGame"></div>
+  </section>
+
+  <section class="subsection" id="tt-igazhamis">
+    <h2>2. Igaz vagy hamis?</h2>
+    <p>Negyven állítás a&nbsp;fejezetek sorrendjében, a&nbsp;számítás menetétől a&nbsp;mintapéldákig. Válaszolj mindegyikre – az&nbsp;eredményed az&nbsp;alsó sávban látszik.</p>
+    <div class="tf2" id="tf"></div>
+  </section>
+
+  <section class="subsection" id="tt-fogalomtar">
+    <h2>3. Fogalomtár</h2>
+    <p>A&nbsp;teherbírás-számítás 54 fogalma hat témakörben. Keress rá egy szóra vagy szűrj témakörre, és az&nbsp;„Ugrás a&nbsp;fejezethez” linkkel nézd meg a&nbsp;fogalom helyét az&nbsp;anyagban.</p>
+    <div class="gl" id="gloss"></div>
+    <p class="gl-back"><a href="#top">↑ Vissza az&nbsp;elejére</a></p>
+  </section>
+</div>
+
 <section class="subsection sorozat" id="sorozat">
 <style id="sorozat-css">/* a sorozat többi része – minden fejezet alján */.sorozat{margin-top:64px;padding-top:30px;border-top:1px solid var(--line)}.sorozat .kick{display:block;font-family:'JetBrains Mono',Menlo,monospace;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rebar);margin-bottom:4px}.sorozat h2{margin-top:0}.sorozat .lead{color:var(--ink-mute);font-size:1.02rem}.series{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.series a{display:block;text-align:center;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}.series a:hover{transform:translateY(-2px);border-color:var(--rebar)}.series a b{display:block;font-family:'Fraunces',Georgia,serif;font-size:1rem;margin-bottom:3px}.series a small{display:block;color:var(--ink-mute);font-size:.82rem;line-height:1.45}.series a.next{background:linear-gradient(135deg,var(--steel),var(--steel-dk));border-color:var(--steel-dk);color:#fff}.series a.next b{color:var(--gold)}.series a.next small{color:#EFE7DA}@media (max-width:900px){.series{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:520px){.series{grid-template-columns:minmax(0,1fr)}}</style>
   <span class="kick">A sorozat többi része</span>
@@ -1914,6 +2039,11 @@ const CHAPTERS = [
     {id:'kk-kalkulator', label:'Kalkulátor'},
     {id:'kk-megjegyzesek', label:'Számítási konvenciók'},
   ]},
+  {id:'teszt', label:'Teszt és fogalomtár', subsections:[
+    {id:'tt-rendezo', label:'1. Nő vagy csökken?'},
+    {id:'tt-igazhamis', label:'2. Igaz vagy hamis?'},
+    {id:'tt-fogalomtar', label:'3. Fogalomtár'},
+  ]},
 ];
 function setChapter(chId){
   document.querySelectorAll('.chapter-page').forEach(p=>p.classList.remove('active'));
@@ -1929,6 +2059,8 @@ function setChapter(chId){
       const a=document.createElement('a');
       a.textContent=s.label; a.dataset.target=s.id;
       a.addEventListener('click',()=>{
+        // azonnali ugrás és utánaigazítás (a később felépülő 3D-jelenetek és ábrák elmozdíthatják a célt)
+        if(typeof goSection==='function'){ goSection(s.id); return; }
         const el=document.getElementById(s.id);
         if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
       });
@@ -1939,6 +2071,7 @@ function setChapter(chId){
   }
   window.scrollTo({top:0,behavior:'instant'});
   history.replaceState(null,'','#'+chId);
+  if(typeof fitSticky==='function') fitSticky();
 }
 (function(){
   const tabs=document.getElementById('chTabs');
@@ -3495,8 +3628,10 @@ const KPL=(function(){
 })();
 
 /* ===================== INDÍTÁS ===================== */
-const initCh=(location.hash||'#bevezetes').slice(1);
-setChapter(CHAPTERS.find(c=>c.id===initCh)?initCh:'bevezetes');
+const initCh=decodeURIComponent((location.hash||'#bevezetes').slice(1));
+const initEl=!CHAPTERS.find(c=>c.id===initCh)&&document.getElementById(initCh), initPg=initEl&&initEl.closest('.chapter-page');
+setChapter(initPg?initPg.dataset.ch:(CHAPTERS.find(c=>c.id===initCh)?initCh:'bevezetes'));
+if(initPg) window.__initSub=initCh;
 KALK.build(document.getElementById('kalk-host'));
 function openPreset(k){ setChapter('kalkulator'); if(window.KALK&&KALK.redraw) KALK.redraw(); const p=document.getElementById('k-preset'); p.value=k; p.dispatchEvent(new Event('change')); }
 /* nyelvváltó (HU | EN): a választás megmarad, a másik nyelvű oldal ugyanabban a fejezetben, ugyanott nyílik meg */
@@ -3520,6 +3655,302 @@ function openPreset(k){ setChapter('kalkulator'); if(window.KALK&&KALK.redraw) K
 /* aktív alfejezet-jelölés görgetéskor */
 (function(){ if(!('IntersectionObserver' in window)) return; const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ document.querySelectorAll('#subNavInner a').forEach(x=>x.classList.toggle('active',x.dataset.target===e.target.id)); } }); },{rootMargin:'-120px 0px -70% 0px'}); document.querySelectorAll('section.subsection').forEach(x=>io.observe(x)); })();
 </script>
+<script>
+/* ===================== TESZT ÉS FOGALOMTÁR: rendező játék, 40 igaz/hamis állítás, fogalomtár ===================== */
+const SRT_ITEMS = [
+  { t: 'Szélesebb alaptest (nagyobb B)', k: 'n', e: 'Nő a dolgozó terület és a szélességi tag is – MP1-ben 1,1 m helyett 1,3 m-rel már megfelel.' },
+  { t: 'Mélyebb alapsík, vastagabb takarás', k: 'n', e: 'Nő a q′ = γ′·D geosztatikus nyomás, vele a mélységi tag (q′·N<sub>q</sub>).' },
+  { t: 'A talajvíz mélyebbre süllyed', k: 'n', e: 'Kisebb a felhajtóerő, nő a γ′ és a q′ – MP3 → MP4: 737 → 808 kN/m.' },
+  { t: 'Nagyobb belső súrlódási szög (φ)', k: 'n', e: 'Mindhárom N tényező φ-vel rohamosan nő – 30°-ról 40°-ra az N<sub>γ</sub> több mint ötszörösére.' },
+  { t: 'Nagyobb kohézió (c)', k: 'n', e: 'A kohéziós tag (c·N<sub>c</sub>) a kohézióval arányosan nő.' },
+  { t: 'Merevebb agyag: nagyobb c<sub>u</sub>', k: 'n', e: 'Drénezetlen esetben σ<sub>t</sub> = (2 + π)·c<sub>u</sub>·b<sub>c</sub>·s<sub>c</sub>·i<sub>c</sub> + q – a c<sub>u</sub>-val arányosan nő.' },
+  { t: 'Lassú, ütemezett feltöltés telített agyagon', k: 'n', e: 'A víz közben elszökik, a hatékony feszültség és vele a szilárdság nő – a transconai siló így állna.' },
+  { t: 'Ferde teher: vízszintes erő is hat', k: 'c', e: 'A teherferdeségi i tényezők 1-nél kisebbek, a törési mechanizmus kisebb és egyoldalú.' },
+  { t: 'Nagyobb külpontosság', k: 'c', e: 'Nő az e<sub>B</sub>, csökken a B′ dolgozó szélesség – MP3 → MP6: 737 → 641 kN/m.' },
+  { t: 'Dőlt alapsík', k: 'c', e: 'A b tényezők 1-nél kisebbek – MP7-ben 5°-os dőlésnél 737 → 672 kN/m.' },
+  { t: 'A talajvíz az alapsík fölé emelkedik', k: 'c', e: 'A törési zónában γ′ = γ<sub>sat</sub> − γ<sub>w</sub>, és a q′ is kisebb: a szélességi és a mélységi tag is csökken.' },
+  { t: 'A vízszintes erő megfordul, a két nyomaték összeadódik', k: 'c', e: 'A külpontosság 0,046 m-ről 0,176 m-re nő, a B′ csökken – MP5: 737 → 568 kN/m.' },
+  { t: 'Az alap melletti talajt elbontják', k: 'c', e: 'Kisebb a takarás, csökken a q′, vele a mélységi tag.' }
+];
+const TF_ITEMS = [
+  { s: 'A síkalap talajtöréssel szembeni ellenállását az EC7 a dolgozó keresztmetszet B′·L′ területére vetítve adja meg.', a: true, e: 'A képlet bal oldala R<sub>k</sub> / (B′·L′); központos tehernél B′ = B és L′ = L.' },
+  { s: 'Az N<sub>q</sub>, N<sub>c</sub> és N<sub>γ</sub> tényező a kohéziótól és a belső súrlódási szögtől is függ.', a: false, e: 'Mindhárom kizárólag a φ belső súrlódási szögtől függ, és φ növekedésével rohamosan nő.' },
+  { s: 'Sávalapnál (L ≫ B) mindhárom alaki tényező 1.', a: true, e: 'B′/L′ → 0, ezért s<sub>γ</sub> = s<sub>q</sub> = s<sub>c</sub> = 1.' },
+  { s: 'Tisztán függőleges tehernél is 1-nél kisebbek a teherferdeségi tényezők.', a: false, e: 'H<sub>k</sub> = 0 → f = 0 → i = 1; az i < 1 csak ferde tehernél lép fel.' },
+  { s: 'Drénezetlen esetben a víz felhajtóerejét a q geosztatikus nyomásban figyelembe vesszük.', a: false, e: 'Drénezetlen esetben teljes feszültségekkel számolunk: a q a teljes, γ<sub>sat</sub>-tal számolt nyomás, felhajtóerő nélkül.' },
+  { s: 'Drénezetlen esetben (φ<sub>u</sub> = 0) a teherbírási képletből a szélességi tag kiesik.', a: true, e: 'φ<sub>u</sub> = 0 → N<sub>γ</sub> = 0: σ<sub>t</sub> = (2 + π)·c<sub>u</sub>·b<sub>c</sub>·s<sub>c</sub>·i<sub>c</sub> + q.' },
+  { s: 'Külpontos tehernél a dolgozó szélesség B′ = B − 2·e<sub>B</sub>.', a: true, e: 'A dolgozó keresztmetszet középpontja egybeesik az eredő erő döféspontjával.' },
+  { s: 'Ha a talajvíz 1,0·B′ mélységben van az alapsík alatt, már nem befolyásolja a γ′ értékét.', a: false, e: '0,5·B′ és 1,5·B′ között lineáris az átmenet; a víz csak 1,5·B′-nél mélyebben hatástalan (γ′ = γ<sub>m</sub>).' },
+  { s: 'A tervezési teher V<sub>d</sub> = 1,35·G<sub>k</sub> + 1,5·Q<sub>k</sub>, és a G<sub>k</sub> az alaptest és a leterhelő talaj súlyát is tartalmazza.', a: true, e: 'A G<sub>k</sub>-ban a felszerkezet, az alaptest és a feltöltés önsúlya is benne van.' },
+  { s: 'Síkalapok talajtörésénél az ellenállási részleges tényező γ<sub>R</sub> = 1,1.', a: false, e: 'Talajtörésre γ<sub>R</sub> = 1,4; az 1,1 az elcsúszás γ<sub>R;h</sub> tényezője.' },
+  { s: 'Ha V<sub>d</sub> > R<sub>d</sub>, a gyakorlatban általában az alaptest szélesítése a praktikusabb megoldás.', a: true, e: 'A másik lehetőség az alapsík mélyítése (nő a q′), de rendszerint a szélesítés az egyszerűbb.' },
+  { s: 'Előregyártott alaptestnél a talp–talaj súrlódási szög δ<sub>k</sub> = φ′<sub>k</sub>.', a: false, e: 'Monolit alaptestnél δ<sub>k</sub> = φ′<sub>k</sub>, előregyártottnál ⅔·φ′<sub>k</sub>.' },
+  { s: 'Drénezetlen elcsúszásnál a talp-adhézióra az R<sub>d</sub> ≤ 0,4·V<sub>d</sub> korlát is vonatkozik.', a: true, e: 'A talp–talaj hézag (víz, levegő) miatt az adhézió nem lehet nagyobb a tervezési függőleges teher 40 %-ánál.' },
+  { s: 'Drénezett elcsúszásnál a talp alatti c′ kohéziót teljes értékkel beszámítjuk.', a: false, e: 'A talpon a c′ kohéziót a biztonság javára elhanyagoljuk: R<sub>d</sub> = V′<sub>k</sub>·tg δ<sub>k</sub> / γ<sub>R;h</sub>.' },
+  { s: 'A teljes passzív földellenállás csak nagy elmozdulásra mobilizálódik, ezért gyakran csak egy része vehető figyelembe.', a: true, e: 'Agyagban gyakran csak a fele–kétharmada; a homlokfal előtti talajt ráadásul el is távolíthatják.' },
+  { s: 'A nyírószilárdságot csak a hatékony feszültség adja: τ<sub>f</sub> = c′ + σ′·tg φ′.', a: true, e: 'Terzaghi elve: σ = σ′ + u; a pórusvíz nyomása nem ad nyírási ellenállást.' },
+  { s: 'Drénezetlen terhelésnél a pórusvíznyomás nem változik (Δu ≈ 0).', a: false, e: 'Ez a drénezett eset. Drénezetlenben a víz veszi át a többletet (Δu ≈ Δσ), a hatékony feszültség nem nő.' },
+  { s: 'A konszolidációhoz szükséges idő a drénezési úthossz négyzetével arányos.', a: true, e: 't ∝ H² / c<sub>v</sub>: homokban percek–órák, iszapban hetek–hónapok, agyagban évek–évtizedek.' },
+  { s: 'Kavicson és homokon a drénezetlen számítás a mértékadó.', a: false, e: 'Ezek olyan gyorsan vezetik el a vizet, hogy gyakorlatilag mindig drénezettek: csak a drénezett számítás kell (c′ = 0, φ′).' },
+  { s: 'Munkagödör kiemelésekor telített agyagban is a drénezetlen eset a mértékadó.', a: false, e: 'Tehermentesítésnél a hosszú távú, drénezett eset a mértékadó: a pórusvíznyomás idővel visszaáll, és a talaj gyengül.' },
+  { s: 'Telített agyagon terhelésnél általában a drénezetlen, rövid távú eset a mértékadó.', a: true, e: 'A teher felhordásakor a talaj a leggyengébb; ahogy a víz kiszivárog, a szilárdság nő.' },
+  { s: 'Drénezetlen esetben a sávalap fajlagos teherbírása (σ<sub>t</sub>) központos, függőleges tehernél nem függ az alapszélességtől.', a: true, e: 'φ<sub>u</sub> = 0, ezért nincs N<sub>γ</sub>-tag; a szélesség csak a teljes ellenállásban, az A′ = B′·L′ területen keresztül jelenik meg.' },
+  { s: 'A transconai gabonasilót évek alatt, lassan töltötték fel.', a: false, e: 'Egy hónap alatt majdnem tele hordták: a gyors feltöltés drénezetlen állapotot hozott létre, és a talaj kitört.' },
+  { s: 'A transconai siló egyetlen nap alatt mintegy 27°-ot dőlt, de maga a vasbeton siló szinte sértetlen maradt.', a: true, e: 'Később aláalapozással kiegyenesítették, és évtizedekig használták.' },
+  { s: 'A Prandtl-féle törési testben az aktív ék az alaptesttel együtt lefelé mozog, a passzív éket pedig kifelé-felfelé kinyomja.', a: true, e: 'Közöttük a radiális nyírási zóna (logaritmikus spirál) fordul el.' },
+  { s: 'A szélességi tag az alapsík feletti takarás súlyából adódik.', a: false, e: 'Az a mélységi tag (q′·N<sub>q</sub>); a szélességi tag a csúszólap feletti, kinyomott talajtest súlyából adódik.' },
+  { s: 'A kohéziós tag akkor is megvan, ha φ = 0.', a: true, e: 'A kohézió a csúszólap teljes hossza mentén, a súrlódástól függetlenül ellenáll (φ = 0-nál N<sub>c</sub> = 5,14).' },
+  { s: 'Négyzetes alapnál s<sub>γ</sub> > 1, mert a véglapokon többlet ellenállás ébred.', a: false, e: 'Az s<sub>q</sub> és az s<sub>c</sub> nagyobb 1-nél, de s<sub>γ</sub> < 1 (négyzetes alapnál 0,7): a térbeli törési test fajlagosan kisebb.' },
+  { s: 'Ferde tehernél a szélességi tag csökken a legjobban, mert az i<sub>γ</sub> kitevője m + 1.', a: true, e: 'i<sub>γ</sub> = (1 − f)<sup>m+1</sup>, i<sub>q</sub> = (1 − f)<sup>m</sup>: a kinyomott talajtest zsugorodik a legjobban.' },
+  { s: 'Az EC7 képlete külön d mélységi tényezővel számolja a takarás nyírószilárdságát.', a: false, e: 'A takarás nyírószilárdságát a biztonság javára elhanyagolja, csak a súlyát veszi: q′ = γ′·D – ezért nincs d tényező.' },
+  { s: '30°-ról 40°-ra az N<sub>γ</sub> több mint ötszörösére nő.', a: true, e: 'N<sub>γ</sub>(30°) = 20,09, N<sub>γ</sub>(40°) = 106,05 – ezért kell a φ-t gondosan meghatározni.' },
+  { s: 'φ = 0 esetén a csúszólap logaritmikus spirálja egyenessé válik.', a: false, e: 'Körré válik: r = r<sub>0</sub>·e<sup>θ·tg φ</sup>, és φ = 0-nál tg φ = 0.' },
+  { s: 'Dőlt alapsíknál a törés a magasabb él felé indul meg.', a: true, e: 'Ott a terep az alapsíkhoz képest „lejt”: a spirál csak π/2 − α szöget fordul, a mechanizmus kisebb.' },
+  { s: 'φ = 30°-nál az alapsík 15°-os dőlése csak kb. 10 %-kal csökkenti a teherbírást.', a: false, e: '5°-os dőlésnél kb. 10 %, 15°-nál már közel 30 % a csökkenés.' },
+  { s: 'MP1-ben az 1,1 m széles sávalap megfelel talajtörésre.', a: false, e: 'R<sub>d</sub> = 385 kN/m < V<sub>d</sub> = 433 kN/m – nem felel meg; 1,3 m-re szélesítve már igen (468 > 440 kN/m).' },
+  { s: 'MP4-ben a mélyebb talajvíz miatt nőtt a teherbírás az MP3-hoz képest.', a: true, e: '737 → 808 kN/m: kisebb felhajtóerő, nagyobb γ′ és q′.' },
+  { s: 'MP5-ben a vízszintes erő megfordítása nem változtat a külpontosságon.', a: false, e: 'A két nyomaték összeadódik: az e<sub>B</sub> 0,046 m-ről 0,176 m-re nő, a B′ csökken, és R<sub>d</sub> 737-ről 568 kN/m-re esik.' },
+  { s: 'MP8 pilléralapjánál az L oldal a mértékadó.', a: false, e: 'A B oldal a mértékadó, mert a vízszintes Q<sub>x</sub> azzal párhuzamos (i < 1); L irányban i = 1.' },
+  { s: 'MP9-ben a szükséges alapszélesség másodfokú egyenletből adódik.', a: true, e: 'A szélességi tag B′-vel arányos, és a területtel szorozva B′² lesz belőle: 0 = 0,5·γ′·N<sub>γ</sub>·(B′)² + q′·N<sub>q</sub>·B′ − R<sub>k</sub>.' },
+  { s: 'MP11-ben a talp-súrlódás és a teljes passzív földellenállás együtt elég a vízszintes teherre.', a: false, e: 'R<sub>d</sub> + R<sub>p;d</sub> = 267,2 kN < H<sub>d</sub> = 400,65 kN – nem felel meg; nagyobb alapszélesség vagy mélyebb beágyazás kell.' }
+];
+const GL_TOPICS = [['t1', 'Alapok, megfelelőség'], ['t2', 'Külpontosság, talajvíz'], ['t3', 'Elcsúszás'], ['t4', 'Drénezett vagy drénezetlen?'], ['t5', 'A képlet tagjai'], ['t6', 'Mintapéldák, kalkulátor']];
+const GLOSSARY = [
+  ['Talajtörés', 'Az alap alatti talaj nyírási tönkremenetele: amikor a teher eléri a teherbírást, az alap a csúszólap mentén kinyomott talajjal együtt megsüllyed, megdől.', 'me-2', 't1'],
+  ['Teherbírás', 'A síkalap talajtöréssel szembeni ellenállása; karakterisztikus értéke R<sub>k</sub>, tervezési értéke R<sub>d</sub>.', 'me-2', 't1'],
+  ['GEO határállapot', 'A talaj tönkremenetele vagy túlzott alakváltozása, amelyben a talaj szilárdsága a meghatározó; a teherbírás és az elcsúszás vizsgálata is ide tartozik.', 'me-4', 't1'],
+  ['Karakterisztikus ellenállás (R<sub>k</sub>)', 'A teherbírási képletből, a talaj karakterisztikus jellemzőivel számolt ellenállás: a dolgozó keresztmetszet területe szorozva a három tag összegével.', 'me-2', 't1'],
+  ['Tervezési ellenállás (R<sub>d</sub>)', 'A karakterisztikus ellenállás osztva az ellenállási részleges tényezővel: R<sub>d</sub> = R<sub>k</sub> / γ<sub>R</sub>.', 'me-4', 't1'],
+  ['Tervezési teher (V<sub>d</sub>)', 'A függőleges teher tervezési értéke: V<sub>d</sub> = γ<sub>G</sub>·G<sub>k</sub> + γ<sub>Q</sub>·Q<sub>k</sub>, ahol γ<sub>G</sub> = 1,35 és γ<sub>Q</sub> = 1,5; a G<sub>k</sub> az alaptest és a leterhelő talaj súlyát is tartalmazza.', 'me-4', 't1'],
+  ['Ellenállási tényező (γ<sub>R</sub>)', 'Az ellenállás részleges tényezője: síkalap talajtörésére γ<sub>R</sub> = 1,4, elcsúszásra γ<sub>R;h</sub> = 1,1.', 'me-4', 't1'],
+  ['Megfelelőség', 'A teherbírási határállapot teljesül, ha a tervezési teher nem nagyobb a tervezési ellenállásnál: V<sub>d</sub> ≤ R<sub>d</sub>.', 'me-4', 't1'],
+  ['Alapozási sík (alapsík)', 'Az alaptest alsó síkja, ezen adja át a terhet a talajnak; felvételét a teherbíró réteg, a talajvíz és a fagyhatár dönti el.', 'me-1', 't1'],
+  ['Sávalap', 'Fal alatti, hosszú alaptest (L ≫ B); 1 m hosszú szakaszra, kN/m-ben számolunk, az alaki tényezők 1-ek.', 'kt-2', 't1'],
+  ['Pilléralap', 'Pillér alatti, B × L méretű alaptest; a véges hossz miatt alaki tényezőkkel számolunk, és vízszintes tehernél mindkét irányt vizsgálni kell.', 'kt-2', 't1'],
+  ['Külpontosság (e<sub>B</sub>, e<sub>L</sub>)', 'Az eredő erő döféspontjának távolsága az alaptest közepétől; az alapsíkra felírt nyomatéki egyenletből: e<sub>B</sub> = |H<sub>k</sub>·h ∓ Q<sub>k</sub>·e<sub>q</sub>| / V<sub>k</sub>.', 'me-3', 't2'],
+  ['Dolgozó keresztmetszet (A′)', 'A csökkentett alapterület, amelynek középpontja az eredő erő döféspontja: A′ = B′·L′. A teherbírást erre számoljuk.', 'me-3', 't2'],
+  ['Dolgozó szélesség (B′)', 'B′ = B − 2·e<sub>B</sub> (és L′ = L − 2·e<sub>L</sub>); az alaki tényezőkben B′ a kisebbik hatékony oldal.', 'me-3', 't2'],
+  ['B/3 határ', 'Ha e<sub>B</sub> > B/3 (vagy e<sub>L</sub> > L/3), a dolgozó keresztmetszet modellje már nem érvényes – az alaptest méretét vagy a terhek elrendezését módosítani kell.', 'kk-megjegyzesek', 't2'],
+  ['Hatékony térfogatsúly (γ′)', 'A szélességi tag térfogatsúlya: ha a víz a törési zónában van, γ<sub>sat</sub> − γ<sub>w</sub>; ha mélyen, a nedves γ; közte lineáris átmenet.', 'me-3', 't2'],
+  ['Talajvíz mélysége (t<sub>wd</sub>)', 'A talajvíz alapsík alatti mélysége; a t<sub>wd</sub>/B′ arány dönti el a γ′-t (≤ 0,5: víz alatti, ≥ 1,5: nedves). Negatív, ha a víz az alapsík fölött van.', 'me-3', 't2'],
+  ['Törési zóna', 'Az alap alatti talajtömb, amelyben a törési mechanizmus kialakul; nagyjából B′ mélységig terjed, ezért az itt lévő talajvíz csökkenti a teherbírást.', 'me-3', 't2'],
+  ['Mértékadó talajvízszint (MTV)', 'A számításban figyelembe vett talajvízszint; minél magasabb, annál kisebb a γ′ és a q′, és vele a teherbírás (MP3 ↔ MP4).', 's-mp4', 't2'],
+  ['Elcsúszás', 'Az alaptest vízszintes elmozdulása az alapsík mentén; vizsgálni kell, ha a terhelésnek vízszintes összetevője van. Feltétel: H<sub>d</sub> ≤ R<sub>d</sub> + R<sub>p;d</sub>.', 'me-5', 't3'],
+  ['Vízszintes tervezési teher (H<sub>d</sub>)', 'Az alapsíkon működő vízszintes teher tervezési értéke; az alaptestre ható aktív földnyomást is tartalmazza.', 'me-5', 't3'],
+  ['Talp-súrlódás', 'Drénezett elcsúszási ellenállás: R<sub>d</sub> = V′<sub>k</sub>·tg δ<sub>k</sub> / γ<sub>R;h</sub>; csak a biztosan egyidejű függőleges teher vehető bele, a c′-t elhanyagoljuk.', 'me-5', 't3'],
+  ['Talp–talaj súrlódási szög (δ<sub>k</sub>)', 'Monolit alaptestnél δ<sub>k</sub> = φ′<sub>k</sub>, előregyártottnál δ<sub>k</sub> = ⅔·φ′<sub>k</sub>.', 'me-5', 't3'],
+  ['Talp-adhézió', 'Drénezetlen elcsúszási ellenállás: R<sub>d</sub> = A<sub>c</sub>·c<sub>u;k</sub> / γ<sub>R;h</sub>, legfeljebb 0,4·V<sub>d</sub> a talp–talaj hézag miatt.', 'me-5', 't3'],
+  ['Passzív földellenállás (R<sub>p;d</sub>)', 'Az alaptest homlokfelülete előtti talaj ellenállása, K<sub>p</sub> = tg²(45° + φ/2); csak nagy elmozdulásra mobilizálódik teljesen, és a talaj el is tűnhet – óvatosan vehető figyelembe.', 'me-5', 't3'],
+  ['Nyugalmi földnyomás (K<sub>0</sub>)', 'Elmozdulás nélküli földnyomás, K<sub>0</sub> = 1 − sin φ; az elcsúszásnál a biztonság javára a passzív helyett ezzel is számolhatunk (MP10).', 's-mp10', 't3'],
+  ['Aktív földnyomás (K<sub>a</sub>)', 'Az alaptestet toló földnyomás, K<sub>a</sub> = tg²(45° − φ/2); a tervezési értéke a vízszintes teherhez adódik.', 'me-5', 't3'],
+  ['Hatékony feszültség (σ′)', 'A szemcseváz által viselt feszültség: σ′ = σ − u (Terzaghi). A nyírószilárdságot csak ez adja.', 'dr-1', 't4'],
+  ['Pórusvíznyomás (u)', 'A pórusokban lévő víz nyomása; gyors terhelésnél a többletet a víz veszi át (Δu ≈ Δσ), és csak lassan szivárog el.', 'dr-1', 't4'],
+  ['Drénezett eset', 'Lassú terhelés vagy jó vízáteresztő talaj: a víz elszökik (Δu ≈ 0); számítás c′, φ′, γ′ és q′ hatékony értékekkel.', 'dr-1', 't4'],
+  ['Drénezetlen eset', 'Gyors terhelés telített kötött talajon: a víz bent reked, a szilárdság nem nő; számítás teljes feszültségekkel, c<sub>u</sub>-val (φ<sub>u</sub> = 0).', 'dr-1', 't4'],
+  ['Drénezetlen nyírószilárdság (c<sub>u</sub>)', 'A telített kötött talaj nyírószilárdsága drénezetlen állapotban, laborból vagy szondázásból – a drénezetlen teherbírás egyetlen talajparamétere.', 'dr-3', 't4'],
+  ['Hatékony nyírószilárdsági jellemzők (c′, φ′)', 'A hatékony feszültségekre vonatkozó kohézió és belső súrlódási szög; a drénezett számítás paraméterei.', 'dr-3', 't4'],
+  ['Teljes feszültség', 'A szemcseváz és a pórusvíz együttes feszültsége; drénezetlen esetben ezzel számolunk, a q-t γ<sub>sat</sub>-tal, felhajtóerő nélkül.', 'dr-3', 't4'],
+  ['Konszolidáció', 'A pórusvíznyomás-többlet lassú elszivárgása, és vele a hatékony feszültség növekedése; ideje t ∝ H² / c<sub>v</sub>, agyagban évek–évtizedek.', 'dr-1', 't4'],
+  ['Tehermentesítés', 'A talaj terhének csökkentése (munkagödör, bevágás); itt a hosszú távú, drénezett eset a mértékadó, mert a pórusvíznyomás idővel visszaáll.', 'dr-1', 't4'],
+  ['Transconai gabonasiló', 'Kanadai siló, amely 1913-ban a gyors feltöltés miatti drénezetlen talajtörés következtében egy nap alatt mintegy 27°-ot dőlt – a φ<sub>u</sub> = 0 számítás klasszikus igazolása.', 'dr-4', 't4'],
+  ['Mértékadó eset', 'A drénezett és a drénezetlen számítás közül a kisebb ellenállást adó; a kalkulátor mindkettőt kiszámolja, és a kisebbet veszi.', 'dr-3', 't4'],
+  ['Prandtl-féle törési test', 'Talajtöréskor kialakuló mechanizmus: aktív ék, radiális nyírási zóna (logaritmikus spirál) és passzív ék.', 'kt-1', 't5'],
+  ['Aktív ék', 'Az alaptest alatti, vele együtt lefelé mozgó talajék; oldalai 45° + φ/2 szöget zárnak be az alapsíkkal.', 'kt-1', 't5'],
+  ['Radiális nyírási zóna', 'Az aktív és a passzív ék közötti, logaritmikus spirállal határolt zóna (r = r<sub>0</sub>·e<sup>θ·tg φ</sup>); φ = 0-nál körív.', 'kt-1', 't5'],
+  ['Passzív ék', 'A kifelé-felfelé kinyomott talajék (45° − φ/2); a felette lévő takarást is fel kell emelnie.', 'kt-1', 't5'],
+  ['Szélességi tag', '0,5·B′·γ′·N<sub>γ</sub>·s<sub>γ</sub>·i<sub>γ</sub>·b<sub>γ</sub> – a kinyomott talajtest súlyából adódik, az alapszélességgel arányos.', 'kt-1', 't5'],
+  ['Mélységi tag', 'q′·N<sub>q</sub>·s<sub>q</sub>·i<sub>q</sub>·b<sub>q</sub> – az alapsík feletti takarás súlyából adódik, az alapozási mélységgel nő.', 'kt-4', 't5'],
+  ['Kohéziós tag', 'c·N<sub>c</sub>·s<sub>c</sub>·i<sub>c</sub>·b<sub>c</sub> – a csúszólap mentén működő kohézióból adódik; φ = 0 esetén is megvan.', 'kt-1', 't5'],
+  ['Takarás (q′)', 'Az alapsík feletti talaj; súlya q′ = γ′·D geosztatikus nyomásként hat a passzív ékre. A nyírószilárdságát az EC7 a biztonság javára elhanyagolja.', 'kt-4', 't5'],
+  ['Teherbírási tényezők (N<sub>q</sub>, N<sub>c</sub>, N<sub>γ</sub>)', 'Kizárólag φ-től függő szorzók, φ-vel exponenciálisan nőnek: N<sub>q</sub> = e<sup>π·tg φ</sup>·tg²(45° + φ/2), N<sub>c</sub> = (N<sub>q</sub> − 1)·ctg φ, N<sub>γ</sub> = 2·(N<sub>q</sub> − 1)·tg φ.', 'kt-5', 't5'],
+  ['Alaki tényezők (s)', 'A pilléralap térbeli törési testét veszik figyelembe a B′/L′ aránnyal: s<sub>q</sub>, s<sub>c</sub> > 1, s<sub>γ</sub> < 1; sávalapnál mind 1.', 'kt-2', 't5'],
+  ['Teherferdeségi tényezők (i)', 'Ferde tehernél 1-nél kisebbek: i<sub>γ</sub> = (1 − f)<sup>m+1</sup>, i<sub>q</sub> = (1 − f)<sup>m</sup>; függőleges tehernél 1.', 'kt-3', 't5'],
+  ['Teherferdeségi kitevő (m)', 'Az i tényezők kitevője: sávalapnál 2, négyzetes pilléralapnál 1,5; a vízszintes erő irányától és a B′/L′ aránytól függ.', 'me-2', 't5'],
+  ['Alapsík-dőlési tényezők (b)', 'Dőlt alapsíknál 1-nél kisebbek: b<sub>q</sub> = b<sub>γ</sub> = (1 − α·tg φ)², α radiánban; vízszintes alapsíknál 1.', 'kt-6', 't5'],
+  ['Kihasználtság', 'A teher és az ellenállás aránya (V<sub>d</sub> / R<sub>d</sub>); 100 % felett az alap nem felel meg. A kalkulátor minden ellenőrzésnél sávként mutatja.', 'kk-megjegyzesek', 't6'],
+  ['Szükséges alapszélesség', 'Az a B, amelynél éppen V<sub>d</sub> = R<sub>d</sub>; drénezett esetben B′-re másodfokú egyenletből adódik, utána felfelé kerekítünk (MP9).', 's-mp9', 't6'],
+  ['Mértékadó oldal (pilléralap)', 'Pilléralapnál mindkét irányt vizsgálni kell; az az oldal a mértékadó, amellyel a vízszintes erő párhuzamos, mert ott i < 1 (MP8).', 's-mp8', 't6']
+];
+/* gyakori közös segédek */
+const ttEl = (tag, cls, parent, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; };
+const ttShuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- rendező játék: nő vagy csökken a teherbírás? ---------- */
+(function sorter() {
+  const host = document.getElementById('srtGame'); if (!host) return;
+  const ITEMS = SRT_ITEMS;
+  const bar = ttEl('div', 'srt-bar', host);
+  const score = ttEl('span', 'srt-score', bar);
+  ttEl('span', 'srt-sp', bar);
+  const bSol = ttEl('button', 'kbtn', bar, 'Megoldás'); bSol.type = 'button';
+  const bRe = ttEl('button', 'kbtn', bar, 'Újrakezdés'); bRe.type = 'button';
+  const pool = ttEl('div', 'srt-pool', host); pool.setAttribute('aria-label', 'Besorolásra váró változások');
+  const bins = ttEl('div', 'srt-bins', host);
+  const bin = (k, t, sub) => { const b = ttEl('div', 'srt-bin', bins); b.setAttribute('role', 'button'); b.tabIndex = 0; b.dataset.k = k; ttEl('div', 'srt-bin-h', b, `<b>${t}</b><small>${sub}</small>`); ttEl('div', 'srt-bin-l', b); return b; };
+  const binN = bin('n', 'Nő a teherbírás', 'nagyobb R<sub>d</sub>'), binC = bin('c', 'Csökken a teherbírás', 'kisebb R<sub>d</sub>');
+  const fb = ttEl('div', 'srt-fb', host); fb.setAttribute('aria-live', 'polite');
+  let st, sel = null;
+  const upd = () => { score.innerHTML = `Besorolva: <b>${st.done}/${ITEMS.length}</b> · elsőre jó: <b>${st.first}</b>`; };
+  const select = (i) => { sel = i; pool.querySelectorAll('.srt-chip').forEach(c => c.classList.toggle('sel', +c.dataset.i === i)); [binN, binC].forEach(b => b.classList.toggle('armed', i !== null)); };
+  const binAt = (x, y) => [binN, binC].find(b => { const r = b.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }) || null;
+  function place(i, k, quiet) {
+    const it = ITEMS[i], c = host.querySelector(`.srt-chip[data-i="${i}"]`); if (!c || c.classList.contains('placed')) return;
+    if (it.k === k) {
+      if (!st.tried.has(i) && !quiet) st.first++;
+      st.done++; c.classList.remove('sel'); c.classList.add('placed');
+      (k === 'n' ? binN : binC).querySelector('.srt-bin-l').appendChild(c);
+      if (!quiet) { fb.dataset.s = 'ok'; fb.innerHTML = `<b>✓ ${it.t}</b>${it.e}`; }
+    } else {
+      st.tried.add(i); c.classList.remove('bad'); void c.offsetWidth; c.classList.add('bad');
+      fb.dataset.s = 'bad'; fb.innerHTML = `<b>✗ Nem egészen – ${it.t}</b>${it.e}`;
+    }
+    select(null); upd();
+    if (st.done === ITEMS.length && !quiet) { fb.dataset.s = 'done'; fb.innerHTML = `<b>Kész!</b>Mind a ${ITEMS.length} változást besoroltad, ebből ${st.first} elsőre sikerült.`; }
+  }
+  function chip(i) {
+    const c = ttEl('button', 'srt-chip', null, ITEMS[i].t); c.type = 'button'; c.dataset.i = i;
+    let drag = null;
+    c.addEventListener('pointerdown', (e) => { if (c.classList.contains('placed')) return; drag = { x: e.clientX, y: e.clientY, on: false }; try { c.setPointerCapture(e.pointerId); } catch (x) {} });
+    c.addEventListener('pointermove', (e) => {
+      if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.on && Math.hypot(dx, dy) > 6) { drag.on = true; c.classList.add('drag'); select(null); }
+      if (drag.on) { c.style.transform = `translate(${dx}px, ${dy}px)`; const b = binAt(e.clientX, e.clientY); [binN, binC].forEach(x => x.classList.toggle('hover', x === b)); }
+    });
+    c.addEventListener('pointerup', (e) => {
+      if (!drag) return; const was = drag.on; drag = null; c.classList.remove('drag'); c.style.transform = ''; [binN, binC].forEach(x => x.classList.remove('hover'));
+      if (c.classList.contains('placed')) return;
+      if (was) { const b = binAt(e.clientX, e.clientY); if (b) place(i, b.dataset.k); } else select(sel === i ? null : i);
+    });
+    c.addEventListener('pointercancel', () => { drag = null; c.classList.remove('drag'); c.style.transform = ''; });
+    c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!c.classList.contains('placed')) select(sel === i ? null : i); } });
+    return c;
+  }
+  [binN, binC].forEach(b => {
+    const go = () => { if (sel !== null) place(sel, b.dataset.k); };
+    b.addEventListener('click', go);
+    b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  function reset() {
+    st = { first: 0, done: 0, tried: new Set() }; sel = null;
+    pool.innerHTML = ''; [binN, binC].forEach(b => { b.querySelector('.srt-bin-l').innerHTML = ''; b.classList.remove('armed'); });
+    ttShuffle(ITEMS.map((x, i) => i)).forEach(i => pool.appendChild(chip(i)));
+    fb.dataset.s = ''; fb.innerHTML = '<b>Kezdd el!</b>Húzd a kártyákat a megfelelő dobozba – vagy koppints egy kártyára, majd a dobozra.';
+    upd();
+  }
+  bRe.addEventListener('click', reset);
+  bSol.addEventListener('click', () => {
+    ITEMS.forEach((it, i) => place(i, it.k, true));
+    fb.dataset.s = 'done'; fb.innerHTML = '<b>Megoldás</b>Minden változás a helyére került. Az Újrakezdés gombbal újra próbálhatod.';
+  });
+  reset();
+})();
+
+/* ---------- 40 igaz/hamis állítás egy listában, ragadós eredménysávval ---------- */
+(function tfList() {
+  const host = document.getElementById('tf'); if (!host) return;
+  const list = ttEl('div', 'tf2-list', host);
+  const score = ttEl('div', 'tf2-score', host);
+  let ans;
+  const upd = () => {
+    const done = ans.filter(a => a !== null).length, ok = ans.filter(a => a === true).length;
+    const verdict = done < TF_ITEMS.length ? '' : ok >= TF_ITEMS.length * 0.9 ? 'Kiváló!' : ok >= TF_ITEMS.length * 0.7 ? 'Jó eredmény!' : 'Érdemes ismételni.';
+    score.innerHTML = `<span>Megválaszolva: <b>${done}/${TF_ITEMS.length}</b></span><span>Helyes: <b>${ok}</b></span>` + (verdict ? `<span>${verdict}</span>` : '');
+    const rb = ttEl('button', null, score, 'Újrakezdés'); rb.type = 'button'; rb.addEventListener('click', build);
+  };
+  function build() {
+    ans = TF_ITEMS.map(() => null); list.innerHTML = '';
+    TF_ITEMS.forEach((it, k) => {
+      const row = ttEl('div', 'tf2-item', list);
+      ttEl('span', 'n', row, String(k + 1).padStart(2, '0'));
+      ttEl('p', 's', row, it.s);
+      const btns = ttEl('span', 'tf2-btns', row);
+      const e = ttEl('p', 'e', row); e.hidden = true;
+      const pick = (val, b) => {
+        if (ans[k] !== null) return;
+        ans[k] = val === it.a; b.classList.add(ans[k] ? 'right' : 'wrong'); btns.querySelectorAll('button').forEach(x => x.disabled = true);
+        row.classList.add(ans[k] ? 'ok' : 'bad');
+        e.innerHTML = `<b>${it.a ? 'Igaz.' : 'Hamis.'}</b> ${it.e}`; e.hidden = false; upd();
+      };
+      const bt = ttEl('button', null, btns, 'Igaz'), bf = ttEl('button', null, btns, 'Hamis'); bt.type = bf.type = 'button';
+      bt.addEventListener('click', () => pick(true, bt)); bf.addEventListener('click', () => pick(false, bf));
+    });
+    upd();
+  }
+  build();
+})();
+
+/* ---------- fogalomtár: keresés, szűrés témakörre, ugrás a fejezethez ---------- */
+(function glossary() {
+  const host = document.getElementById('gloss'); if (!host) return;
+  const norm = (x) => x.replace(/<[^>]+>/g, '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const TN = Object.fromEntries(GL_TOPICS);
+  const barEl = ttEl('div', 'gl-bar', host);
+  const inp = ttEl('input', 'gl-in', barEl); inp.type = 'search'; inp.placeholder = 'Keresés a fogalmak között… (pl. dolgozó, cu, elcsúszás)'; inp.setAttribute('aria-label', 'Keresés a fogalomtárban');
+  const cnt = ttEl('span', 'gl-cnt', barEl);
+  const chips = ttEl('div', 'gl-chips', host); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Szűrés témakörre');
+  const list = ttEl('dl', 'gl-list', host);
+  let topic = 'all';
+  const chip = (k, t) => { const b = ttEl('button', k === topic ? 'on' : '', chips, t); b.type = 'button'; b.addEventListener('click', () => { topic = k; chips.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); render(); }); };
+  chip('all', 'Mind'); GL_TOPICS.forEach(([k, t]) => chip(k, t));
+  function render() {
+    const q = norm(inp.value.trim()); list.innerHTML = ''; let n = 0;
+    for (const [term, def, go, tp] of GLOSSARY) {
+      if (topic !== 'all' && tp !== topic) continue;
+      if (q && !norm(term + ' ' + def).includes(q)) continue;
+      n++;
+      const it = ttEl('div', 'gl-i', list); it.dataset.t = tp;
+      ttEl('span', 'gl-tp', it, TN[tp]);
+      ttEl('dt', null, it, term);
+      const dd = ttEl('dd', null, it); ttEl('p', null, dd, def);
+      const a = ttEl('a', null, dd, 'Ugrás a fejezethez →'); a.href = '#' + go;
+    }
+    cnt.textContent = `${n} / ${GLOSSARY.length} fogalom`;
+    if (!n) ttEl('p', 'gl-none', list, 'Nincs találat – próbálj rövidebb szórészletet.');
+  }
+  inp.addEventListener('input', render);
+  render();
+})();
+
+/* ---------- ragadós sávok és oldalon belüli ugrások ---------- */
+// az alfejezet-sáv a fejezetfülek alá kerül, a görgetési margó a kettő alá (így a cél nem csúszik a sávok mögé)
+function fitSticky() {
+  const t = document.querySelector('.chaptertabs'), s = document.getElementById('subNav'); if (!t || !s) return;
+  const th = t.offsetHeight; s.style.top = (th - 1) + 'px';
+  // az aktív fül a vízszintesen görgethető fülsorban is látszódjon
+  const w = document.getElementById('chTabs'), ab = w && w.querySelector('button.active');
+  if (ab && w.scrollWidth > w.clientWidth) { const wr = w.getBoundingClientRect(), br = ab.getBoundingClientRect(); if (br.left < wr.left) w.scrollLeft -= wr.left - br.left + 24; else if (br.right > wr.right) w.scrollLeft += br.right - wr.right + 24; }
+  const sh = s.style.display === 'none' ? 0 : s.offsetHeight;
+  document.documentElement.style.scrollPaddingTop = (th + sh + 8) + 'px';
+}
+// egy alfejezetre (vagy bármely azonosítóra) ugrás: előbb a fejezetet nyitja meg, aztán odagörget, és 3,3 s-ig
+// utánaigazít, ha a később felépülő tartalom (3D, ábrák) elmozdítja a célt; a felhasználó mozdulata leállítja
+function goSection(id) {
+  const t = document.getElementById(id); if (!t) return false;
+  const pg = t.closest('.chapter-page');
+  if (pg && !pg.classList.contains('active')) setChapter(pg.dataset.ch);
+  fitSticky();
+  const want = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const go = () => t.scrollIntoView({ block: 'start', behavior: 'instant' });
+  go(); requestAnimationFrame(go);
+  let user = false; const stop = () => { user = true; };
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(ev => addEventListener(ev, stop, { once: true, passive: true, capture: true }));
+  [250, 700, 1400, 2200, 3300].forEach(ms => setTimeout(() => { if (user) return; if (Math.abs(t.getBoundingClientRect().top - want()) > 24) go(); }, ms));
+  try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  return true;
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id === 'top') { e.preventDefault(); setChapter('bevezetes'); return; }
+  if (CHAPTERS.find(c => c.id === id)) { e.preventDefault(); setChapter(id); return; }
+  if (document.getElementById(id)) { e.preventDefault(); goSection(id); }
+});
+fitSticky();
+addEventListener('resize', fitSticky);
+addEventListener('load', fitSticky);
+// más oldalról alfejezet-horgonnyal érkezve (pl. #kt-5) – frissítéskor a helyreállítás (keep-pos) dönt
+if (window.__initSub && !(window.__keepPos && window.__keepPos.restoring)) setTimeout(() => goSection(window.__initSub), 60);
+</script>
 <style>
 /* Magyar tipográfia — kiegyensúlyozott, olvasható tördelés */
 body{text-wrap:pretty}
@@ -3529,7 +3960,7 @@ h1,h2,h3,h4{text-wrap:balance}
 main .rag,footer .rag{text-align:left!important}
 .nowrap{white-space:nowrap}
 /* ===== mobil: semmi se lógjon ki, minden egymás alá ===== */
-html,body{max-width:100%;overflow-x:hidden}
+html,body{max-width:100%;overflow-x:clip}
 h1,h2,h3,h4{overflow-wrap:anywhere}
 .klp,.kli{display:contents}
 .kli small{display:none}

@@ -8,6 +8,9 @@ A magyar `index.html` a forrás. Szerkesztés után:
 
 - `en_page.tsv` – az oldal HTML-szövegei és attribútumai, `en_script.tsv` – a `<script>` blokkok karakterláncai,
   `en_keys.tsv` – sorhoz kötött kulcsok (kódban kulcsként is használt szavak, pl. talajnevek).
+- `en_sorozat.tsv` – a sorozat-sáv, `en_teszt.tsv` – a „Teszt és fogalomtár” fejezet (rendező játék, 40 igaz/hamis, 54 fogalom).
+  Az ékezet nélküli rövid magyar szövegek (Igaz, Hamis, Mind, „nagyobb R<sub>d</sub>”) nem kerülnek a hiányzók közé –
+  ezeket kézzel kell felvenni azonosítóval; a kódnak osztályozott sablon (`${n} / ${GLOSSARY.length} fogalom`) `!`-es kulcsot kap.
 - Sorformátum: `<azonosító><TAB><angol>`; az azonosító a magyar szöveg sha1-ének első 7 jegye
   (`node -e "import('./catalog.mjs').then(m=>console.log(m.hid('magyar szöveg')))"`). `=` → változatlan, `⏎` → sortörés.
 - Ha a magyar szöveg változik, a build leáll, és a hiányzó egységeket a `missing.tsv`-be írja: ezeket kell lefordítani.

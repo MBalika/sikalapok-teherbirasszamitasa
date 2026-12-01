@@ -56,6 +56,7 @@ sub,sup{line-height:0}
 .chaptertabs button{background:transparent;border:none;padding:14px 16px;cursor:pointer;font-family:'Inter';font-size:0.92rem;color:var(--ink-mute);border-bottom:3px solid transparent;white-space:nowrap;transition:all 0.15s;font-weight:500;letter-spacing:0.01em}
 .chaptertabs button:hover{color:var(--steel-dk)}
 .chaptertabs button.active{color:var(--steel-dk);border-bottom-color:var(--rebar);font-weight:600}
+@media(min-width:1024px){#chTabs{gap:0}#chTabs button{padding-left:7px;padding-right:7px;font-size:.86rem}#chTabs .ch-num{margin-right:6px}}
 .chaptertabs .ch-num{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--concrete-lt);font-size:0.72rem;line-height:22px;text-align:center;margin-right:8px;color:var(--ink-mute);font-weight:600;font-variant-numeric:tabular-nums}
 .chaptertabs button.active .ch-num{background:var(--rebar);color:#fff}
 .subnav{background:#EEE7DC;border-bottom:1px solid var(--line);position:sticky;top:51px;z-index:40}
@@ -112,7 +113,7 @@ table.dt.mc th:first-child,table.dt.mc td:first-child{text-align:left}
 .foot a{color:var(--gold)}
 .chapter-page{display:none}
 .chapter-page.active{display:block}
-section.subsection{scroll-margin-top:120px;padding-top:8px}
+section.subsection{scroll-margin-top:0;padding-top:8px}
 section.subsection h2{margin-top:0}
 .inline-math{font-family:'JetBrains Mono';background:#F1EEE7;padding:1px 6px;border-radius:4px;font-size:0.92em;color:var(--steel-dk)}
 .step{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--steel);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:12px 18px;margin:12px 0;box-shadow:var(--shadow)}
@@ -466,6 +467,103 @@ main ul.fleft li{text-align:left}
   window.__boxTitles=run;
 })();
 </script>
+<style id="teszt-css">
+/* ===== Teszt és fogalomtár: rendező játék, igaz/hamis lista, fogalomtár ===== */
+#page-teszt{--tt-card2:#F6F1E9;--tt-line2:#EEE7DC;--tt-ink2:#4A3F33;--tt-ok:#3F7A3A;--tt-ok-s:#E5EFE1;--tt-bad:#B83A22;--tt-bad-s:#F9E4DC;--tt-done-s:#F8EDD3;--tt-n:#4F7A45;--tt-ns:#E7F0E3;--tt-c:#C0512A;--tt-cs:#F8E6DD;--tt-c1:#7C5A38;--tt-c2:#2E7D8A;--tt-c3:#C0512A;--tt-c4:#4F7A45;--tt-c5:#A57A1E;--tt-c6:#6B5B95}
+#page-teszt sub,#page-teszt sup{line-height:0}
+.srt{padding:18px 20px}
+.srt-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.srt-score{font:600 .84rem/1.4 'JetBrains Mono',Menlo,monospace;color:var(--tt-ink2)}
+.srt-score b{color:var(--ink)}
+.srt-sp{flex:1}
+.srt-pool{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:8px;min-height:58px;padding:14px;border:1.5px dashed var(--line-strong);border-radius:var(--radius);background:var(--tt-card2)}
+.srt-chip{max-width:100%;border:1.5px solid var(--line-strong);background:#fff;color:var(--ink);border-radius:999px;padding:8px 15px;font:600 .9rem/1.3 'Inter',system-ui,sans-serif;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:border-color .15s,background .15s,box-shadow .15s;text-align:center}
+.srt-chip:hover{border-color:var(--rebar)}
+.srt-chip.sel{border-color:var(--gold);background:var(--tt-done-s);box-shadow:0 0 0 3px var(--tt-done-s)}
+.srt-chip.drag{position:relative;z-index:30;cursor:grabbing;box-shadow:var(--shadow);transition:none}
+.srt-chip.placed{cursor:default;touch-action:auto}
+.srt-bin[data-k=n] .srt-chip.placed{border-color:#A9C2A1;background:var(--tt-ns)}
+.srt-bin[data-k=c] .srt-chip.placed{border-color:#E2AE98;background:var(--tt-cs)}
+.srt-chip.bad{animation:srtShake .35s}
+@keyframes srtShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.srt-bins{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.srt-bin{border:2px solid var(--line);border-radius:var(--radius);background:#fff;min-height:150px;padding:12px;transition:border-color .15s,background .15s}
+.srt-bin[data-k=n]{border-top:5px solid var(--tt-n)}
+.srt-bin[data-k=c]{border-top:5px solid var(--tt-c)}
+.srt-bin.armed{cursor:pointer;border-style:dashed}
+.srt-bin.hover,.srt-bin.armed:hover{background:var(--tt-card2)}
+.srt-bin-h{text-align:center;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--tt-line2)}
+.srt-bin-h b{display:block;font:600 1.25rem/1.2 'Fraunces',Georgia,serif}
+.srt-bin[data-k=n] .srt-bin-h b{color:var(--tt-n)}
+.srt-bin[data-k=c] .srt-bin-h b{color:var(--tt-c)}
+.srt-bin-h small{display:block;margin-top:2px;color:var(--ink-mute);font-size:.82rem}
+.srt-bin-l{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.srt-fb{margin-top:14px;padding:14px 18px;border-radius:var(--radius);background:var(--tt-card2);border:1px solid var(--line);text-align:center;font-size:.95rem;line-height:1.5;color:var(--tt-ink2)}
+.srt-fb b{display:block;color:var(--ink);font-size:1.02rem;margin-bottom:3px}
+.srt-fb[data-s=ok]{background:var(--tt-ok-s);border-color:#B5CDAE}
+.srt-fb[data-s=bad]{background:var(--tt-bad-s);border-color:#E7B4A4}
+.srt-fb[data-s=done]{background:var(--tt-done-s);border-color:#E4C98B}
+.tf2{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.tf2-list{display:contents}
+.tf2-item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:6px 14px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--line-strong);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow)}
+.tf2-item .n{font:700 .82rem 'JetBrains Mono',Menlo,monospace;color:var(--ink-mute)}
+.tf2-item p.s{margin:0;text-align:center;font-size:1rem;line-height:1.5;color:var(--ink)}
+.tf2-btns{display:flex;gap:6px}
+.tf2-btns button{border:1.5px solid var(--line-strong);background:#fff;color:var(--ink);border-radius:10px;padding:7px 15px;font:600 .9rem 'Inter',system-ui,sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
+.tf2-btns button:hover:not(:disabled){border-color:var(--rebar);background:var(--tt-card2)}
+.tf2-btns button:disabled{cursor:default;opacity:.5}
+.tf2-btns button.right{background:var(--tt-ok);border-color:var(--tt-ok);color:#fff;opacity:1}
+.tf2-btns button.wrong{background:var(--tt-bad);border-color:var(--tt-bad);color:#fff;opacity:1}
+.tf2-item.ok{border-left-color:var(--tt-ok)}
+.tf2-item.bad{border-left-color:var(--tt-bad)}
+.tf2-item p.e{grid-column:1 / -1;margin:4px 0 0;padding-top:10px;border-top:1px solid var(--tt-line2);text-align:center;font-size:.92rem;line-height:1.5;color:var(--tt-ink2)}
+.tf2-item p.e b{color:var(--ink)}
+.tf2-item.ok p.e b{color:var(--tt-ok)}
+.tf2-item.bad p.e b{color:var(--tt-bad)}
+.tf2-score{position:sticky;bottom:14px;z-index:5;align-self:center;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;justify-content:center;margin-top:12px;padding:9px 10px 9px 20px;border-radius:999px;background:var(--steel-dk);color:#F3ECE1;font-size:.9rem;box-shadow:var(--shadow)}
+.tf2-score b{color:var(--gold)}
+.tf2-score button{border:0;border-radius:999px;padding:7px 15px;background:var(--gold);color:#2A1D0C;font:700 .86rem 'Inter',system-ui,sans-serif;cursor:pointer}
+.gl{margin-top:14px}
+.gl-bar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.gl-in{flex:1;min-width:0;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line-strong);background:#fff;color:var(--ink);font:inherit;font-size:1rem}
+.gl-in:focus{outline:none;border-color:var(--rebar);box-shadow:0 0 0 3px rgba(192,81,42,.18)}
+.gl-cnt{font:600 .82rem 'JetBrains Mono',Menlo,monospace;color:var(--ink-mute);white-space:nowrap}
+.gl-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:16px}
+.gl-chips button{border:1.5px solid var(--line-strong);background:#fff;color:var(--tt-ink2);border-radius:999px;padding:6px 14px;font:600 .84rem 'Inter',system-ui,sans-serif;cursor:pointer}
+.gl-chips button:hover{border-color:var(--rebar)}
+.gl-chips button.on{background:var(--steel-dk);border-color:var(--steel-dk);color:#fff}
+.gl-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.gl-i{position:relative;display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-top:4px solid var(--tt-c1);border-radius:var(--radius);padding:30px 16px 14px;box-shadow:var(--shadow);text-align:center}
+.gl-i[data-t=t2]{border-top-color:var(--tt-c2)}.gl-i[data-t=t3]{border-top-color:var(--tt-c3)}.gl-i[data-t=t4]{border-top-color:var(--tt-c4)}.gl-i[data-t=t5]{border-top-color:var(--tt-c5)}.gl-i[data-t=t6]{border-top-color:var(--tt-c6)}
+.gl-tp{position:absolute;top:9px;left:0;right:0;font:700 .66rem/1 'JetBrains Mono',Menlo,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--tt-c1)}
+.gl-i[data-t=t2] .gl-tp{color:var(--tt-c2)}.gl-i[data-t=t3] .gl-tp{color:var(--tt-c3)}.gl-i[data-t=t4] .gl-tp{color:var(--tt-c4)}.gl-i[data-t=t5] .gl-tp{color:var(--tt-c5)}.gl-i[data-t=t6] .gl-tp{color:var(--tt-c6)}
+.gl-i dt{font:600 1.05rem/1.3 'Fraunces',Georgia,serif;color:var(--ink);margin-bottom:6px}
+.gl-i dd{margin:0;display:flex;flex-direction:column;flex:1}
+.gl-i dd p{margin:0 0 10px;font-size:.92rem;line-height:1.5;color:var(--tt-ink2);text-align:center!important;text-align-last:center}
+.tf2-item p.s,.tf2-item p.e{text-align-last:center}
+.gl-i dd a{margin-top:auto;font-weight:600;font-size:.86rem;color:var(--steel-dk);border:0}
+.gl-i dd a:hover{text-decoration:underline}
+.gl-none{grid-column:1 / -1;text-align:center;color:var(--ink-mute)}
+.gl-back{text-align:center;margin:26px 0 0}
+.gl-back a{font-weight:600;color:var(--steel-dk)}
+@media (max-width:900px){.gl-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .srt{padding:12px}
+  .srt-bins{gap:8px}
+  .srt-bin{padding:8px;min-height:120px}
+  .srt-bin-h b{font-size:1.05rem}
+  .srt-chip{padding:7px 11px;font-size:.84rem}
+  .gl-list{grid-template-columns:1fr}
+  .gl-bar{flex-direction:column;align-items:stretch;gap:6px}
+  .gl-cnt{text-align:center}
+  .tf2-item{grid-template-columns:28px minmax(0,1fr);padding:12px}
+  .tf2-btns{grid-column:1 / -1;justify-content:center}
+  .tf2-btns button{flex:1;max-width:170px}
+  .tf2-score{padding:6px 6px 6px 12px;font-size:.78rem;gap:3px 10px;align-self:stretch;margin-right:48px;border-radius:18px}
+  .tf2-score span{white-space:nowrap}
+  .tf2-score button{padding:6px 10px;font-size:.78rem;white-space:nowrap}
+}
+</style>
 <style id="boxtext-css">/* Szövegdobozok: cím és szöveg középen (2026-11-20); felsorolás, táblázat, űrlap balra marad */.callout.formula,.panel,.step,.step p,.kcap,.kchk,.kchk *{text-align:center!important;text-align-last:center}.kchk{justify-content:center;align-items:center}.panel li,.panel ol,.panel ul,.step li,.xcard li,.callout li{text-align-last:auto!important}</style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script><script defer src="/_vercel/insights/script.js"></script></head>
 <body>
 
@@ -499,20 +597,21 @@ main ul.fleft li{text-align:left}
     <div class="meta">
       <span><b>Course</b> Foundation Engineering BSc · BMEEOGMAT45</span>
     </div>
-    <div class="stats"><span><b>11</b> worked examples</span><span><b>1</b> multi-layer calculator with a 3D model</span><span><b>EC7</b> · MSZ EN 1997-1</span></div>
-    <div class="cta"><a onclick="setChapter('menete')">The calculation procedure</a><a class="ghost" onclick="setChapter('drenezes')">Drained or undrained?</a><a class="ghost" onclick="setChapter('keplet')">The terms of the formula</a><a class="ghost" onclick="setChapter('mintapeldak')">Worked examples</a><a class="ghost" onclick="setChapter('kalkulator')">Calculator</a></div>
+    <div class="stats"><span><b>11</b> worked examples</span><span><b>1</b> multi-layer calculator with a 3D model</span><span><b>40</b> true/false statements · <b>54</b> terms</span><span><b>EC7</b> · MSZ EN 1997-1</span></div>
+    <div class="cta"><a onclick="setChapter('menete')">The calculation procedure</a><a class="ghost" onclick="setChapter('drenezes')">Drained or undrained?</a><a class="ghost" onclick="setChapter('keplet')">The terms of the formula</a><a class="ghost" onclick="setChapter('mintapeldak')">Worked examples</a><a class="ghost" onclick="setChapter('kalkulator')">Calculator</a><a class="ghost" onclick="setChapter('teszt')">Test and glossary</a></div>
   </div>
 
   <section class="subsection" id="b-utmutato">
     <h2>How to use this material</h2>
     <div class="panel">
-      <p>The top bar lets you switch between the <b>main chapters</b>, and the sub-menu that appears beneath it lets you move between the sections of a given chapter. Beyond the introduction, five chapters build on one another:</p>
+      <p>The top bar lets you switch between the <b>main chapters</b>, and the sub-menu that appears beneath it lets you move between the sections of a given chapter. Beyond the introduction, five chapters build on one another, and a sixth helps you check what you have learnt:</p>
       <ol style="padding-left:22px;line-height:1.9">
         <li><b>The calculation procedure</b> — the design workflow, then the complete formula for the <b>bearing resistance</b> of a shallow foundation against bearing failure for the <b>drained</b> and <b>undrained</b> cases, the treatment of the effective foundation area and the groundwater, the verification of adequacy, and finally the <b>sliding check</b> (drained and undrained).</li>
         <li><b>Drained or undrained?</b> — why two calculations are needed: the role of pore water pressure, the difference between rapid and slow loading on an interactive 3D <b>silo-filling</b> model, a comparison of the two calculation cases, and the lesson of the Transcona grain elevator.</li>
       <li><b>The terms of the formula</b> — rotatable 3D models show what the three terms of the formula express, together with the shape, load-inclination and base-inclination factors, the weight of the overburden and the N factors.</li>
       <li><b>Worked examples</b> — <b>11 examples</b> reconstructed from the practical material and derived step by step: drained and undrained strip and pad footings, concentric and eccentric, vertical and inclined loads, the effect and depth of groundwater, the effect of the direction of the horizontal force, the required foundation width, and the <b>sliding check</b> (drained and undrained) with passive earth resistance.</li>
         <li><b>Calculator</b> — a multi-layer, interactive calculator: any number of soil layers, strip or pad footing, eccentric and horizontal loads, groundwater; the program computes the drained and the undrained design resistance R<sub>d</sub> and the sliding check at the same time, derived step by step. The model can be rotated in 3D, and the data of the worked examples can be loaded with one click.</li>
+        <li><b>Test and glossary</b> — a sorting game (does the bearing resistance increase or decrease?), <b>40 true/false statements</b> with explanations and a <b>54-term</b> glossary with search, topic filter and a jump to where each term appears.</li>
       </ol>
     </div>
   </section>
@@ -1845,6 +1944,32 @@ main ul.fleft li{text-align:left}
   </section>
 </div>
 
+<!-- ===================== TESZT ÉS FOGALOMTÁR ===================== -->
+<div class="chapter-page" id="page-teszt" data-ch="teszt">
+
+  <h1>Test and glossary</h1>
+  <p class="lead">You have worked through the bearing resistance of shallow foundations – now check how much has stuck! First decide for thirteen changes whether they increase or decrease the bearing resistance, then for forty statements whether they are true; every answer is followed by a short explanation. Finally, the searchable glossary helps you revise.</p>
+
+  <section class="subsection" id="tt-rendezo">
+    <h2>1. Does the bearing resistance increase or decrease?</h2>
+    <p>Each change appears in one of the worked examples or in one of the terms of the formula. Drag the cards into the right box, or tap a card and then the box.</p>
+    <div class="panel srt" id="srtGame"></div>
+  </section>
+
+  <section class="subsection" id="tt-igazhamis">
+    <h2>2. True or false?</h2>
+    <p>Forty statements in the order of the chapters, from the calculation procedure to the worked examples. Answer each one – your score is shown in the bar at the bottom.</p>
+    <div class="tf2" id="tf"></div>
+  </section>
+
+  <section class="subsection" id="tt-fogalomtar">
+    <h2>3. Glossary</h2>
+    <p>54 terms of bearing resistance calculation in six topics. Search for a word or filter by topic, and use the “Go to the chapter” link to see where the term appears in the material.</p>
+    <div class="gl" id="gloss"></div>
+    <p class="gl-back"><a href="#top">↑ Back to the beginning</a></p>
+  </section>
+</div>
+
 <section class="subsection sorozat" id="sorozat">
 <style id="sorozat-css">/* a sorozat többi része – minden fejezet alján */.sorozat{margin-top:64px;padding-top:30px;border-top:1px solid var(--line)}.sorozat .kick{display:block;font-family:'JetBrains Mono',Menlo,monospace;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rebar);margin-bottom:4px}.sorozat h2{margin-top:0}.sorozat .lead{color:var(--ink-mute);font-size:1.02rem}.series{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.series a{display:block;text-align:center;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}.series a:hover{transform:translateY(-2px);border-color:var(--rebar)}.series a b{display:block;font-family:'Fraunces',Georgia,serif;font-size:1rem;margin-bottom:3px}.series a small{display:block;color:var(--ink-mute);font-size:.82rem;line-height:1.45}.series a.next{background:linear-gradient(135deg,var(--steel),var(--steel-dk));border-color:var(--steel-dk);color:#fff}.series a.next b{color:var(--gold)}.series a.next small{color:#EFE7DA}@media (max-width:900px){.series{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:520px){.series{grid-template-columns:minmax(0,1fr)}}</style>
   <span class="kick">The rest of the series</span>
@@ -1913,6 +2038,11 @@ const CHAPTERS = [
     {id:'kk-kalkulator', label:'Calculator'},
     {id:'kk-megjegyzesek', label:'Calculation conventions'},
   ]},
+  {id:'teszt', label:'Test and glossary', subsections:[
+    {id:'tt-rendezo', label:'1. Increase or decrease?'},
+    {id:'tt-igazhamis', label:'2. True or false?'},
+    {id:'tt-fogalomtar', label:'3. Glossary'},
+  ]},
 ];
 function setChapter(chId){
   document.querySelectorAll('.chapter-page').forEach(p=>p.classList.remove('active'));
@@ -1928,6 +2058,8 @@ function setChapter(chId){
       const a=document.createElement('a');
       a.textContent=s.label; a.dataset.target=s.id;
       a.addEventListener('click',()=>{
+        // azonnali ugrás és utánaigazítás (a később felépülő 3D-jelenetek és ábrák elmozdíthatják a célt)
+        if(typeof goSection==='function'){ goSection(s.id); return; }
         const el=document.getElementById(s.id);
         if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
       });
@@ -1938,6 +2070,7 @@ function setChapter(chId){
   }
   window.scrollTo({top:0,behavior:'instant'});
   history.replaceState(null,'','#'+chId);
+  if(typeof fitSticky==='function') fitSticky();
 }
 (function(){
   const tabs=document.getElementById('chTabs');
@@ -3494,8 +3627,10 @@ const KPL=(function(){
 })();
 
 /* ===================== INDÍTÁS ===================== */
-const initCh=(location.hash||'#bevezetes').slice(1);
-setChapter(CHAPTERS.find(c=>c.id===initCh)?initCh:'bevezetes');
+const initCh=decodeURIComponent((location.hash||'#bevezetes').slice(1));
+const initEl=!CHAPTERS.find(c=>c.id===initCh)&&document.getElementById(initCh), initPg=initEl&&initEl.closest('.chapter-page');
+setChapter(initPg?initPg.dataset.ch:(CHAPTERS.find(c=>c.id===initCh)?initCh:'bevezetes'));
+if(initPg) window.__initSub=initCh;
 KALK.build(document.getElementById('kalk-host'));
 function openPreset(k){ setChapter('kalkulator'); if(window.KALK&&KALK.redraw) KALK.redraw(); const p=document.getElementById('k-preset'); p.value=k; p.dispatchEvent(new Event('change')); }
 /* nyelvváltó (HU | EN): a választás megmarad, a másik nyelvű oldal ugyanabban a fejezetben, ugyanott nyílik meg */
@@ -3519,6 +3654,302 @@ function openPreset(k){ setChapter('kalkulator'); if(window.KALK&&KALK.redraw) K
 /* aktív alfejezet-jelölés görgetéskor */
 (function(){ if(!('IntersectionObserver' in window)) return; const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ document.querySelectorAll('#subNavInner a').forEach(x=>x.classList.toggle('active',x.dataset.target===e.target.id)); } }); },{rootMargin:'-120px 0px -70% 0px'}); document.querySelectorAll('section.subsection').forEach(x=>io.observe(x)); })();
 </script>
+<script>
+/* ===================== TESZT ÉS FOGALOMTÁR: rendező játék, 40 igaz/hamis állítás, fogalomtár ===================== */
+const SRT_ITEMS = [
+  { t: 'Wider footing (larger B)', k: 'n', e: 'Both the effective area and the width term increase – in WE1 the footing passes with 1.3 m instead of 1.1 m.' },
+  { t: 'Deeper foundation base, more overburden', k: 'n', e: 'The overburden pressure q′ = γ′·D increases, and with it the depth term (q′·N<sub>q</sub>).' },
+  { t: 'The groundwater level drops', k: 'n', e: 'Less buoyancy, larger γ′ and q′ – WE3 → WE4: 737 → 808 kN/m.' },
+  { t: 'Larger angle of shearing resistance (φ)', k: 'n', e: 'All three N factors rise steeply with φ – from 30° to 40°, N<sub>γ</sub> grows more than fivefold.' },
+  { t: 'Larger cohesion (c)', k: 'n', e: 'The cohesion term (c·N<sub>c</sub>) grows in proportion to the cohesion.' },
+  { t: 'Stiffer clay: larger c<sub>u</sub>', k: 'n', e: 'In the undrained case σ<sub>t</sub> = (2 + π)·c<sub>u</sub>·b<sub>c</sub>·s<sub>c</sub>·i<sub>c</sub> + q – it grows in proportion to c<sub>u</sub>.' },
+  { t: 'Slow, staged filling on saturated clay', k: 'n', e: 'The water escapes in the meantime, so the effective stress and with it the strength increase – this way the Transcona silo would still stand.' },
+  { t: 'Inclined load: a horizontal force also acts', k: 'c', e: 'The load-inclination factors i are smaller than 1; the failure mechanism is smaller and one-sided.' },
+  { t: 'Greater eccentricity', k: 'c', e: 'e<sub>B</sub> increases, the effective width B′ decreases – WE3 → WE6: 737 → 641 kN/m.' },
+  { t: 'Inclined foundation base', k: 'c', e: 'The factors b are smaller than 1 – in WE7, with a 5° inclination, 737 → 672 kN/m.' },
+  { t: 'The groundwater rises above the foundation base', k: 'c', e: 'In the failure zone γ′ = γ<sub>sat</sub> − γ<sub>w</sub>, and q′ is smaller too: both the width and the depth terms decrease.' },
+  { t: 'The horizontal force is reversed and the two moments add up', k: 'c', e: 'The eccentricity grows from 0.046 m to 0.176 m and B′ decreases – WE5: 737 → 568 kN/m.' },
+  { t: 'The soil beside the foundation is removed', k: 'c', e: 'Less overburden: q′ decreases, and with it the depth term.' }
+];
+const TF_ITEMS = [
+  { s: 'EC7 expresses the bearing resistance of a shallow foundation per unit of the effective foundation area B′·L′.', a: true, e: 'The left-hand side of the formula is R<sub>k</sub> / (B′·L′); for a centric load B′ = B and L′ = L.' },
+  { s: 'The factors N<sub>q</sub>, N<sub>c</sub> and N<sub>γ</sub> depend on both the cohesion and the angle of shearing resistance.', a: false, e: 'All three depend solely on the angle of shearing resistance φ, and rise steeply as φ increases.' },
+  { s: 'For a strip footing (L ≫ B) all three shape factors are 1.', a: true, e: 'B′/L′ → 0, so s<sub>γ</sub> = s<sub>q</sub> = s<sub>c</sub> = 1.' },
+  { s: 'Even for a purely vertical load the load-inclination factors are smaller than 1.', a: false, e: 'H<sub>k</sub> = 0 → f = 0 → i = 1; i < 1 occurs only for an inclined load.' },
+  { s: 'In the undrained case the buoyancy of the water is taken into account in the overburden pressure q.', a: false, e: 'The undrained case uses total stresses: q is the total pressure, calculated with γ<sub>sat</sub>, without buoyancy.' },
+  { s: 'In the undrained case (φ<sub>u</sub> = 0) the width term drops out of the bearing resistance formula.', a: true, e: 'φ<sub>u</sub> = 0 → N<sub>γ</sub> = 0: σ<sub>t</sub> = (2 + π)·c<sub>u</sub>·b<sub>c</sub>·s<sub>c</sub>·i<sub>c</sub> + q.' },
+  { s: 'For an eccentric load the effective width is B′ = B − 2·e<sub>B</sub>.', a: true, e: 'The centre of the effective area coincides with the point where the resultant force meets the foundation base.' },
+  { s: 'If the groundwater is at a depth of 1.0·B′ below the foundation base, it no longer affects γ′.', a: false, e: 'Between 0.5·B′ and 1.5·B′ the transition is linear; the water has no effect only below 1.5·B′ (γ′ = γ<sub>m</sub>).' },
+  { s: 'The design load is V<sub>d</sub> = 1.35·G<sub>k</sub> + 1.5·Q<sub>k</sub>, and G<sub>k</sub> also includes the weight of the footing and of the backfill on it.', a: true, e: 'G<sub>k</sub> contains the self-weight of the superstructure, the footing and the backfill.' },
+  { s: 'For bearing failure of shallow foundations the partial resistance factor is γ<sub>R</sub> = 1.1.', a: false, e: 'For bearing failure γ<sub>R</sub> = 1.4; 1.1 is the factor γ<sub>R;h</sub> for sliding.' },
+  { s: 'If V<sub>d</sub> > R<sub>d</sub>, widening the footing is usually the more practical solution.', a: true, e: 'The other option is to lower the foundation base (q′ increases), but widening is usually simpler.' },
+  { s: 'For a precast footing the base friction angle is δ<sub>k</sub> = φ′<sub>k</sub>.', a: false, e: 'For a cast-in-situ footing δ<sub>k</sub> = φ′<sub>k</sub>, for a precast one ⅔·φ′<sub>k</sub>.' },
+  { s: 'For undrained sliding, base adhesion is also limited by R<sub>d</sub> ≤ 0.4·V<sub>d</sub>.', a: true, e: 'Because of a possible gap (water, air) between base and soil, the adhesion may not exceed 40 % of the design vertical load.' },
+  { s: 'For drained sliding the cohesion c′ under the base is taken into account in full.', a: false, e: 'On the safe side, the cohesion c′ at the base is neglected: R<sub>d</sub> = V′<sub>k</sub>·tan δ<sub>k</sub> / γ<sub>R;h</sub>.' },
+  { s: 'The full passive earth resistance is mobilised only after a large displacement, so often only part of it can be taken into account.', a: true, e: 'In clay often only a half to two thirds; moreover, the soil in front of the footing may be removed.' },
+  { s: 'Shear strength comes only from the effective stress: τ<sub>f</sub> = c′ + σ′·tan φ′.', a: true, e: 'Terzaghi’s principle: σ = σ′ + u; pore water pressure provides no shear resistance.' },
+  { s: 'Under undrained loading the pore water pressure does not change (Δu ≈ 0).', a: false, e: 'That is the drained case. When undrained, the water takes the increment (Δu ≈ Δσ) and the effective stress does not increase.' },
+  { s: 'The time needed for consolidation is proportional to the square of the drainage path length.', a: true, e: 't ∝ H² / c<sub>v</sub>: minutes to hours in sand, weeks to months in silt, years to decades in clay.' },
+  { s: 'On gravel and sand the undrained calculation governs.', a: false, e: 'They drain so fast that they are practically always drained: only the drained calculation is needed (c′ = 0, φ′).' },
+  { s: 'When an excavation is dug in saturated clay, the undrained case governs as well.', a: false, e: 'For unloading, the long-term drained case governs: the pore water pressure recovers over time and the soil weakens.' },
+  { s: 'When saturated clay is loaded, the undrained, short-term case usually governs.', a: true, e: 'The soil is weakest while the load is being applied; as the water seeps out, the strength grows.' },
+  { s: 'In the undrained case, for a centric vertical load, the bearing pressure of a strip footing (σ<sub>t</sub>) does not depend on the footing width.', a: true, e: 'φ<sub>u</sub> = 0, so there is no N<sub>γ</sub> term; the width only appears in the total resistance, through the area A′ = B′·L′.' },
+  { s: 'The Transcona grain elevator was filled slowly, over several years.', a: false, e: 'It was almost filled within a month: the rapid filling created undrained conditions, and the ground failed.' },
+  { s: 'The Transcona elevator tilted by about 27° within a single day, yet the reinforced concrete silo itself remained almost intact.', a: true, e: 'It was later righted by underpinning and remained in use for decades.' },
+  { s: 'In the Prandtl failure mechanism the active wedge moves down together with the footing and pushes the passive wedge outwards and upwards.', a: true, e: 'Between them the radial shear zone (logarithmic spiral) rotates.' },
+  { s: 'The width term comes from the weight of the overburden above the foundation base.', a: false, e: 'That is the depth term (q′·N<sub>q</sub>); the width term comes from the weight of the soil body pushed out above the slip surface.' },
+  { s: 'The cohesion term is present even when φ = 0.', a: true, e: 'Cohesion resists along the whole length of the slip surface, independently of friction (at φ = 0, N<sub>c</sub> = 5.14).' },
+  { s: 'For a square footing s<sub>γ</sub> > 1, because extra resistance develops on the end faces.', a: false, e: 's<sub>q</sub> and s<sub>c</sub> are greater than 1, but s<sub>γ</sub> < 1 (0.7 for a square footing): the three-dimensional failure body is relatively smaller.' },
+  { s: 'For an inclined load the width term decreases the most, because the exponent of i<sub>γ</sub> is m + 1.', a: true, e: 'i<sub>γ</sub> = (1 − f)<sup>m+1</sup>, i<sub>q</sub> = (1 − f)<sup>m</sup>: the soil body pushed out shrinks the most.' },
+  { s: 'The EC7 formula accounts for the shear strength of the overburden with a separate depth factor d.', a: false, e: 'On the safe side it neglects the shear strength of the overburden and only takes its weight, q′ = γ′·D – hence there is no factor d.' },
+  { s: 'From 30° to 40°, N<sub>γ</sub> grows more than fivefold.', a: true, e: 'N<sub>γ</sub>(30°) = 20.09, N<sub>γ</sub>(40°) = 106.05 – which is why φ must be determined carefully.' },
+  { s: 'For φ = 0 the logarithmic spiral of the slip surface becomes a straight line.', a: false, e: 'It becomes a circle: r = r<sub>0</sub>·e<sup>θ·tan φ</sup>, and at φ = 0, tan φ = 0.' },
+  { s: 'With an inclined foundation base, failure starts towards the higher edge.', a: true, e: 'There the ground “slopes” relative to the base: the spiral turns through only π/2 − α, and the mechanism is smaller.' },
+  { s: 'At φ = 30°, a 15° inclination of the foundation base reduces the bearing resistance by only about 10 %.', a: false, e: 'The reduction is about 10 % at 5° and already close to 30 % at 15°.' },
+  { s: 'In WE1 the 1.1 m wide strip footing is adequate against bearing failure.', a: false, e: 'R<sub>d</sub> = 385 kN/m < V<sub>d</sub> = 433 kN/m – not adequate; widened to 1.3 m it is (468 > 440 kN/m).' },
+  { s: 'In WE4 the deeper groundwater increased the bearing resistance compared with WE3.', a: true, e: '737 → 808 kN/m: less buoyancy, larger γ′ and q′.' },
+  { s: 'In WE5 reversing the horizontal force does not change the eccentricity.', a: false, e: 'The two moments add up: e<sub>B</sub> grows from 0.046 m to 0.176 m, B′ decreases and R<sub>d</sub> falls from 737 to 568 kN/m.' },
+  { s: 'For the pad footing of WE8, the L side governs.', a: false, e: 'The B side governs, because the horizontal Q<sub>x</sub> is parallel to it (i < 1); in the L direction i = 1.' },
+  { s: 'In WE9 the required footing width is obtained from a quadratic equation.', a: true, e: 'The width term is proportional to B′, and multiplied by the area it becomes B′²: 0 = 0.5·γ′·N<sub>γ</sub>·(B′)² + q′·N<sub>q</sub>·B′ − R<sub>k</sub>.' },
+  { s: 'In WE11 base friction and the full passive earth resistance together are sufficient for the horizontal load.', a: false, e: 'R<sub>d</sub> + R<sub>p;d</sub> = 267.2 kN < H<sub>d</sub> = 400.65 kN – not adequate; a wider footing or deeper embedment is needed.' }
+];
+const GL_TOPICS = [['t1', 'Basics, verification'], ['t2', 'Eccentricity, groundwater'], ['t3', 'Sliding'], ['t4', 'Drained or undrained?'], ['t5', 'The terms of the formula'], ['t6', 'Worked examples, calculator']];
+const GLOSSARY = [
+  ['Bearing failure', 'Shear failure of the soil beneath the foundation: when the load reaches the bearing resistance, the foundation sinks and tilts together with the soil pushed out along the slip surface.', 'me-2', 't1'],
+  ['Bearing resistance', 'The resistance of a shallow foundation against bearing failure; its characteristic value is R<sub>k</sub>, its design value R<sub>d</sub>.', 'me-2', 't1'],
+  ['GEO limit state', 'Failure or excessive deformation of the ground in which the strength of the soil is decisive; both bearing resistance and sliding are checked here.', 'me-4', 't1'],
+  ['Characteristic resistance (R<sub>k</sub>)', 'The resistance from the bearing resistance formula with the characteristic soil parameters: the effective area multiplied by the sum of the three terms.', 'me-2', 't1'],
+  ['Design resistance (R<sub>d</sub>)', 'The characteristic resistance divided by the partial resistance factor: R<sub>d</sub> = R<sub>k</sub> / γ<sub>R</sub>.', 'me-4', 't1'],
+  ['Design load (V<sub>d</sub>)', 'The design value of the vertical load: V<sub>d</sub> = γ<sub>G</sub>·G<sub>k</sub> + γ<sub>Q</sub>·Q<sub>k</sub>, with γ<sub>G</sub> = 1.35 and γ<sub>Q</sub> = 1.5; G<sub>k</sub> also includes the weight of the footing and of the backfill on it.', 'me-4', 't1'],
+  ['Partial resistance factor (γ<sub>R</sub>)', 'The partial factor on resistance: γ<sub>R</sub> = 1.4 for bearing failure of a shallow foundation, γ<sub>R;h</sub> = 1.1 for sliding.', 'me-4', 't1'],
+  ['Verification', 'The bearing resistance limit state is satisfied if the design load does not exceed the design resistance: V<sub>d</sub> ≤ R<sub>d</sub>.', 'me-4', 't1'],
+  ['Foundation base (foundation level)', 'The underside of the footing, through which the load is transferred to the ground; its level is set by the bearing stratum, the groundwater and the frost depth.', 'me-1', 't1'],
+  ['Strip footing', 'A long footing under a wall (L ≫ B); calculations are made for a 1 m length, in kN/m, and the shape factors are 1.', 'kt-2', 't1'],
+  ['Pad footing', 'A B × L footing under a column; because of its finite length shape factors are used, and with a horizontal load both directions must be checked.', 'kt-2', 't1'],
+  ['Eccentricity (e<sub>B</sub>, e<sub>L</sub>)', 'The distance of the point where the resultant meets the base from the centre of the footing; from the moment equation about the base: e<sub>B</sub> = |H<sub>k</sub>·h ∓ Q<sub>k</sub>·e<sub>q</sub>| / V<sub>k</sub>.', 'me-3', 't2'],
+  ['Effective foundation area (A′)', 'The reduced base area centred on the point where the resultant meets the base: A′ = B′·L′. Bearing resistance is calculated for this area.', 'me-3', 't2'],
+  ['Effective width (B′)', 'B′ = B − 2·e<sub>B</sub> (and L′ = L − 2·e<sub>L</sub>); in the shape factors B′ is the smaller effective side.', 'me-3', 't2'],
+  ['B/3 limit', 'If e<sub>B</sub> > B/3 (or e<sub>L</sub> > L/3), the effective-area model is no longer valid – the footing size or the load arrangement must be changed.', 'kk-megjegyzesek', 't2'],
+  ['Effective unit weight (γ′)', 'The unit weight in the width term: γ<sub>sat</sub> − γ<sub>w</sub> if the water is in the failure zone, the moist γ if it is deep; linear transition in between.', 'me-3', 't2'],
+  ['Groundwater depth (t<sub>wd</sub>)', 'The depth of the groundwater below the foundation base; the ratio t<sub>wd</sub>/B′ decides γ′ (≤ 0.5: submerged, ≥ 1.5: moist). Negative if the water is above the base.', 'me-3', 't2'],
+  ['Failure zone', 'The soil mass beneath the foundation in which the failure mechanism forms; it extends to a depth of roughly B′, so groundwater within it reduces the bearing resistance.', 'me-3', 't2'],
+  ['Design groundwater level (GWL)', 'The groundwater level used in the calculation; the higher it is, the smaller γ′ and q′, and with them the bearing resistance (WE3 ↔ WE4).', 's-mp4', 't2'],
+  ['Sliding', 'Horizontal movement of the footing along its base; it must be checked whenever the load has a horizontal component. Condition: H<sub>d</sub> ≤ R<sub>d</sub> + R<sub>p;d</sub>.', 'me-5', 't3'],
+  ['Horizontal design load (H<sub>d</sub>)', 'The design value of the horizontal load acting on the base; it also includes the active earth pressure on the footing.', 'me-5', 't3'],
+  ['Base friction', 'Drained sliding resistance: R<sub>d</sub> = V′<sub>k</sub>·tan δ<sub>k</sub> / γ<sub>R;h</sub>; only vertical load that certainly acts at the same time may be included, and c′ is neglected.', 'me-5', 't3'],
+  ['Base friction angle (δ<sub>k</sub>)', 'For a cast-in-situ footing δ<sub>k</sub> = φ′<sub>k</sub>, for a precast one δ<sub>k</sub> = ⅔·φ′<sub>k</sub>.', 'me-5', 't3'],
+  ['Base adhesion', 'Undrained sliding resistance: R<sub>d</sub> = A<sub>c</sub>·c<sub>u;k</sub> / γ<sub>R;h</sub>, at most 0.4·V<sub>d</sub> because of a possible gap between base and soil.', 'me-5', 't3'],
+  ['Passive earth resistance (R<sub>p;d</sub>)', 'The resistance of the soil in front of the footing, K<sub>p</sub> = tan²(45° + φ/2); it is fully mobilised only after a large displacement, and the soil may be removed – use it with caution.', 'me-5', 't3'],
+  ['At-rest earth pressure (K<sub>0</sub>)', 'Earth pressure without displacement, K<sub>0</sub> = 1 − sin φ; for sliding it may be used instead of the passive value, on the safe side (WE10).', 's-mp10', 't3'],
+  ['Active earth pressure (K<sub>a</sub>)', 'The earth pressure pushing the footing, K<sub>a</sub> = tan²(45° − φ/2); its design value is added to the horizontal load.', 'me-5', 't3'],
+  ['Effective stress (σ′)', 'The stress carried by the soil skeleton: σ′ = σ − u (Terzaghi). Only this provides shear strength.', 'dr-1', 't4'],
+  ['Pore water pressure (u)', 'The pressure of the water in the pores; under rapid loading the water takes the increment (Δu ≈ Δσ), which dissipates only slowly.', 'dr-1', 't4'],
+  ['Drained case', 'Slow loading or free-draining soil: the water escapes (Δu ≈ 0); calculation with the effective values c′, φ′, γ′ and q′.', 'dr-1', 't4'],
+  ['Undrained case', 'Rapid loading of saturated cohesive soil: the water is trapped and the strength does not increase; calculation with total stresses and c<sub>u</sub> (φ<sub>u</sub> = 0).', 'dr-1', 't4'],
+  ['Undrained shear strength (c<sub>u</sub>)', 'The shear strength of saturated cohesive soil in the undrained state, from laboratory tests or probing – the only soil parameter of undrained bearing resistance.', 'dr-3', 't4'],
+  ['Effective shear strength parameters (c′, φ′)', 'Cohesion and angle of shearing resistance in terms of effective stress; the parameters of the drained calculation.', 'dr-3', 't4'],
+  ['Total stress', 'The combined stress of the soil skeleton and the pore water; the undrained case uses it, with q calculated from γ<sub>sat</sub>, without buoyancy.', 'dr-3', 't4'],
+  ['Consolidation', 'The slow dissipation of excess pore water pressure and the resulting increase in effective stress; its time is t ∝ H² / c<sub>v</sub>, years to decades in clay.', 'dr-1', 't4'],
+  ['Unloading', 'Reducing the load on the ground (excavation, cutting); here the long-term drained case governs, because the pore water pressure recovers over time.', 'dr-1', 't4'],
+  ['Transcona grain elevator', 'A Canadian grain elevator that tilted by about 27° within a day in 1913, due to undrained bearing failure caused by rapid filling – a classic confirmation of the φ<sub>u</sub> = 0 analysis.', 'dr-4', 't4'],
+  ['Governing case', 'Of the drained and undrained calculations, the one giving the lower resistance; the calculator computes both and takes the smaller.', 'dr-3', 't4'],
+  ['Prandtl failure mechanism', 'The mechanism that forms in bearing failure: active wedge, radial shear zone (logarithmic spiral) and passive wedge.', 'kt-1', 't5'],
+  ['Active wedge', 'The soil wedge beneath the footing that moves down with it; its sides make an angle of 45° + φ/2 with the base.', 'kt-1', 't5'],
+  ['Radial shear zone', 'The zone between the active and passive wedges, bounded by a logarithmic spiral (r = r<sub>0</sub>·e<sup>θ·tan φ</sup>); a circular arc at φ = 0.', 'kt-1', 't5'],
+  ['Passive wedge', 'The soil wedge pushed outwards and upwards (45° − φ/2); it must also lift the overburden above it.', 'kt-1', 't5'],
+  ['Width (self-weight) term', '0.5·B′·γ′·N<sub>γ</sub>·s<sub>γ</sub>·i<sub>γ</sub>·b<sub>γ</sub> – comes from the weight of the soil body pushed out; proportional to the footing width.', 'kt-1', 't5'],
+  ['Surcharge (depth) term', 'q′·N<sub>q</sub>·s<sub>q</sub>·i<sub>q</sub>·b<sub>q</sub> – comes from the weight of the overburden above the base; it grows with the foundation depth.', 'kt-4', 't5'],
+  ['Cohesion term', 'c·N<sub>c</sub>·s<sub>c</sub>·i<sub>c</sub>·b<sub>c</sub> – comes from the cohesion acting along the slip surface; present even at φ = 0.', 'kt-1', 't5'],
+  ['Overburden (q′)', 'The soil above the foundation base; its weight acts on the passive wedge as the overburden pressure q′ = γ′·D. EC7 neglects its shear strength, on the safe side.', 'kt-4', 't5'],
+  ['Bearing resistance factors (N<sub>q</sub>, N<sub>c</sub>, N<sub>γ</sub>)', 'Multipliers that depend solely on φ and rise exponentially with it: N<sub>q</sub> = e<sup>π·tan φ</sup>·tan²(45° + φ/2), N<sub>c</sub> = (N<sub>q</sub> − 1)·cot φ, N<sub>γ</sub> = 2·(N<sub>q</sub> − 1)·tan φ.', 'kt-5', 't5'],
+  ['Shape factors (s)', 'They account for the three-dimensional failure body of a pad footing through the ratio B′/L′: s<sub>q</sub>, s<sub>c</sub> > 1, s<sub>γ</sub> < 1; all are 1 for a strip footing.', 'kt-2', 't5'],
+  ['Load-inclination factors (i)', 'Smaller than 1 for an inclined load: i<sub>γ</sub> = (1 − f)<sup>m+1</sup>, i<sub>q</sub> = (1 − f)<sup>m</sup>; 1 for a vertical load.', 'kt-3', 't5'],
+  ['Load-inclination exponent (m)', 'The exponent of the factors i: 2 for a strip footing, 1.5 for a square pad footing; it depends on the direction of the horizontal force and on B′/L′.', 'me-2', 't5'],
+  ['Base-inclination factors (b)', 'Smaller than 1 for an inclined base: b<sub>q</sub> = b<sub>γ</sub> = (1 − α·tan φ)², with α in radians; 1 for a horizontal base.', 'kt-6', 't5'],
+  ['Utilisation', 'The ratio of load to resistance (V<sub>d</sub> / R<sub>d</sub>); above 100 % the foundation is not adequate. The calculator shows it as a bar for every check.', 'kk-megjegyzesek', 't6'],
+  ['Required footing width', 'The B for which V<sub>d</sub> = R<sub>d</sub> exactly; in the drained case B′ is found from a quadratic equation, then rounded up (WE9).', 's-mp9', 't6'],
+  ['Governing side (pad footing)', 'For a pad footing both directions must be checked; the side parallel to the horizontal force governs, because there i < 1 (WE8).', 's-mp8', 't6']
+];
+/* gyakori közös segédek */
+const ttEl = (tag, cls, parent, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; };
+const ttShuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- rendező játék: nő vagy csökken a teherbírás? ---------- */
+(function sorter() {
+  const host = document.getElementById('srtGame'); if (!host) return;
+  const ITEMS = SRT_ITEMS;
+  const bar = ttEl('div', 'srt-bar', host);
+  const score = ttEl('span', 'srt-score', bar);
+  ttEl('span', 'srt-sp', bar);
+  const bSol = ttEl('button', 'kbtn', bar, 'Solution'); bSol.type = 'button';
+  const bRe = ttEl('button', 'kbtn', bar, 'Start again'); bRe.type = 'button';
+  const pool = ttEl('div', 'srt-pool', host); pool.setAttribute('aria-label', 'Changes waiting to be sorted');
+  const bins = ttEl('div', 'srt-bins', host);
+  const bin = (k, t, sub) => { const b = ttEl('div', 'srt-bin', bins); b.setAttribute('role', 'button'); b.tabIndex = 0; b.dataset.k = k; ttEl('div', 'srt-bin-h', b, `<b>${t}</b><small>${sub}</small>`); ttEl('div', 'srt-bin-l', b); return b; };
+  const binN = bin('n', 'Bearing resistance increases', 'larger R<sub>d</sub>'), binC = bin('c', 'Bearing resistance decreases', 'smaller R<sub>d</sub>');
+  const fb = ttEl('div', 'srt-fb', host); fb.setAttribute('aria-live', 'polite');
+  let st, sel = null;
+  const upd = () => { score.innerHTML = `Sorted: <b>${st.done}/${ITEMS.length}</b> · right first time: <b>${st.first}</b>`; };
+  const select = (i) => { sel = i; pool.querySelectorAll('.srt-chip').forEach(c => c.classList.toggle('sel', +c.dataset.i === i)); [binN, binC].forEach(b => b.classList.toggle('armed', i !== null)); };
+  const binAt = (x, y) => [binN, binC].find(b => { const r = b.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }) || null;
+  function place(i, k, quiet) {
+    const it = ITEMS[i], c = host.querySelector(`.srt-chip[data-i="${i}"]`); if (!c || c.classList.contains('placed')) return;
+    if (it.k === k) {
+      if (!st.tried.has(i) && !quiet) st.first++;
+      st.done++; c.classList.remove('sel'); c.classList.add('placed');
+      (k === 'n' ? binN : binC).querySelector('.srt-bin-l').appendChild(c);
+      if (!quiet) { fb.dataset.s = 'ok'; fb.innerHTML = `<b>✓ ${it.t}</b>${it.e}`; }
+    } else {
+      st.tried.add(i); c.classList.remove('bad'); void c.offsetWidth; c.classList.add('bad');
+      fb.dataset.s = 'bad'; fb.innerHTML = `<b>✗ Not quite – ${it.t}</b>${it.e}`;
+    }
+    select(null); upd();
+    if (st.done === ITEMS.length && !quiet) { fb.dataset.s = 'done'; fb.innerHTML = `<b>Done!</b>You have sorted all ${ITEMS.length} changes, ${st.first} of them at the first attempt.`; }
+  }
+  function chip(i) {
+    const c = ttEl('button', 'srt-chip', null, ITEMS[i].t); c.type = 'button'; c.dataset.i = i;
+    let drag = null;
+    c.addEventListener('pointerdown', (e) => { if (c.classList.contains('placed')) return; drag = { x: e.clientX, y: e.clientY, on: false }; try { c.setPointerCapture(e.pointerId); } catch (x) {} });
+    c.addEventListener('pointermove', (e) => {
+      if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.on && Math.hypot(dx, dy) > 6) { drag.on = true; c.classList.add('drag'); select(null); }
+      if (drag.on) { c.style.transform = `translate(${dx}px, ${dy}px)`; const b = binAt(e.clientX, e.clientY); [binN, binC].forEach(x => x.classList.toggle('hover', x === b)); }
+    });
+    c.addEventListener('pointerup', (e) => {
+      if (!drag) return; const was = drag.on; drag = null; c.classList.remove('drag'); c.style.transform = ''; [binN, binC].forEach(x => x.classList.remove('hover'));
+      if (c.classList.contains('placed')) return;
+      if (was) { const b = binAt(e.clientX, e.clientY); if (b) place(i, b.dataset.k); } else select(sel === i ? null : i);
+    });
+    c.addEventListener('pointercancel', () => { drag = null; c.classList.remove('drag'); c.style.transform = ''; });
+    c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!c.classList.contains('placed')) select(sel === i ? null : i); } });
+    return c;
+  }
+  [binN, binC].forEach(b => {
+    const go = () => { if (sel !== null) place(sel, b.dataset.k); };
+    b.addEventListener('click', go);
+    b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  function reset() {
+    st = { first: 0, done: 0, tried: new Set() }; sel = null;
+    pool.innerHTML = ''; [binN, binC].forEach(b => { b.querySelector('.srt-bin-l').innerHTML = ''; b.classList.remove('armed'); });
+    ttShuffle(ITEMS.map((x, i) => i)).forEach(i => pool.appendChild(chip(i)));
+    fb.dataset.s = ''; fb.innerHTML = '<b>Get started!</b>Drag the cards into the right box – or tap a card and then the box.';
+    upd();
+  }
+  bRe.addEventListener('click', reset);
+  bSol.addEventListener('click', () => {
+    ITEMS.forEach((it, i) => place(i, it.k, true));
+    fb.dataset.s = 'done'; fb.innerHTML = '<b>Solution</b>Every change is now in its place. Use Start again to try once more.';
+  });
+  reset();
+})();
+
+/* ---------- 40 igaz/hamis állítás egy listában, ragadós eredménysávval ---------- */
+(function tfList() {
+  const host = document.getElementById('tf'); if (!host) return;
+  const list = ttEl('div', 'tf2-list', host);
+  const score = ttEl('div', 'tf2-score', host);
+  let ans;
+  const upd = () => {
+    const done = ans.filter(a => a !== null).length, ok = ans.filter(a => a === true).length;
+    const verdict = done < TF_ITEMS.length ? '' : ok >= TF_ITEMS.length * 0.9 ? 'Excellent!' : ok >= TF_ITEMS.length * 0.7 ? 'Good result!' : 'Worth revising.';
+    score.innerHTML = `<span>Answered: <b>${done}/${TF_ITEMS.length}</b></span><span>Correct: <b>${ok}</b></span>` + (verdict ? `<span>${verdict}</span>` : '');
+    const rb = ttEl('button', null, score, 'Start again'); rb.type = 'button'; rb.addEventListener('click', build);
+  };
+  function build() {
+    ans = TF_ITEMS.map(() => null); list.innerHTML = '';
+    TF_ITEMS.forEach((it, k) => {
+      const row = ttEl('div', 'tf2-item', list);
+      ttEl('span', 'n', row, String(k + 1).padStart(2, '0'));
+      ttEl('p', 's', row, it.s);
+      const btns = ttEl('span', 'tf2-btns', row);
+      const e = ttEl('p', 'e', row); e.hidden = true;
+      const pick = (val, b) => {
+        if (ans[k] !== null) return;
+        ans[k] = val === it.a; b.classList.add(ans[k] ? 'right' : 'wrong'); btns.querySelectorAll('button').forEach(x => x.disabled = true);
+        row.classList.add(ans[k] ? 'ok' : 'bad');
+        e.innerHTML = `<b>${it.a ? 'True.' : 'False.'}</b> ${it.e}`; e.hidden = false; upd();
+      };
+      const bt = ttEl('button', null, btns, 'True'), bf = ttEl('button', null, btns, 'False'); bt.type = bf.type = 'button';
+      bt.addEventListener('click', () => pick(true, bt)); bf.addEventListener('click', () => pick(false, bf));
+    });
+    upd();
+  }
+  build();
+})();
+
+/* ---------- fogalomtár: keresés, szűrés témakörre, ugrás a fejezethez ---------- */
+(function glossary() {
+  const host = document.getElementById('gloss'); if (!host) return;
+  const norm = (x) => x.replace(/<[^>]+>/g, '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const TN = Object.fromEntries(GL_TOPICS);
+  const barEl = ttEl('div', 'gl-bar', host);
+  const inp = ttEl('input', 'gl-in', barEl); inp.type = 'search'; inp.placeholder = 'Search the terms… (e.g. effective, cu, sliding)'; inp.setAttribute('aria-label', 'Search the glossary');
+  const cnt = ttEl('span', 'gl-cnt', barEl);
+  const chips = ttEl('div', 'gl-chips', host); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Filter by topic');
+  const list = ttEl('dl', 'gl-list', host);
+  let topic = 'all';
+  const chip = (k, t) => { const b = ttEl('button', k === topic ? 'on' : '', chips, t); b.type = 'button'; b.addEventListener('click', () => { topic = k; chips.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); render(); }); };
+  chip('all', 'All'); GL_TOPICS.forEach(([k, t]) => chip(k, t));
+  function render() {
+    const q = norm(inp.value.trim()); list.innerHTML = ''; let n = 0;
+    for (const [term, def, go, tp] of GLOSSARY) {
+      if (topic !== 'all' && tp !== topic) continue;
+      if (q && !norm(term + ' ' + def).includes(q)) continue;
+      n++;
+      const it = ttEl('div', 'gl-i', list); it.dataset.t = tp;
+      ttEl('span', 'gl-tp', it, TN[tp]);
+      ttEl('dt', null, it, term);
+      const dd = ttEl('dd', null, it); ttEl('p', null, dd, def);
+      const a = ttEl('a', null, dd, 'Go to the chapter →'); a.href = '#' + go;
+    }
+    cnt.textContent = `${n} / ${GLOSSARY.length} terms`;
+    if (!n) ttEl('p', 'gl-none', list, 'No match – try a shorter part of a word.');
+  }
+  inp.addEventListener('input', render);
+  render();
+})();
+
+/* ---------- ragadós sávok és oldalon belüli ugrások ---------- */
+// az alfejezet-sáv a fejezetfülek alá kerül, a görgetési margó a kettő alá (így a cél nem csúszik a sávok mögé)
+function fitSticky() {
+  const t = document.querySelector('.chaptertabs'), s = document.getElementById('subNav'); if (!t || !s) return;
+  const th = t.offsetHeight; s.style.top = (th - 1) + 'px';
+  // az aktív fül a vízszintesen görgethető fülsorban is látszódjon
+  const w = document.getElementById('chTabs'), ab = w && w.querySelector('button.active');
+  if (ab && w.scrollWidth > w.clientWidth) { const wr = w.getBoundingClientRect(), br = ab.getBoundingClientRect(); if (br.left < wr.left) w.scrollLeft -= wr.left - br.left + 24; else if (br.right > wr.right) w.scrollLeft += br.right - wr.right + 24; }
+  const sh = s.style.display === 'none' ? 0 : s.offsetHeight;
+  document.documentElement.style.scrollPaddingTop = (th + sh + 8) + 'px';
+}
+// egy alfejezetre (vagy bármely azonosítóra) ugrás: előbb a fejezetet nyitja meg, aztán odagörget, és 3,3 s-ig
+// utánaigazít, ha a később felépülő tartalom (3D, ábrák) elmozdítja a célt; a felhasználó mozdulata leállítja
+function goSection(id) {
+  const t = document.getElementById(id); if (!t) return false;
+  const pg = t.closest('.chapter-page');
+  if (pg && !pg.classList.contains('active')) setChapter(pg.dataset.ch);
+  fitSticky();
+  const want = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const go = () => t.scrollIntoView({ block: 'start', behavior: 'instant' });
+  go(); requestAnimationFrame(go);
+  let user = false; const stop = () => { user = true; };
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(ev => addEventListener(ev, stop, { once: true, passive: true, capture: true }));
+  [250, 700, 1400, 2200, 3300].forEach(ms => setTimeout(() => { if (user) return; if (Math.abs(t.getBoundingClientRect().top - want()) > 24) go(); }, ms));
+  try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  return true;
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = decodeURIComponent(a.getAttribute('href').slice(1));
+  if (id === 'top') { e.preventDefault(); setChapter('bevezetes'); return; }
+  if (CHAPTERS.find(c => c.id === id)) { e.preventDefault(); setChapter(id); return; }
+  if (document.getElementById(id)) { e.preventDefault(); goSection(id); }
+});
+fitSticky();
+addEventListener('resize', fitSticky);
+addEventListener('load', fitSticky);
+// más oldalról alfejezet-horgonnyal érkezve (pl. #kt-5) – frissítéskor a helyreállítás (keep-pos) dönt
+if (window.__initSub && !(window.__keepPos && window.__keepPos.restoring)) setTimeout(() => goSection(window.__initSub), 60);
+</script>
 <style>
 /* Magyar tipográfia — kiegyensúlyozott, olvasható tördelés */
 body{text-wrap:pretty}
@@ -3528,7 +3959,7 @@ h1,h2,h3,h4{text-wrap:balance}
 main .rag,footer .rag{text-align:left!important}
 .nowrap{white-space:nowrap}
 /* ===== mobil: semmi se lógjon ki, minden egymás alá ===== */
-html,body{max-width:100%;overflow-x:hidden}
+html,body{max-width:100%;overflow-x:clip}
 h1,h2,h3,h4{overflow-wrap:anywhere}
 .klp,.kli{display:contents}
 .kli small{display:none}
