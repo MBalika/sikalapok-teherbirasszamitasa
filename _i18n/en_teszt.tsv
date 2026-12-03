@@ -73,7 +73,7 @@ bbd5f77	The earth pressure pushing the footing, K<sub>a</sub> = tan²(45° − �
 2504e76	Passive earth resistance (R<sub>p;d</sub>)
 6cecff0	Undrained sliding resistance: R<sub>d</sub> = A<sub>c</sub>·c<sub>u;k</sub> / γ<sub>R;h</sub>, at most 0.4·V<sub>d</sub> because of a possible gap between base and soil.
 511252a	Base adhesion
-dbaf4f7	For a cast-in-situ footing δ<sub>k</sub> = φ′<sub>k</sub>, for a precast one δ<sub>k</sub> = ⅔·φ′<sub>k</sub>.
+896ca3b	For a cast-in-situ footing δ<sub>k</sub> = φ′<sub>cv;k</sub>, for a precast one δ<sub>k</sub> = ⅔·φ′<sub>cv;k</sub>.
 c8fcf77	Base friction angle (δ<sub>k</sub>)
 71c0cd4	Drained sliding resistance: R<sub>d</sub> = V′<sub>k</sub>·tan δ<sub>k</sub> / γ<sub>R;h</sub>; only vertical load that certainly acts at the same time may be included, and c′ is neglected.
 2a4f38b	Base friction
@@ -177,8 +177,8 @@ dd4db04	In clay often only a half to two thirds; moreover, the soil in front of 
 7ecd18b	For drained sliding the cohesion c′ under the base is taken into account in full.
 c26236f	Because of a possible gap (water, air) between base and soil, the adhesion may not exceed 40 % of the design vertical load.
 2a101b6	For undrained sliding, base adhesion is also limited by R<sub>d</sub> ≤ 0.4·V<sub>d</sub>.
-16b1539	For a cast-in-situ footing δ<sub>k</sub> = φ′<sub>k</sub>, for a precast one ⅔·φ′<sub>k</sub>.
-7454938	For a precast footing the base friction angle is δ<sub>k</sub> = φ′<sub>k</sub>.
+711c29d	For a cast-in-situ footing δ<sub>k</sub> = φ′<sub>cv;k</sub>, for a precast one ⅔·φ′<sub>cv;k</sub>.
+c5d3956	For a precast footing the base friction angle is δ<sub>k</sub> = φ′<sub>cv;k</sub>.
 ea509dc	The other option is to lower the foundation base (q′ increases), but widening is usually simpler.
 70af3af	If V<sub>d</sub> > R<sub>d</sub>, widening the footing is usually the more practical solution.
 fe5cbc6	For bearing failure γ<sub>R</sub> = 1.4; 1.1 is the factor γ<sub>R;h</sub> for sliding.

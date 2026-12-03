@@ -63,8 +63,8 @@ c0de7a1	⏎        </details>⏎        <details open class="kg"><summary>Ground
 9d82a9c	⏎          <div class="klay" id="k-layers"></div>⏎          <div class="kbar"><button type="button" class="kbtn" id="k-addlay">+ layer</button><select id="k-soil"><option value="">Soil type preset…</option>
 4bc624d	</select></div>⏎          <p class="knote">The last layer extends downwards indefinitely. The bearing resistance is calculated with the parameters of the layer <b>below the foundation base</b>; q′ and the earth pressure follow from the whole layer sequence.</p>⏎        </details>⏎        <details class="kg"><summary>Sliding and partial factors</summary>⏎          
 09033f6	base friction δ
-7440f45	cast in situ: δ = φ
-15156a5	precast: δ = ⅔·φ
+dc120f2!	cast in situ: δ = φ′<sub>cv;k</sub>
+515a467	precast: δ = ⅔·φ′<sub>cv;k</sub>
 879f570	earth resistance on the resisting side
 4bbbee5	not taken into account
 0ba3a0b	at rest (K₀ = 1 − sinφ)
@@ -121,7 +121,7 @@ b3cfa53	 (resultant H = ${F(R.Hres,1)}${u})
 c65b45e	, over a width of L = ${F(S.L,2)} m
 44f7d8a	Horizontal design load
 21c8398	 (resultant of H: √(${F(R.HB,0)}² + ${F(R.HL,0)}²) = ${F(R.Hres,1)}${u}; on the safe side, the active earth pressure is added at full value)
-d51d86a	Base friction (${S.delta==='mono'?'monolit: δ = φ':'előregyártott: δ = ⅔·φ'} = ${F(R.deltaDeg,2)}°, tan δ = ${F(R.tgd,3)}; only the permanent vertical load contributes, cohesion is neglected): ${sub('R','d')} = ${sub('V','′k')}·tan δ / γ<sub>R;h</sub> = ${F(R.Vperm,1)}·${F(R.tgd,3)}/${F(S.gRh,2)} = <b>${F(R.RdS,1)}${u}</b>
+307dfce	Base friction (${S.delta==='mono'?'monolit: δ = φ′<sub>cv;k</sub>':'előregyártott: δ = ⅔·φ′<sub>cv;k</sub>'} = ${F(R.deltaDeg,2)}°, tan δ = ${F(R.tgd,3)}; only the permanent vertical load contributes, cohesion is neglected): ${sub('R','d')} = ${sub('V','′k')}·tan δ / γ<sub>R;h</sub> = ${F(R.Vperm,1)}·${F(R.tgd,3)}/${F(S.gRh,2)} = <b>${F(R.RdS,1)}${u}</b>
 23dfd61	Earth resistance is not taken into account: ${sub('R','p;d')} = 0
 cacbbfa	Earth resistance (${S.pass==='K0'?'nyugalmi, K₀ = 1 − sinφ':'passzív, K<sub>p</sub> = tg²(45° + φ/2)'}): ${sub('E',S.pass==='K0'?'0,k':'p,k')} = <b>${F(R.Ep.F,2)}${u}</b> → ${sub('R','p;d')} = ${F(S.mob,2)}·${F(R.Ep.F,2)}/${F(S.gRh,2)} = <b>${F(R.Rpd,1)}${u}</b>${S.pass==='Kp'&&S.mob>=0.99?' <span class="kwarn">⚠ a teljes passzív ellenállás csak nagy elmozdulásra mobilizálódik — agyagban gyakran csak 50–67 %-a vehető figyelembe</span>':''}
 35d070b	at rest, K₀ = 1 − sinφ

@@ -627,11 +627,11 @@ main ul.fleft li{text-align:left}
     <div class="panel" style="margin:8px 0">
       <h3 style="margin-top:0">A tervezés szokásos menete</h3>
       <ol style="padding-left:22px;line-height:1.95">
-        <li>az&nbsp;<b>alapozási sík</b> felvétele (teherbíró réteg, talajvíz, fagyhatár)</li>
         <li>az&nbsp;<b>alaptípus</b> kiválasztása</li>
+        <li>az&nbsp;<b>alapozási sík</b> felvétele (teherbíró réteg, talajvíz, fagyhatár)</li>
         <li>az&nbsp;<b>alapszélesség</b> meghatározása — talajtörés (teherbírás) és&nbsp;süllyedés ellenőrzéssel</li>
-        <li>az&nbsp;<b>alapszerkezet</b> méretezése (anyag, magasság, vasalás)</li>
         <li>az&nbsp;<b>állékonyság</b> ellenőrzése — elcsúszás, felborulás, felúszás</li>
+        <li>az&nbsp;<b>alapszerkezet</b> méretezése (anyag, magasság, vasalás)</li>
       </ol>
     </div>
     <div class="callout">A fejezet felépítése: a&nbsp;<b>teherbírás-számítás</b> (drénezett és&nbsp;drénezetlen eset), a&nbsp;<b>dolgozó keresztmetszet</b> és&nbsp;a&nbsp;<b>talajvíz</b> kezelése, a&nbsp;<b>megfelelőség</b> igazolása, végül az&nbsp;<b>elcsúszás-vizsgálat</b> (drénezett és&nbsp;drénezetlen).</div>
@@ -881,9 +881,9 @@ main ul.fleft li{text-align:left}
     <ul class="bullet">
       <li><b>H<sub>d</sub></b> — az&nbsp;alapsíkon működő vízszintes teher tervezési értéke; tartalmaznia kell az&nbsp;alaptestre ható <b>aktív földnyomás</b> tervezési értékét is.</li>
       <li><b>R<sub>d</sub></b> — az&nbsp;alapsíkon ébredő <b>nyírási (talp-) ellenállás</b> tervezési értéke.</li>
-      <li><b>R<sub>p;d</sub></b> — az&nbsp;alaptest oldalfelületén működő <b>(passzív) földnyomásból</b> származó ellenállás tervezési értéke.</li>
+      <li><b>R<sub>p;d</sub></b> — az&nbsp;alaptest oldalfelületén működő <b>földellenállásból</b> (a&nbsp;passzív földellenállás csökkentett hányadából vagy a&nbsp;nyugalmi földnyomásból) származó ellenállás tervezési értéke.</li>
     </ul>
-    <div class="callout warn"><b>R<sub>p;d</sub> óvatosan!</b> A&nbsp;homlokfal előtti talajt erózió vagy emberi beavatkozás eltávolíthatja, agyagnál a&nbsp;szezonális zsugorodás elválhat tőle. A&nbsp;teljes passzív földellenállás csak nagy elmozdulásra mobilizálódik, ezért agyagban gyakran csak a&nbsp;fele–kétharmada vehető figyelembe.</div>
+    <div class="callout warn"><b>R<sub>p;d</sub> óvatosan!</b> A&nbsp;homlokfal előtti talajt erózió vagy emberi beavatkozás eltávolíthatja, agyagnál a&nbsp;szezonális zsugorodás elválhat tőle. A&nbsp;teljes passzív földellenállás csak nagy elmozdulásra mobilizálódik, ezért agyagban gyakran csak a&nbsp;fele–kétharmada vehető figyelembe. A&nbsp;tervező dönthet úgy is, hogy helyette – a&nbsp;biztonság javára – a&nbsp;már kis elmozdulásnál is működő <b>nyugalmi földnyomással</b> (K<sub>0</sub>&nbsp;=&nbsp;1&nbsp;−&nbsp;sin&nbsp;φ′) számol; az&nbsp;MP10 mintapélda is így jár el. Ha a&nbsp;homlokfal előtti talaj elveszhet, R<sub>p;d</sub>&nbsp;=&nbsp;0.</div>
 
     <div class="grid c2">
       <div class="panel" style="margin:8px 0;border-top:3px solid var(--moss)">
@@ -891,7 +891,7 @@ main ul.fleft li{text-align:left}
         <div class="callout formula" style="margin:6px 0;text-align:center">R<sub>d</sub> = V′<sub>k</sub> · tg δ<sub>k</sub> / γ<sub>R;h</sub></div>
         <ul class="bullet" style="font-size:0.9rem">
           <li><b>V′<sub>k</sub></b> — a&nbsp;függőleges teher karakterisztikus értéke; csak a&nbsp;H<sub>d</sub>-vel <i>biztosan egyidejű</i> esetleges teher vehető bele.</li>
-          <li><b>δ<sub>k</sub></b> — a&nbsp;talp–talaj súrlódási szög: <b>monolit</b> alaptestnél δ<sub>k</sub>&nbsp;=&nbsp;φ′<sub>k</sub>, <b>előregyártottnál</b> δ<sub>k</sub>&nbsp;=&nbsp;⅔·φ′<sub>k</sub>.</li>
+          <li><b>δ<sub>k</sub></b> — a&nbsp;talp–talaj súrlódási szög: <b>monolit</b> (helyben betonozott) alaptestnél δ<sub>k</sub>&nbsp;=&nbsp;φ′<sub>cv;k</sub>, <b>előregyártottnál</b> δ<sub>k</sub>&nbsp;=&nbsp;⅔·φ′<sub>cv;k</sub>. A&nbsp;<b>kritikus állapotbeli</b> φ′<sub>cv;k</sub> a&nbsp;mértékadó, nem a&nbsp;csúcsszilárdsághoz tartozó φ′<sub>k</sub>: az&nbsp;elcsúszáshoz nagy elmozdulás kell, és&nbsp;ekkorra a&nbsp;talp menti talaj már túljut a&nbsp;csúcson, kritikus állapotba kerül.</li>
           <li>A&nbsp;talpon a&nbsp;<b>c′ kohéziót a&nbsp;biztonság javára elhanyagoljuk</b>.</li>
           <li><b>γ<sub>R;h</sub>&nbsp;=&nbsp;1,1</b> (DA-2*).</li>
         </ul>
@@ -1023,8 +1023,8 @@ main ul.fleft li{text-align:left}
     <h2>4. Egy híres eset: a transconai gabonasiló, 1913</h2>
     <div class="task-card">
       <div class="task-head"><h3 style="margin-top:18px">Ami a filmben történik, az valóban megtörtént</h3><span class="task-num">Winnipeg, Kanada</span></div>
-      <p>A transconai gabonasilót 1913 őszén, az elkészülte után rögtön elkezdték feltölteni, és <b>egy hónap alatt</b> majdnem tele hordták. A lemezalap alatt vastag, puha, telített agyag feküdt. A gyors feltöltés drénezetlen állapotot hozott létre: a pórusvíz nem tudott elszökni, a talaj szilárdsága nem nőtt a teherrel. Amikor az átlagos talpfeszültség elérte a kb. <b>300 kPa</b>-t, a talaj az egyik oldalon kitört, a másikon felpúposodott, és az épület egyetlen nap alatt mintegy <b>27°-ot dőlt</b> — maga a vasbeton siló szinte sértetlen maradt.</p>
-      <p>Évtizedekkel később a talajmintákon mért c<sub>u</sub> értékekkel visszaszámolt drénezetlen teherbírás a tényleges törőfeszültséggel <b>jó egyezést</b> mutatott — ez lett a drénezetlen (φ<sub>u</sub> = 0) teherbírás-számítás egyik klasszikus igazolása. A silót később aláalapozással kiegyenesítették, és évtizedekig használták.</p>
+      <p>A transconai gabonasilót 1913 őszén, az elkészülte után rögtön elkezdték feltölteni, és <b>egy hónap alatt</b> majdnem tele hordták. A lemezalap alatt vastag, puha, telített agyag feküdt. A gyors feltöltés drénezetlen állapotot hozott létre: a pórusvíz nem tudott elszökni, a talaj szilárdsága nem nőtt a teherrel. Amikor az átlagos talpfeszültség elérte a kb. <b>297 kPa</b>-t, a talaj az egyik oldalon kitört, a másikon felpúposodott, és az épület egyetlen nap alatt mintegy <b>27°-ot dőlt</b> — maga a vasbeton siló szinte sértetlen maradt.</p>
+      <p>Évtizedekkel később a talajmintákon mért c<sub>u</sub> értékekkel visszaszámolt drénezetlen teherbírás (kb. 307 kPa) a tényleges törőfeszültséggel <b>jó egyezést</b> mutatott — ez lett a drénezetlen (φ<sub>u</sub> = 0) teherbírás-számítás egyik klasszikus igazolása. A silót később aláalapozással kiegyenesítették, és évtizedekig használták.</p>
       <div class="callout note" style="margin:10px 0 4px"><b>Tanulság:</b> telített agyagon a feltöltés <b>üteme</b> ugyanolyan fontos, mint a teher nagysága. Ugyanaz a siló, ugyanaz a talaj — lassan, ütemezve feltöltve a víz elszökött volna, a talaj erősödött volna, és a siló állna. A „Két ütemben, pihentetéssel” forgatókönyv pontosan ezt mutatja.</div>
     </div>
   </section>
@@ -1745,11 +1745,11 @@ main ul.fleft li{text-align:left}
     </div>
     <div class="step"><h4>2. Elcsúszással szembeni ellenállás — talp-súrlódás</h4>
       <p>R<sub>d</sub> = V′<sub>k</sub>·tg δ<sub>k</sub> / γ<sub>R;h</sub>, &nbsp; ahol V′<sub>k</sub> = G<sub>z,k</sub> = 320 kN (tartalmazza az alaptest és a talaj önsúlyát is).</p>
-      <p>Monolit vasbeton alaptest → δ<sub>k</sub> = φ = 28° → tg δ<sub>k</sub> = <b>0,532</b>; &nbsp; γ<sub>R;h</sub> = 1,1</p>
+      <p>Monolit vasbeton alaptest → δ<sub>k</sub> = φ′<sub>cv;k</sub> = 28° (a&nbsp;megadott φ-t kritikus állapotbelinek tekintve) → tg δ<sub>k</sub> = <b>0,532</b>; &nbsp; γ<sub>R;h</sub> = 1,1</p>
       <p>R<sub>d</sub> = (320·0,532)/1,1 = <b>154,7 kN</b> &nbsp; <span style="color:var(--ink-mute)">→ R<sub>d</sub> = 154,7 &lt; H<sub>d</sub> = 163,6, tehát önmagában <b>nem elég</b>.</span></p>
     </div>
     <div class="step"><h4>3. Földellenállás (nyugalmi földnyomás) hozzávétele</h4>
-      <p>R<sub>p;d</sub> nyugalmi vagy passzív földnyomásból? A biztonság javára a <b>nyugalmi</b> földnyomással számolunk: K<sub>0</sub> = 1 − sin φ.</p>
+      <p>R<sub>p;d</sub> nyugalmi vagy passzív földnyomásból? Ez <b>tervezői döntés</b>: itt a biztonság javára a <b>nyugalmi</b> földnyomással számolunk: K<sub>0</sub> = 1 − sin φ.</p>
       <p>A nyugalmi földnyomás eredője E<sub>0,k</sub> = <b>15,1 kN</b> &nbsp;→&nbsp; R<sub>p;d</sub> = E<sub>0,k</sub>/γ<sub>R;h</sub> = 15,1/1,1 = <b>13,7 kN</b></p>
     </div>
     <div class="step"><h4>4. Megfelelőség</h4>
@@ -1770,7 +1770,7 @@ main ul.fleft li{text-align:left}
           <div class="cr"><label>γ<sub>R;h</sub> ellenállási tényező</label><input type="number" id="mp10-gR" value="1.1" step="0.05"></div>
           <div class="cr"><label>E<sub>0,k</sub> nyugalmi földnyomás (kN)</label><input type="number" id="mp10-E0" value="15.1" step="0.5"></div>
         </div>
-        <p class="calc-note">Monolit vasbeton alaptest → δ = φ. A feltétel: H<sub>d</sub> ≤ R<sub>d</sub> + R<sub>p;d</sub>. A nyugalmi földnyomás (R<sub>p;d</sub>) csak akkor vehető figyelembe, ha a föld biztosan nem fagy fel és nem távolítható el.</p>
+        <p class="calc-note">Monolit vasbeton alaptest → δ<sub>k</sub> = φ′<sub>cv;k</sub>. A feltétel: H<sub>d</sub> ≤ R<sub>d</sub> + R<sub>p;d</sub>. A nyugalmi földnyomás (R<sub>p;d</sub>) csak akkor vehető figyelembe, ha a föld biztosan nem fagy fel és nem távolítható el.</p>
         <div class="calc-results" id="mp10-res"></div>
       </div>
     </div>
@@ -1914,8 +1914,8 @@ main ul.fleft li{text-align:left}
       <h3>Elcsúszás (GEO)</h3>
       <ul class="bullet">
         <li>Az aktív földnyomás az alaptest h magasságú, L szélességű (sávalapnál 1 m) homlokfelületén, hatékony feszültségekkel, rétegenként K<sub>a</sub> = tg²(45° − φ/2) tényezővel adódik (a víznyomás a két oldalon kiegyenlítődik). Bekapcsolva állandó teherként H<sub>d</sub>-hez adódik: H<sub>d</sub> = γ<sub>H</sub>·H + γ<sub>G</sub>·E<sub>a,k</sub>, ahol H a vízszintes erők eredője — a földnyomást a biztonság javára teljes értékkel, iránytól függetlenül vesszük figyelembe.</li>
-        <li>Talp-súrlódást csak az állandó függőleges teher ad (V′<sub>k</sub> = G<sub>k</sub> az önsúllyal együtt), a kohéziót elhanyagoljuk: R<sub>d</sub> = V′<sub>k</sub>·tgδ / γ<sub>R;h</sub>, δ = φ (monolit) vagy ⅔·φ (előregyártott), a talp alatti réteg φ-jével.</li>
-        <li>Földellenállás az ellenálló oldalon választhatóan nincs, nyugalmi (K<sub>0</sub> = 1 − sinφ) vagy passzív (K<sub>p</sub> = tg²(45° + φ/2)), ugyanazon a homlokfelületen; R<sub>p;d</sub> = η·E<sub>k</sub>/γ<sub>R;h</sub>, ahol η a mobilizált hányad (a teljes passzív ellenállás csak nagy elmozdulásra mobilizálódik). Megfelel, ha H<sub>d</sub> ≤ R<sub>d</sub> + R<sub>p;d</sub>.</li>
+        <li>Talp-súrlódást csak az állandó függőleges teher ad (V′<sub>k</sub> = G<sub>k</sub> az önsúllyal együtt), a kohéziót elhanyagoljuk: R<sub>d</sub> = V′<sub>k</sub>·tgδ / γ<sub>R;h</sub>, δ<sub>k</sub> = φ′<sub>cv;k</sub> (monolit) vagy ⅔·φ′<sub>cv;k</sub> (előregyártott); φ′<sub>cv;k</sub>-ként a program a talp alatti réteg megadott φ-jét használja.</li>
+        <li>Földellenállás az ellenálló oldalon – tervezői döntés szerint – nincs, nyugalmi (K<sub>0</sub> = 1 − sinφ) vagy passzív (K<sub>p</sub> = tg²(45° + φ/2)), ugyanazon a homlokfelületen; R<sub>p;d</sub> = η·E<sub>k</sub>/γ<sub>R;h</sub>, ahol η a mobilizált hányad (a teljes passzív ellenállás csak nagy elmozdulásra mobilizálódik). Megfelel, ha H<sub>d</sub> ≤ R<sub>d</sub> + R<sub>p;d</sub>.</li>
         <li>Drénezetlen alternatíva: R<sub>d</sub> = A′·c<sub>u</sub>/γ<sub>R;h</sub>, és teljesülnie kell az R<sub>d</sub> ≤ 0,4·V<sub>d</sub> korlátnak — a program a kisebbet veszi figyelembe.</li>
       </ul>
       <h3>A 3D modell és a 2D metszet</h3>
@@ -2265,7 +2265,7 @@ const KALK = (function(){
           <p class="knote">Az utolsó réteg lefelé végtelen. A teherbírást az <b>alapsík alatti</b> réteg paramétereivel számoljuk; q′ és a földnyomás a teljes rétegsorból adódik.</p>
         </details>
         <details class="kg"><summary>Elcsúszás és parciális tényezők</summary>
-          ${sel('delta','talp-súrlódás δ',[['mono','monolit: δ = φ'],['two3','előregyártott: δ = ⅔·φ']])}
+          ${sel('delta','talp-súrlódás δ',[['mono','monolit: δ = φ′<sub>cv;k</sub>'],['two3','előregyártott: δ = ⅔·φ′<sub>cv;k</sub>']])}
           ${sel('pass','földellenállás az ellenálló oldalon',[['none','nem vesszük figyelembe'],['K0','nyugalmi (K₀ = 1 − sinφ)'],['Kp','passzív (K<sub>p</sub>)']])}
           ${fld('mob','mobilizált hányad','0','1','0.05','–','a földellenállásból')}
           ${chk('incEa',`az aktív földnyomás (${sub('E','a,k')}) állandó teherként ${sub('H','d')}-ben`)}
@@ -2432,7 +2432,7 @@ const KALK = (function(){
       h+=common(R);
       h+=step(4,`Aktív földnyomás az alaptest ${F(Math.min(S.h,S.D),2)} m magas homlokfelületén (rétegenként K<sub>a</sub> = tg²(45° − φ/2), hatékony feszültségekkel${R.strip?'':`, L = ${F(S.L,2)} m szélességen`}): ${sub('E','a,k')} = [${eaStr}]${R.strip?'':`·${F(S.L,2)}`} = <b>${F(R.Ea.F,2)}${u}</b>`);
       h+=step(5,`Vízszintes tervezési teher${R.HL>0?` (a H eredője: √(${F(R.HB,0)}² + ${F(R.HL,0)}²) = ${F(R.Hres,1)}${u}; az aktív földnyomást a biztonság javára teljes értékkel hozzáadjuk)`:''}: ${sub('H','d')} = ${S.Htype==='G'?`γ<sub>G</sub>`:`γ<sub>Q</sub>`}·H${S.incEa?` + γ<sub>G</sub>·${sub('E','a,k')}`:''} = ${F(R.gH,2)}·${F(R.Hres,1)}${S.incEa?` + ${F(S.gG,2)}·${F(R.Ea.F,2)}`:''} = <b>${F(R.HdS,1)}${u}</b>`);
-      h+=step(6,`Talp-súrlódás (${S.delta==='mono'?'monolit: δ = φ':'előregyártott: δ = ⅔·φ'} = ${F(R.deltaDeg,2)}°, tg δ = ${F(R.tgd,3)}; csak az állandó függőleges teher tart, a kohéziót elhanyagoljuk): ${sub('R','d')} = ${sub('V','′k')}·tg δ / γ<sub>R;h</sub> = ${F(R.Vperm,1)}·${F(R.tgd,3)}/${F(S.gRh,2)} = <b>${F(R.RdS,1)}${u}</b>`);
+      h+=step(6,`Talp-súrlódás (${S.delta==='mono'?'monolit: δ = φ′<sub>cv;k</sub>':'előregyártott: δ = ⅔·φ′<sub>cv;k</sub>'} = ${F(R.deltaDeg,2)}°, tg δ = ${F(R.tgd,3)}; csak az állandó függőleges teher tart, a kohéziót elhanyagoljuk): ${sub('R','d')} = ${sub('V','′k')}·tg δ / γ<sub>R;h</sub> = ${F(R.Vperm,1)}·${F(R.tgd,3)}/${F(S.gRh,2)} = <b>${F(R.RdS,1)}${u}</b>`);
       h+=step(7,S.pass==='none'?`Földellenállást nem veszünk figyelembe: ${sub('R','p;d')} = 0`:`Földellenállás (${S.pass==='K0'?'nyugalmi, K₀ = 1 − sinφ':'passzív, K<sub>p</sub> = tg²(45° + φ/2)'}): ${sub('E',S.pass==='K0'?'0,k':'p,k')} = <b>${F(R.Ep.F,2)}${u}</b> → ${sub('R','p;d')} = ${F(S.mob,2)}·${F(R.Ep.F,2)}/${F(S.gRh,2)} = <b>${F(R.Rpd,1)}${u}</b>${S.pass==='Kp'&&S.mob>=0.99?' <span class="kwarn">⚠ a teljes passzív ellenállás csak nagy elmozdulásra mobilizálódik — agyagban gyakran csak 50–67 %-a vehető figyelembe</span>':''}`);
       h+=step(8,`Drénezett ellenőrzés: ${sub('R','d')} + ${sub('R','p;d')} = ${F(R.RdS,1)} + ${F(R.Rpd,1)} = <b>${F(R.RsumS,1)}${u}</b>; kihasználtság ${sub('H','d')}/(${sub('R','d')}+${sub('R','p;d')}) = <b>${F(R.utilSl,0)} %</b>`);
       h+=vd(R.okSl,`${sub('R','d')} + ${sub('R','p;d')} = ${F(R.RsumS,0)}${u}`,`${sub('H','d')} = ${F(R.HdS,0)}${u}`);
@@ -3685,7 +3685,7 @@ const TF_ITEMS = [
   { s: 'A tervezési teher V<sub>d</sub> = 1,35·G<sub>k</sub> + 1,5·Q<sub>k</sub>, és a G<sub>k</sub> az alaptest és a leterhelő talaj súlyát is tartalmazza.', a: true, e: 'A G<sub>k</sub>-ban a felszerkezet, az alaptest és a feltöltés önsúlya is benne van.' },
   { s: 'Síkalapok talajtörésénél az ellenállási részleges tényező γ<sub>R</sub> = 1,1.', a: false, e: 'Talajtörésre γ<sub>R</sub> = 1,4; az 1,1 az elcsúszás γ<sub>R;h</sub> tényezője.' },
   { s: 'Ha V<sub>d</sub> > R<sub>d</sub>, a gyakorlatban általában az alaptest szélesítése a praktikusabb megoldás.', a: true, e: 'A másik lehetőség az alapsík mélyítése (nő a q′), de rendszerint a szélesítés az egyszerűbb.' },
-  { s: 'Előregyártott alaptestnél a talp–talaj súrlódási szög δ<sub>k</sub> = φ′<sub>k</sub>.', a: false, e: 'Monolit alaptestnél δ<sub>k</sub> = φ′<sub>k</sub>, előregyártottnál ⅔·φ′<sub>k</sub>.' },
+  { s: 'Előregyártott alaptestnél a talp–talaj súrlódási szög δ<sub>k</sub> = φ′<sub>cv;k</sub>.', a: false, e: 'Monolit alaptestnél δ<sub>k</sub> = φ′<sub>cv;k</sub>, előregyártottnál ⅔·φ′<sub>cv;k</sub>.' },
   { s: 'Drénezetlen elcsúszásnál a talp-adhézióra az R<sub>d</sub> ≤ 0,4·V<sub>d</sub> korlát is vonatkozik.', a: true, e: 'A talp–talaj hézag (víz, levegő) miatt az adhézió nem lehet nagyobb a tervezési függőleges teher 40 %-ánál.' },
   { s: 'Drénezett elcsúszásnál a talp alatti c′ kohéziót teljes értékkel beszámítjuk.', a: false, e: 'A talpon a c′ kohéziót a biztonság javára elhanyagoljuk: R<sub>d</sub> = V′<sub>k</sub>·tg δ<sub>k</sub> / γ<sub>R;h</sub>.' },
   { s: 'A teljes passzív földellenállás csak nagy elmozdulásra mobilizálódik, ezért gyakran csak egy része vehető figyelembe.', a: true, e: 'Agyagban gyakran csak a fele–kétharmada; a homlokfal előtti talajt ráadásul el is távolíthatják.' },
@@ -3739,7 +3739,7 @@ const GLOSSARY = [
   ['Elcsúszás', 'Az alaptest vízszintes elmozdulása az alapsík mentén; vizsgálni kell, ha a terhelésnek vízszintes összetevője van. Feltétel: H<sub>d</sub> ≤ R<sub>d</sub> + R<sub>p;d</sub>.', 'me-5', 't3'],
   ['Vízszintes tervezési teher (H<sub>d</sub>)', 'Az alapsíkon működő vízszintes teher tervezési értéke; az alaptestre ható aktív földnyomást is tartalmazza.', 'me-5', 't3'],
   ['Talp-súrlódás', 'Drénezett elcsúszási ellenállás: R<sub>d</sub> = V′<sub>k</sub>·tg δ<sub>k</sub> / γ<sub>R;h</sub>; csak a biztosan egyidejű függőleges teher vehető bele, a c′-t elhanyagoljuk.', 'me-5', 't3'],
-  ['Talp–talaj súrlódási szög (δ<sub>k</sub>)', 'Monolit alaptestnél δ<sub>k</sub> = φ′<sub>k</sub>, előregyártottnál δ<sub>k</sub> = ⅔·φ′<sub>k</sub>.', 'me-5', 't3'],
+  ['Talp–talaj súrlódási szög (δ<sub>k</sub>)', 'Monolit alaptestnél δ<sub>k</sub> = φ′<sub>cv;k</sub>, előregyártottnál δ<sub>k</sub> = ⅔·φ′<sub>cv;k</sub>.', 'me-5', 't3'],
   ['Talp-adhézió', 'Drénezetlen elcsúszási ellenállás: R<sub>d</sub> = A<sub>c</sub>·c<sub>u;k</sub> / γ<sub>R;h</sub>, legfeljebb 0,4·V<sub>d</sub> a talp–talaj hézag miatt.', 'me-5', 't3'],
   ['Passzív földellenállás (R<sub>p;d</sub>)', 'Az alaptest homlokfelülete előtti talaj ellenállása, K<sub>p</sub> = tg²(45° + φ/2); csak nagy elmozdulásra mobilizálódik teljesen, és a talaj el is tűnhet – óvatosan vehető figyelembe.', 'me-5', 't3'],
   ['Nyugalmi földnyomás (K<sub>0</sub>)', 'Elmozdulás nélküli földnyomás, K<sub>0</sub> = 1 − sin φ; az elcsúszásnál a biztonság javára a passzív helyett ezzel is számolhatunk (MP10).', 's-mp10', 't3'],
