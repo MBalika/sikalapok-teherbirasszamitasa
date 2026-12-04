@@ -626,11 +626,11 @@ main ul.fleft li{text-align:left}
     <div class="panel" style="margin:8px 0">
       <h3 style="margin-top:0">The usual design workflow</h3>
       <ol style="padding-left:22px;line-height:1.95">
-        <li>choosing the <b>foundation level</b> (bearing stratum, groundwater, frost depth)</li>
         <li>selecting the <b>foundation type</b></li>
+        <li>choosing the <b>foundation level</b> (bearing stratum, groundwater, frost depth)</li>
         <li>determining the <b>foundation width</b> — with bearing resistance (bearing failure) and settlement checks</li>
-        <li><b>structural design</b> of the foundation (material, depth, reinforcement)</li>
         <li>checking <b>stability</b> — sliding, overturning, uplift (flotation)</li>
+        <li><b>structural design</b> of the foundation (material, depth, reinforcement)</li>
       </ol>
     </div>
     <div class="callout">Structure of this chapter: the <b>bearing resistance calculation</b> (drained and undrained case), the treatment of the <b>effective foundation area</b> and the <b>groundwater</b>, the <b>verification of adequacy</b>, and finally the <b>sliding check</b> (drained and undrained).</div>
@@ -880,9 +880,9 @@ main ul.fleft li{text-align:left}
     <ul class="bullet">
       <li><b>H<sub>d</sub></b> — the design value of the horizontal load acting on the foundation base; it must also include the design value of the <b>active earth pressure</b> acting on the foundation.</li>
       <li><b>R<sub>d</sub></b> — the design value of the <b>shearing (base) resistance</b> mobilised at the foundation base.</li>
-      <li><b>R<sub>p;d</sub></b> — the design value of the resistance arising from the <b>(passive) earth pressure</b> acting on the side face of the foundation.</li>
+      <li><b>R<sub>p;d</sub></b> — the design value of the resistance arising from the <b>earth resistance</b> (a reduced share of the passive earth resistance, or the at-rest earth pressure) acting on the side face of the foundation.</li>
     </ul>
-    <div class="callout warn"><b>Use R<sub>p;d</sub> with caution!</b> The soil in front of the face can be removed by erosion or human intervention, and in clay seasonal shrinkage can separate it from the face. The full passive earth resistance is mobilised only at large displacements, so in clay often only one-half to two-thirds of it may be relied upon.</div>
+    <div class="callout warn"><b>Use R<sub>p;d</sub> with caution!</b> The soil in front of the face can be removed by erosion or human intervention, and in clay seasonal shrinkage can separate it from the face. The full passive earth resistance is mobilised only at large displacements, so in clay often only one-half to two-thirds of it may be relied upon. The designer may also decide to use instead – on the safe side – the <b>at-rest earth pressure</b> (K<sub>0</sub>&nbsp;=&nbsp;1&nbsp;−&nbsp;sin&nbsp;φ′), which already acts at small displacements; worked example WE10 does this too. If the soil in front of the face may be lost, R<sub>p;d</sub>&nbsp;=&nbsp;0.</div>
 
     <div class="grid c2">
       <div class="panel" style="margin:8px 0;border-top:3px solid var(--moss)">
@@ -890,7 +890,7 @@ main ul.fleft li{text-align:left}
         <div class="callout formula" style="margin:6px 0;text-align:center">R<sub>d</sub> = V′<sub>k</sub> · tan δ<sub>k</sub> / γ<sub>R;h</sub></div>
         <ul class="bullet" style="font-size:0.9rem">
           <li><b>V′<sub>k</sub></b> — the characteristic value of the vertical load; only the variable load that is <i>certainly concurrent</i> with H<sub>d</sub> may be included.</li>
-          <li><b>δ<sub>k</sub></b> — the base–soil friction angle: for a <b>cast-in-situ</b> foundation δ<sub>k</sub> = φ′<sub>k</sub>, for a <b>precast</b> one δ<sub>k</sub> = ⅔·φ′<sub>k</sub>.</li>
+          <li><b>δ<sub>k</sub></b> — the base–soil friction angle: for a <b>cast-in-situ</b> foundation δ<sub>k</sub> = φ′<sub>cv;k</sub>, for a <b>precast</b> one δ<sub>k</sub> = ⅔·φ′<sub>cv;k</sub>. The <b>critical state</b> angle φ′<sub>cv;k</sub> governs, not the peak φ′<sub>k</sub>: sliding needs a large displacement, by which time the soil along the base has passed its peak and reached the critical state.</li>
           <li>The <b>cohesion c′ at the base is neglected on the safe side</b>.</li>
           <li><b>γ<sub>R;h</sub> = 1.1</b> (DA-2*).</li>
         </ul>
@@ -1022,8 +1022,8 @@ main ul.fleft li{text-align:left}
     <h2>4. A famous case: the Transcona grain elevator, 1913</h2>
     <div class="task-card">
       <div class="task-head"><h3 style="margin-top:18px">What happens in the film really happened</h3><span class="task-num">Winnipeg, Canada</span></div>
-      <p>Filling of the Transcona grain elevator began in the autumn of 1913, straight after it was completed, and it was almost full <b>within a month</b>. Beneath the raft lay thick, soft, saturated clay. The fast filling created undrained conditions: the pore water could not escape, and the strength of the soil did not increase with the load. When the average contact pressure reached about <b>300 kPa</b>, the soil was pushed out on one side and heaved on the other, and within a single day the building tilted by some <b>27°</b> — the reinforced concrete silo itself remained almost undamaged.</p>
-      <p>Decades later, the undrained bearing resistance back-calculated from c<sub>u</sub> values measured on soil samples showed <b>good agreement</b> with the actual failure pressure — this became one of the classic confirmations of the undrained (φ<sub>u</sub> = 0) bearing resistance calculation. The silo was later straightened by underpinning and remained in use for decades.</p>
+      <p>Filling of the Transcona grain elevator began in the autumn of 1913, straight after it was completed, and it was almost full <b>within a month</b>. Beneath the raft lay thick, soft, saturated clay. The fast filling created undrained conditions: the pore water could not escape, and the strength of the soil did not increase with the load. When the average contact pressure reached about <b>297 kPa</b>, the soil was pushed out on one side and heaved on the other, and within a single day the building tilted by some <b>27°</b> — the reinforced concrete silo itself remained almost undamaged.</p>
+      <p>Decades later, the undrained bearing resistance back-calculated from c<sub>u</sub> values measured on soil samples (about 307 kPa) showed <b>good agreement</b> with the actual failure pressure — this became one of the classic confirmations of the undrained (φ<sub>u</sub> = 0) bearing resistance calculation. The silo was later straightened by underpinning and remained in use for decades.</p>
       <div class="callout note" style="margin:10px 0 4px"><b>Lesson:</b> on saturated clay the <b>rate</b> of filling matters just as much as the magnitude of the load. The same silo, the same soil — filled slowly, in stages, the water would have escaped, the soil would have gained strength, and the silo would still be standing upright. The “In two stages, with a rest period” scenario shows exactly this.</div>
     </div>
   </section>
@@ -1744,11 +1744,11 @@ main ul.fleft li{text-align:left}
     </div>
     <div class="step"><h4>2. Sliding resistance — base friction</h4>
       <p>R<sub>d</sub> = V′<sub>k</sub>·tan δ<sub>k</sub> / γ<sub>R;h</sub>, &nbsp; where V′<sub>k</sub> = G<sub>z,k</sub> = 320 kN (includes the self-weight of the foundation and the soil).</p>
-      <p>Cast-in-situ reinforced-concrete foundation → δ<sub>k</sub> = φ = 28° → tan δ<sub>k</sub> = <b>0.532</b>; &nbsp; γ<sub>R;h</sub> = 1.1</p>
+      <p>Cast-in-situ reinforced-concrete foundation → δ<sub>k</sub> = φ′<sub>cv;k</sub> = 28° (taking the given φ as the critical state value) → tan δ<sub>k</sub> = <b>0.532</b>; &nbsp; γ<sub>R;h</sub> = 1.1</p>
       <p>R<sub>d</sub> = (320·0.532)/1.1 = <b>154.7 kN</b> &nbsp; <span style="color:var(--ink-mute)">→ R<sub>d</sub> = 154.7 &lt; H<sub>d</sub> = 163.6, so on its own it is <b>not enough</b>.</span></p>
     </div>
     <div class="step"><h4>3. Adding earth resistance (at-rest earth pressure)</h4>
-      <p>R<sub>p;d</sub> from at-rest or passive earth pressure? On the safe side we use the <b>at-rest</b> earth pressure: K<sub>0</sub> = 1 − sin φ.</p>
+      <p>R<sub>p;d</sub> from at-rest or passive earth pressure? This is a <b>design decision</b>: here, on the safe side, we use the <b>at-rest</b> earth pressure: K<sub>0</sub> = 1 − sin φ.</p>
       <p>The resultant at-rest earth pressure E<sub>0,k</sub> = <b>15.1 kN</b> &nbsp;→&nbsp; R<sub>p;d</sub> = E<sub>0,k</sub>/γ<sub>R;h</sub> = 15.1/1.1 = <b>13.7 kN</b></p>
     </div>
     <div class="step"><h4>4. Adequacy</h4>
@@ -1769,7 +1769,7 @@ main ul.fleft li{text-align:left}
           <div class="cr"><label>γ<sub>R;h</sub> resistance factor</label><input type="number" id="mp10-gR" value="1.1" step="0.05"></div>
           <div class="cr"><label>E<sub>0,k</sub> at-rest earth pressure (kN)</label><input type="number" id="mp10-E0" value="15.1" step="0.5"></div>
         </div>
-        <p class="calc-note">Cast-in-situ reinforced-concrete foundation → δ = φ. Condition: H<sub>d</sub> ≤ R<sub>d</sub> + R<sub>p;d</sub>. The at-rest earth pressure (R<sub>p;d</sub>) may be relied upon only if the soil is certain not to freeze and cannot be removed.</p>
+        <p class="calc-note">Cast-in-situ reinforced-concrete foundation → δ<sub>k</sub> = φ′<sub>cv;k</sub>. Condition: H<sub>d</sub> ≤ R<sub>d</sub> + R<sub>p;d</sub>. The at-rest earth pressure (R<sub>p;d</sub>) may be relied upon only if the soil is certain not to freeze and cannot be removed.</p>
         <div class="calc-results" id="mp10-res"></div>
       </div>
     </div>
@@ -1913,8 +1913,8 @@ main ul.fleft li{text-align:left}
       <h3>Sliding (GEO)</h3>
       <ul class="bullet">
         <li>The active earth pressure acts on the front face of the foundation, of height h and width L (1 m for a strip footing); it is obtained with effective stresses, layer by layer, with the coefficient K<sub>a</sub> = tan²(45° − φ/2) (the water pressure is balanced on the two sides). When switched on, it is added to H<sub>d</sub> as a permanent load: H<sub>d</sub> = γ<sub>H</sub>·H + γ<sub>G</sub>·E<sub>a,k</sub>, where H is the resultant of the horizontal forces — on the safe side, the earth pressure is taken into account at full value, regardless of direction.</li>
-        <li>Base friction is provided only by the permanent vertical load (V′<sub>k</sub> = G<sub>k</sub> including self-weight), and cohesion is neglected: R<sub>d</sub> = V′<sub>k</sub>·tanδ / γ<sub>R;h</sub>, δ = φ (cast in situ) or ⅔·φ (precast), with the φ of the layer below the base.</li>
-        <li>Earth resistance on the resisting side can be set to none, at rest (K<sub>0</sub> = 1 − sinφ) or passive (K<sub>p</sub> = tan²(45° + φ/2)), on the same face; R<sub>p;d</sub> = η·E<sub>k</sub>/γ<sub>R;h</sub>, where η is the mobilised fraction (the full passive resistance is mobilised only at large displacements). Adequate if H<sub>d</sub> ≤ R<sub>d</sub> + R<sub>p;d</sub>.</li>
+        <li>Base friction is provided only by the permanent vertical load (V′<sub>k</sub> = G<sub>k</sub> including self-weight), and cohesion is neglected: R<sub>d</sub> = V′<sub>k</sub>·tanδ / γ<sub>R;h</sub>, δ<sub>k</sub> = φ′<sub>cv;k</sub> (cast in situ) or ⅔·φ′<sub>cv;k</sub> (precast); as φ′<sub>cv;k</sub> the program uses the given φ of the layer below the base.</li>
+        <li>Earth resistance on the resisting side – as the designer decides – can be set to none, at rest (K<sub>0</sub> = 1 − sinφ) or passive (K<sub>p</sub> = tan²(45° + φ/2)), on the same face; R<sub>p;d</sub> = η·E<sub>k</sub>/γ<sub>R;h</sub>, where η is the mobilised fraction (the full passive resistance is mobilised only at large displacements). Adequate if H<sub>d</sub> ≤ R<sub>d</sub> + R<sub>p;d</sub>.</li>
         <li>Undrained alternative: R<sub>d</sub> = A′·c<sub>u</sub>/γ<sub>R;h</sub>, and the limit R<sub>d</sub> ≤ 0.4·V<sub>d</sub> must also be satisfied — the program takes the smaller value.</li>
       </ul>
       <h3>The 3D model and the 2D section</h3>
@@ -2264,7 +2264,7 @@ const KALK = (function(){
           <p class="knote">The last layer extends downwards indefinitely. The bearing resistance is calculated with the parameters of the layer <b>below the foundation base</b>; q′ and the earth pressure follow from the whole layer sequence.</p>
         </details>
         <details class="kg"><summary>Sliding and partial factors</summary>
-          ${sel('delta','base friction δ',[['mono','cast in situ: δ = φ'],['two3','precast: δ = ⅔·φ']])}
+          ${sel('delta','base friction δ',[['mono','cast in situ: δ = φ′<sub>cv;k</sub>'],['two3','precast: δ = ⅔·φ′<sub>cv;k</sub>']])}
           ${sel('pass','earth resistance on the resisting side',[['none','not taken into account'],['K0','at rest (K₀ = 1 − sinφ)'],['Kp','passive (K<sub>p</sub>)']])}
           ${fld('mob','mobilised fraction','0','1','0.05','–','of the earth resistance')}
           ${chk('incEa',`the active earth pressure (${sub('E','a,k')}) as a permanent load in ${sub('H','d')}`)}
@@ -2431,7 +2431,7 @@ const KALK = (function(){
       h+=common(R);
       h+=step(4,`Active earth pressure on the ${F(Math.min(S.h,S.D),2)} m high front face of the foundation (layer by layer K<sub>a</sub> = tan²(45° − φ/2), with effective stresses${R.strip?'':`, over a width of L = ${F(S.L,2)} m`}): ${sub('E','a,k')} = [${eaStr}]${R.strip?'':`·${F(S.L,2)}`} = <b>${F(R.Ea.F,2)}${u}</b>`);
       h+=step(5,`Horizontal design load${R.HL>0?` (resultant of H: √(${F(R.HB,0)}² + ${F(R.HL,0)}²) = ${F(R.Hres,1)}${u}; on the safe side, the active earth pressure is added at full value)`:''}: ${sub('H','d')} = ${S.Htype==='G'?`γ<sub>G</sub>`:`γ<sub>Q</sub>`}·H${S.incEa?` + γ<sub>G</sub>·${sub('E','a,k')}`:''} = ${F(R.gH,2)}·${F(R.Hres,1)}${S.incEa?` + ${F(S.gG,2)}·${F(R.Ea.F,2)}`:''} = <b>${F(R.HdS,1)}${u}</b>`);
-      h+=step(6,`Base friction (${S.delta==='mono'?'cast in situ: δ = φ':'precast: δ = ⅔·φ'} = ${F(R.deltaDeg,2)}°, tan δ = ${F(R.tgd,3)}; only the permanent vertical load contributes, cohesion is neglected): ${sub('R','d')} = ${sub('V','′k')}·tan δ / γ<sub>R;h</sub> = ${F(R.Vperm,1)}·${F(R.tgd,3)}/${F(S.gRh,2)} = <b>${F(R.RdS,1)}${u}</b>`);
+      h+=step(6,`Base friction (${S.delta==='mono'?'cast in situ: δ = φ′<sub>cv;k</sub>':'precast: δ = ⅔·φ′<sub>cv;k</sub>'} = ${F(R.deltaDeg,2)}°, tan δ = ${F(R.tgd,3)}; only the permanent vertical load contributes, cohesion is neglected): ${sub('R','d')} = ${sub('V','′k')}·tan δ / γ<sub>R;h</sub> = ${F(R.Vperm,1)}·${F(R.tgd,3)}/${F(S.gRh,2)} = <b>${F(R.RdS,1)}${u}</b>`);
       h+=step(7,S.pass==='none'?`Earth resistance is not taken into account: ${sub('R','p;d')} = 0`:`Earth resistance (${S.pass==='K0'?'at rest, K₀ = 1 − sinφ':'passive, K<sub>p</sub> = tan²(45° + φ/2)'}): ${sub('E',S.pass==='K0'?'0,k':'p,k')} = <b>${F(R.Ep.F,2)}${u}</b> → ${sub('R','p;d')} = ${F(S.mob,2)}·${F(R.Ep.F,2)}/${F(S.gRh,2)} = <b>${F(R.Rpd,1)}${u}</b>${S.pass==='Kp'&&S.mob>=0.99?' <span class="kwarn">⚠ the full passive resistance is mobilised only at large displacements — in clay often only 50–67% of it may be relied upon</span>':''}`);
       h+=step(8,`Drained check: ${sub('R','d')} + ${sub('R','p;d')} = ${F(R.RdS,1)} + ${F(R.Rpd,1)} = <b>${F(R.RsumS,1)}${u}</b>; utilisation ${sub('H','d')}/(${sub('R','d')}+${sub('R','p;d')}) = <b>${F(R.utilSl,0)}%</b>`);
       h+=vd(R.okSl,`${sub('R','d')} + ${sub('R','p;d')} = ${F(R.RsumS,0)}${u}`,`${sub('H','d')} = ${F(R.HdS,0)}${u}`);
@@ -3684,7 +3684,7 @@ const TF_ITEMS = [
   { s: 'The design load is V<sub>d</sub> = 1.35·G<sub>k</sub> + 1.5·Q<sub>k</sub>, and G<sub>k</sub> also includes the weight of the footing and of the backfill on it.', a: true, e: 'G<sub>k</sub> contains the self-weight of the superstructure, the footing and the backfill.' },
   { s: 'For bearing failure of shallow foundations the partial resistance factor is γ<sub>R</sub> = 1.1.', a: false, e: 'For bearing failure γ<sub>R</sub> = 1.4; 1.1 is the factor γ<sub>R;h</sub> for sliding.' },
   { s: 'If V<sub>d</sub> > R<sub>d</sub>, widening the footing is usually the more practical solution.', a: true, e: 'The other option is to lower the foundation base (q′ increases), but widening is usually simpler.' },
-  { s: 'For a precast footing the base friction angle is δ<sub>k</sub> = φ′<sub>k</sub>.', a: false, e: 'For a cast-in-situ footing δ<sub>k</sub> = φ′<sub>k</sub>, for a precast one ⅔·φ′<sub>k</sub>.' },
+  { s: 'For a precast footing the base friction angle is δ<sub>k</sub> = φ′<sub>cv;k</sub>.', a: false, e: 'For a cast-in-situ footing δ<sub>k</sub> = φ′<sub>cv;k</sub>, for a precast one ⅔·φ′<sub>cv;k</sub>.' },
   { s: 'For undrained sliding, base adhesion is also limited by R<sub>d</sub> ≤ 0.4·V<sub>d</sub>.', a: true, e: 'Because of a possible gap (water, air) between base and soil, the adhesion may not exceed 40 % of the design vertical load.' },
   { s: 'For drained sliding the cohesion c′ under the base is taken into account in full.', a: false, e: 'On the safe side, the cohesion c′ at the base is neglected: R<sub>d</sub> = V′<sub>k</sub>·tan δ<sub>k</sub> / γ<sub>R;h</sub>.' },
   { s: 'The full passive earth resistance is mobilised only after a large displacement, so often only part of it can be taken into account.', a: true, e: 'In clay often only a half to two thirds; moreover, the soil in front of the footing may be removed.' },
@@ -3738,7 +3738,7 @@ const GLOSSARY = [
   ['Sliding', 'Horizontal movement of the footing along its base; it must be checked whenever the load has a horizontal component. Condition: H<sub>d</sub> ≤ R<sub>d</sub> + R<sub>p;d</sub>.', 'me-5', 't3'],
   ['Horizontal design load (H<sub>d</sub>)', 'The design value of the horizontal load acting on the base; it also includes the active earth pressure on the footing.', 'me-5', 't3'],
   ['Base friction', 'Drained sliding resistance: R<sub>d</sub> = V′<sub>k</sub>·tan δ<sub>k</sub> / γ<sub>R;h</sub>; only vertical load that certainly acts at the same time may be included, and c′ is neglected.', 'me-5', 't3'],
-  ['Base friction angle (δ<sub>k</sub>)', 'For a cast-in-situ footing δ<sub>k</sub> = φ′<sub>k</sub>, for a precast one δ<sub>k</sub> = ⅔·φ′<sub>k</sub>.', 'me-5', 't3'],
+  ['Base friction angle (δ<sub>k</sub>)', 'For a cast-in-situ footing δ<sub>k</sub> = φ′<sub>cv;k</sub>, for a precast one δ<sub>k</sub> = ⅔·φ′<sub>cv;k</sub>.', 'me-5', 't3'],
   ['Base adhesion', 'Undrained sliding resistance: R<sub>d</sub> = A<sub>c</sub>·c<sub>u;k</sub> / γ<sub>R;h</sub>, at most 0.4·V<sub>d</sub> because of a possible gap between base and soil.', 'me-5', 't3'],
   ['Passive earth resistance (R<sub>p;d</sub>)', 'The resistance of the soil in front of the footing, K<sub>p</sub> = tan²(45° + φ/2); it is fully mobilised only after a large displacement, and the soil may be removed – use it with caution.', 'me-5', 't3'],
   ['At-rest earth pressure (K<sub>0</sub>)', 'Earth pressure without displacement, K<sub>0</sub> = 1 − sin φ; for sliding it may be used instead of the passive value, on the safe side (WE10).', 's-mp10', 't3'],
