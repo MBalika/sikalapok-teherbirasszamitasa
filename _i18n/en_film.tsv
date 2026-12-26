@@ -1,0 +1,141 @@
+a0dd0a2	Design resistance
+445b27e	Design load
+2018a83	not satisfactory
+7f54348	satisfactory
+25b66af	foundation level
+642e8f0	Drag the 3D view sideways to rotate it.
+1d49cbf	=
+70b78f3	Direction B governs because the horizontal force is parallel to it. In direction L there is no inclination, so the resistance there is larger. The footing is satisfactory.
+a0c7d7b	6. Verification
+c58e2c1	=
+0888286	0.5·10·1.784·27.72·0.643·0.793 = <b>126 kPa</b>
+c9a7906	The weight term and the surcharge term are also multiplied by the shape and inclination factors. Without cohesion the third term is zero.
+df08024	5. The terms of the unit resistance
+fcb735a	s<sub>q</sub> = 1 + (B′/L′)·sin φ = <b>1.63</b>; s<sub>γ</sub> = 1 − 0.3·B′/L′ = <b>0.64</b>
+c3892a0	For a pad footing the shape factors also come in, and because of the horizontal force so do the inclination factors. The soil has no cohesion, so the cohesion term vanishes.
+b923749	4. Bearing capacity, shape and inclination factors
+793f1e1	=
+4c2b343	q′ = 18·1.0 + (19 − 10)·0.5 + (20 − 10)·0.1 = <b>23.5 kPa</b>
+8085b6e	At foundation level the weight of the soil beside the footing acts as a surcharge. Below the groundwater only the effective unit weight counts because of buoyancy – below foundation level too.
+bcd3a50	3. Overburden pressure and γ′ with groundwater
+939ec9a	The horizontal force acts at the top of the footing, so it gives a moment at foundation level: the resultant is eccentric in direction B. The effective area is the effective width times the length.
+c3df343	2. Eccentricity and effective width
+eabb7c0	To the column load we add the weight of the footing and of the fill resting on it. There is no vertical variable load, and the horizontal force does not increase the vertical design load.
+a1778ae	1. The design load
+7ab5807	Q<sub>x,k</sub> = 100 kN, horizontal
+fcc9fc5	G<sub>z,k</sub> = 1000 kN, central
+f2d71cb	Sandy gravel: γ<sub>sat</sub> = 20 kN/m³, φ = 32°, c = 0
+d792a51	Pad footing: B = 2.0 m, L = 1.5 m, h = 1.2 m; foundation level −1.6 m
+8cc0dac	A pad footing rests on sandy gravel. The vertical load is central and the horizontal force is parallel to side B. The groundwater is 0.6 m above foundation level. Is the footing satisfactory against bearing failure?
+e4b2e81	The problem
+82c52fd	<span class="mpf-badge">Film</span><span class="mpf-title">The solution of WE8, step by step</span><span class="mpf-meta">7 steps · about 3 min</span>
+1de58f1	Because of the inclined base the resistance falls from 737 to 672 kN/m, but the reserve is still sufficient: the footing is satisfactory.
+8ba8464	6. Verification and comparison
+ab64efa	The three terms of Worked example 3 are now also multiplied by the base inclination factors, so each of them becomes smaller.
+771bfba	5. Resistance with the base inclination factors
+7d204d4	b<sub>c</sub> = b<sub>q</sub> − (1 − b<sub>q</sub>)/(N<sub>c</sub>·tan φ) = <b>0.909</b>
+01106d2	b<sub>q</sub> = b<sub>γ</sub> = (1 − α·tan φ)² = (1 − 0.0873·tan 26°)² = <b>0.917</b>
+15c866e	The bearing capacity and inclination factors are the same as in Worked example 3. Because of the inclined base, base inclination factors also come in: they reduce all three terms.
+c1f344b	4. Factors: the base inclination factor is new
+1b67e34	q′ = 18·0.8 + (19 − 10)·0.3 + (20 − 10)·0.3 = <b>20.1 kPa</b>
+630f5c6	The groundwater is at the same level, so the surcharge and the effective unit weight do not change.
+17e43bd	3. Overburden pressure and γ′ – unchanged
+dd609d3	The eccentricity does not change either: the resultant acts at the same place, and the same 1.209 m wide part of the footing is effective.
+f4fd448	The magnitude of the loads does not change, so the design load is the same as in Worked example 3.
+56a7003	G<sub>x,k</sub> = 30 kN/m; base inclination α = 5°
+93367b4	Strip footing: B = 1.3 m, h = 1.0 m; foundation level −1.4 m
+12b7c00	The same strip footing as in Worked example 3, with a single difference: the base is inclined at 5°. How does the design resistance change?
+6395c2c	<span class="mpf-badge">Film</span><span class="mpf-title">The solution of WE7, step by step</span><span class="mpf-meta">7 steps · about 2.5 min</span>
+6f45232	The larger eccentricity gives a smaller effective width: the resistance falls from 737 to 641 kN/m, and the footing just fails to be satisfactory.
+b9568ae	=
+02da2c7	The smaller effective width reduces the weight term, and the unit resistance also has to be multiplied by a smaller width.
+b90d574	5. Resistance with the smaller width B′
+ad16f53	The bearing capacity factors are the same. The inclination factors hardly change: the magnitude of the load is the same, only the effective area is smaller.
+5b7aede	4. Factors
+2e1d478	With the larger eccentricity the moment of the variable load is much greater than that of the horizontal force. The resultant moves further from the axis and the effective width decreases.
+b15b806	2. Eccentricity – this grows
+eadd4d7	G<sub>x,k</sub> = 30 kN/m, horizontal
+1b54fa8	The same strip footing as in Worked example 3, with a single difference: the eccentricity of the variable load grows from 0.3 m to 0.5 m. How does the design resistance change?
+ff40f02	<span class="mpf-badge">Film</span><span class="mpf-title">The solution of WE6, step by step</span><span class="mpf-meta">7 steps · about 2.5 min</span>
+bc628c9	The two moments add up and the effective width decreases: the resistance falls from 737 to 568 kN/m, and the footing is no longer satisfactory.
+f430b47	=
+e4c438e	0.5·10·0.948·10.59·0.836 = <b>42 kPa</b>
+c0a31d7	The smaller effective width reduces the weight term, but the main loss comes with the area: the unit resistance is multiplied by a smaller width.
+dbb0555	Now the moments of the horizontal force and of the eccentric load act in the same direction, so they add up. The eccentricity grows almost fourfold and the effective width decreases.
+2590011	2. Eccentricity – this changes
+047a24c	G<sub>x,k</sub> = 30 kN/m, in the reversed direction
+b76b08f	The same strip footing as in Worked example 3, with a single difference: the direction of the horizontal force is reversed. How does the design resistance change?
+98a795b	<span class="mpf-badge">Film</span><span class="mpf-title">The solution of WE5, step by step</span><span class="mpf-meta">7 steps · about 2.5 min</span>
+c482319	With deeper groundwater there is less buoyancy, so the surcharge and the effective unit weight are larger: the resistance rises from 737 to 808 kN/m.
+4472917	=
+13b5c8c	0.5·15.3·1.209·10.59·0.841 = <b>82 kPa</b>
+2fbe10a	The larger effective unit weight increases the weight term, and the larger surcharge increases the second term. The cohesion term does not change.
+c0e01c8	5. The three terms of the unit resistance
+184b216	The bearing capacity and inclination factors do not change: the friction angle and the inclination of the load are the same as in Worked example 3.
+4f3a7f8	4. Factors – unchanged
+0fdd8b1	γ′ = 10 + (18 − 10)·(1.4/1.209 − 0.5) = <b>15.3 kN/m³</b>
+4ef9e35	0.5·B′ < t<sub>wd</sub> < 1.5·B′ → linear transition
+eb92573	There is now no water above foundation level, so the surcharge is calculated with the moist unit weight. Below foundation level the water acts only partly: the unit weight lies between the effective and the moist value.
+c7bc30e	3. Overburden pressure and γ′ – this changes
+5fd76c5	The load does not depend on the groundwater: the design load is the same as in Worked example 3.
+67ccf4a	Groundwater below foundation level: t<sub>wd</sub> = 1.4 m
+031d144	The same strip footing and the same loads as in Worked example 3. The only difference: the groundwater is 2 m deeper, 1.4 m below foundation level. How does the design resistance change?
+0c6a4a8	<span class="mpf-badge">Film</span><span class="mpf-title">The solution of WE4, step by step</span><span class="mpf-meta">7 steps · about 3 min</span>
+286b26b	The characteristic resistance is the unit value times the effective area. The design resistance is greater than the design load: the footing is satisfactory.
+15f9ca7	=
+b9f8804	The three terms of the bearing resistance: the weight of the failure body, the surcharge beside the footing and the cohesion on the slip surface. Each is multiplied by its own modifying factors.
+46a2ed3	f = H<sub>k</sub>/(V<sub>k</sub> + A′·c·cot φ) = 30/534 = <b>0.0562</b>
+918ae41	The bearing capacity factors depend on the friction angle. Because of the horizontal force the load is inclined: the inclination factors take this into account and reduce all three terms.
+2ac75e9	4. Bearing capacity and inclination factors
+fb5e2cc	The moments of the horizontal force and of the eccentric load act in opposite directions, so they partly cancel out. The resultant shifts slightly from the axis: only the width B′ of the footing is effective.
+6c00cb2	To the load from the wall we add the weight of the footing and of the fill resting on it. The permanent loads are multiplied by 1.35, the variable load by 1.5.
+8cee28a	Silty sand: γ<sub>sat</sub> = 20 kN/m³, φ = 26°, c = 30 kPa
+11e6b15	A strip footing carries a central permanent load, an eccentric variable load and a horizontal load. The groundwater is 0.6 m above foundation level. Is the footing satisfactory against bearing failure in the drained case?
+1c87c2e	<span class="mpf-badge">Film</span><span class="mpf-title">The solution of WE3, step by step</span><span class="mpf-meta">7 steps · about 3.5 min</span>
+39b7130	stiff clay
+4b73e06	=
+2263dea	In the undrained state the stiff clay carries the load even with a width of 1.1 m: the design resistance is much greater than the design load.
+f35c89c	5. Verification
+5f5eae0	=
+88580a5	=
+161e7ac	The bearing resistance comes from the undrained shear strength acting on the slip surface, to which the surcharge beside the footing is added.
+5e0dd01	4. Undrained resistance
+b223faf	If the friction angle is zero, the weight of the soil does not increase the bearing resistance: only the cohesion factor remains. Strip footing, horizontal base, vertical load: the modifying factors are 1.
+5586c96	3. Bearing capacity factor
+4310c45	In the undrained case we work with total stresses: the buoyancy of water is not taken into account. The weight of the soil beside the footing acts as a surcharge here too.
+f14c37e	2. Overburden pressure: total stress
+3909292	The load is the same as in Worked example 1: the weight of the footing and of the fill resting on it is added to the load from the wall.
+c2ffb5a	Loads: G<sub>v,k</sub> = 220 kN/m, Q<sub>v,k</sub> = 70 kN/m
+0a2a24a	Clay: φ<sub>u</sub> = 0°, c<sub>u</sub> = 150 kPa
+692d2a3	Strip footing: B = 1.1 m, h = 0.6 m; foundation level −1.1 m
+b22d069	The same strip footing and the same load as in Worked example 1, but now there is stiff, cohesive clay below the footing. Is the 1.1 m wide footing satisfactory in the undrained case?
+37a358d	<span class="mpf-badge">Film</span><span class="mpf-title">The solution of WE2, step by step</span><span class="mpf-meta">6 steps · about 2 min</span>
+dfbb5e4	=
+89852fe	We widen the footing to 1.3 m. Its weight increases slightly, but on the larger area the resistance grows much more: now it is satisfactory.
+3d08804	6. Solution: a wider footing
+7b337dc	=
+904aa8d	The characteristic resistance is the unit value times the effective area. The design resistance is smaller than the design load: the 1.1 m wide footing is not satisfactory.
+666dd9b	=
+785ad63	The bearing resistance has three parts: the weight of the failure body, the surcharge beside the footing and the cohesion acting on the slip surface. The design resistance is obtained by dividing by the partial factor.
+a7e6f8a	4. The three terms of the unit resistance
+7574753	N<sub>γ</sub> = 2·(N<sub>q</sub> − 1)·tan φ = <b>7.66</b>
+93f8811	N<sub>c</sub> = (N<sub>q</sub> − 1)·cot φ = <b>19.32</b>
+98e6539	N<sub>q</sub> = e<sup>π·tan φ</sup>·tan²(45° + φ/2) = <b>9.60</b>
+d25eef0	The three bearing capacity factors depend only on the angle of internal friction. For a strip footing with a central vertical load and a horizontal base, all the modifying factors are 1.
+c3e2486	3. Bearing capacity factors
+81c6cea	Groundwater deep: γ′ = γ = <b>18 kN/m³</b>
+5677342	At foundation level the weight of the soil beside the footing acts as a surcharge: it makes it harder for the ground to be pushed aside. The unit weight of the soil below foundation level depends on the position of the groundwater.
+e90997a	2. Overburden pressure at foundation level
+605b408	Silty sand: γ = 18 kN/m³, φ = 24°, c = 12 kPa
+b2bd5d7	Strip footing: B = 1.1 m, b = 0.3 m, h = 0.6 m; foundation level −1.1 m
+25aca72	A strip footing rests on silty sand, surrounded by sandy gravel fill. The load is central and vertical, and the groundwater is deep. Is the footing satisfactory against bearing failure in the drained case?
+130efaa	<span class="mpf-badge">Film</span><span class="mpf-title">The solution of WE1, step by step</span><span class="mpf-meta">7 steps · about 3 min</span>
+a327c8a	Speed
+c7375bb	Timeline
+3fd5898	Restart
+cd5ebee	Next step
+da5d8ee	Previous step
+e772aba	Pause
+4f7dc07	Play
+3d5127c	The film cannot be loaded right now. The derivation of the solution can be read below.
+505ca76	The solution as a film

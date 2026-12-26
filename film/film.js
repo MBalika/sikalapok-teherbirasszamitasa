@@ -16,18 +16,18 @@ export const fmt = (v, d = 2) => { const s = Math.abs(v).toFixed(d); return (v <
 const FONT = "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
 const RC = new Map();
 function runs(html) {
-  let r = RC.get(html); if (r) return r; r = []; let sub = false, b = false;
+  let r = RC.get(html); if (r) return r; r = []; let sub = false, sup = false, b = false;
   const clean = (s) => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
     .replace(/[\u00AD\u200B\u2060]/g, '').replace(/[\u00A0\u202F]/g, ' ').replace(/\u2011/g, '-');
-  String(html).split(/(<\/?(?:sub|b|strong)>)/i).forEach((p) => {
-    if (!p) return; const m = /^<(\/)?(sub|b|strong)>$/i.exec(p);
-    if (m) { if (m[2].toLowerCase() === 'sub') sub = !m[1]; else b = !m[1]; }
-    else { const s = clean(p.replace(/<[^>]+>/g, '')); if (s) r.push({ s, sub, b }); }
+  String(html).split(/(<\/?(?:sub|sup|b|strong)>)/i).forEach((p) => {
+    if (!p) return; const m = /^<(\/)?(sub|sup|b|strong)>$/i.exec(p);
+    if (m) { const k = m[2].toLowerCase(); if (k === 'sub') sub = !m[1]; else if (k === 'sup') sup = !m[1]; else b = !m[1]; }
+    else { const s = clean(p.replace(/<[^>]+>/g, '')); if (s) r.push({ s, sub, sup, b }); }
   });
   RC.set(html, r); return r;
 }
 export function richW(ctx, html, size = 13, weight = 600) {
-  let w = 0; for (const r of runs(html)) { ctx.font = `${r.b ? 800 : weight} ${r.sub ? size * 0.7 : size}px ${FONT}`; w += ctx.measureText(r.s).width; } return w;
+  let w = 0; for (const r of runs(html)) { ctx.font = `${r.b ? 800 : weight} ${r.sub || r.sup ? size * 0.7 : size}px ${FONT}`; w += ctx.measureText(r.s).width; } return w;
 }
 let REC = null, RTAG = '';   // ellenőrzéshez (tools/qa/film.py --scan): a kirajzolt feliratok befoglaló téglalapjai
 export function rich(ctx, html, x, y, o = {}) {
@@ -45,7 +45,7 @@ export function rich(ctx, html, x, y, o = {}) {
   for (const pass of (o.halo === false || o.box ? [1] : [0, 1])) {
     let px = cx;
     for (const r of runs(html)) {
-      const fs = r.sub ? size * 0.7 : size, yy = y + (r.sub ? size * 0.25 : 0);
+      const fs = r.sub || r.sup ? size * 0.7 : size, yy = y + (r.sub ? size * 0.25 : r.sup ? -size * 0.4 : 0);
       ctx.font = `${r.b ? 800 : weight} ${fs}px ${FONT}`;
       if (pass === 0) { ctx.strokeStyle = o.halo || 'rgba(255,255,255,.94)'; ctx.lineWidth = Math.max(3, size * 0.32); ctx.strokeText(r.s, px, yy); }
       else { ctx.fillStyle = o.color || '#1B2530'; ctx.fillText(r.s, px, yy); }

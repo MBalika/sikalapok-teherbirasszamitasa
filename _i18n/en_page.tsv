@@ -368,9 +368,6 @@ c5fbda6	Figure — cross-section
 2f43ef5	plan view
 8912339	the check must be carried out in both the B and L directions
 82d4828	1. Vertical load acting at the foundation base
-a34bcb4	Fill: G<sub>f,k</sub> = (B·L − b·l)·t·γ = (2·1.5 − 0.4·0.4)·0.4·18 = <b>20.5 kN</b>; &nbsp; Foundation: G<sub>b,k</sub> = B·L·h·γ<sub>b</sub> = 2·1.5·1.2·25 = <b>90 kN</b>
-9b170aa	G<sub>k</sub> = 1000 + 20.5 + 90 = <b>1110.5 kN</b>; &nbsp; V<sub>d</sub> = 1.35·1110.5 + 1.5·0 = <b>1499 kN</b> &nbsp;<span style="color:var(--ink-mute)">(buoyancy is neglected)</span>
-2c195e9	V<sub>k</sub> = G<sub>k</sub> = 1110.5 kN; &nbsp; H<sub>k</sub> = Q<sub>x,k</sub> = 100 kN
 0b7ca4e	3. q′ and γ′ (with groundwater)
 95ec0ae	q′ = 18·1.0 + (19−10)·0.5 + (20−10)·0.1 = 18 + 4.5 + 1.0 = <b>23.5 kPa</b>
 0743c9d	Water above the base → t<sub>wd</sub>/B′ &lt; 0.5 → γ′ = γ<sub>sat</sub> − γ<sub>w</sub> = 20 − 10 = <b>10 kN/m³</b>
@@ -617,3 +614,6 @@ acedbbe	<b>Result:</b> R<sub>d</sub> + R<sub>p;d</sub> = 168.4 kN &gt; H<sub>d</
 7e57e8e	<b>Result:</b> R<sub>d</sub> = 177 kN &gt; H<sub>d</sub> = 163.6 kN <wbr>→ <b>ADEQUATE.</b> ✓ &nbsp; The undrained base adhesion is sufficient on its own (in the drained case the earth resistance was also needed).
 0a81e34	Check the adequacy of the <b>pad footing</b> (B = 0.95 m, L = 1.45 m) shown in the figure against horizontal sliding (GEO, drained). h = 0.95 m; t = 2.05 m; t<sub>fill</sub> = 3.0 m; γ<sub>b</sub> = 25 kN/m³. Loads: <b>G<sub>z,k</sub> = 490 kN</b> (permanent) and <b>Q<sub>z,k</sub> = 610 kN</b> (variable) vertical, plus <b>Q<sub>x,k</sub> = 250 kN</b> horizontal; e<sub>b</sub> = 0.04 m. The vertical loads include the weight of the foundation and of the soil lying above it. The groundwater is 0.95 m above the foundation base (h<sub>GWL</sub>). <b>Sand fill:</b> γ = 19.5 kN/m³, γ<sub>sat</sub> = 20.5 kN/m³, φ = 32°, c = 0 kPa; <b>silt:</b> γ = 19.5 kN/m³, γ<sub>sat</sub> = 20.5 kN/m³, φ = 16°, c = 40 kPa. Between the foundation and the soil, <b>δ = ⅔·φ</b> is to be used.
 0e10ad0	<b>Result:</b> R<sub>d</sub> + R<sub>p;d</sub> = 267.2 kN &lt; H<sub>d</sub> = 400.65 kN <wbr>→ <b>NOT ADEQUATE.</b> ✗ &nbsp; Because of the large horizontal load, the base friction and the full passive earth resistance together are still not enough; a larger foundation width or deeper embedment is needed.
+5f8e4ae	V<sub>k</sub> = G<sub>k</sub> = 1110.4 kN; &nbsp; H<sub>k</sub> = Q<sub>x,k</sub> = 100 kN
+818e614	G<sub>k</sub> = 1000 + 20.4 + 90 = <b>1110.4 kN</b>; &nbsp; V<sub>d</sub> = 1.35·1110.4 + 1.5·0 = <b>1499 kN</b> &nbsp;<span style="color:var(--ink-mute)">(buoyancy is neglected)</span>
+5b9a679	Fill: G<sub>f,k</sub> = (B·L − b·l)·t·γ = (2·1.5 − 0.4·0.4)·0.4·18 = <b>20.4 kN</b>; &nbsp; Foundation: G<sub>b,k</sub> = B·L·h·γ<sub>b</sub> = 2·1.5·1.2·25 = <b>90 kN</b>

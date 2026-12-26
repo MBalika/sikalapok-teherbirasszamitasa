@@ -2,15 +2,15 @@
 """A mintapélda-filmek HTML-blokkjai a _tools/film/filmek.py leírásaiból.
    python3 _tools/film/gen.py        → beírja vagy frissíti a blokkokat az index.html-ben, és kiírja a lépések hosszát, olvasási tempóját
    python3 _tools/film/gen.py en     → a hiányzó fordításokat (_i18n/missing.tsv) a leírások angol párjaiból pótolja (_i18n/en_film.tsv végére)
-A leírásban minden szöveg „magyar || angol”; a csak képletből álló sor angol párja „=” (a POST adja a tizedespontot és az angol indexeket).
-Írásmód: X_{talp} → alsó index, **…** → félkövér. A lépés hossza: max(a jelenet hossza, betűszám / TEMPO); a képletek ideje (s) a lépés jelenetidejében áll."""
+A leírásban minden szöveg „magyar || angol”; a csak képletből álló sor angol párja a magyar sor tizedesponttal (a rövid, indexes képletcímkéket a build maga alakítja át).
+Írásmód: X_{talp} → alsó index, e^{x} → felső index, **…** → félkövér. A lépés hossza: max(a jelenet hossza, betűszám / TEMPO); a képletek ideje (s) a lépés jelenetidejében áll."""
 import os, re, sys, math, html
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, HERE)
 from filmek import FILMS
 TEMPO = 11.6   # betű/másodperc: a lépés címe, szövege és képletei együtt (a formázás skill szerint legfeljebb 12 az átlag, 13 a csúcs)
 
 def mk(s):
-    s = re.sub(r'_\{([^}]*)\}', r'<sub>\1</sub>', s); return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
+    s = re.sub(r'_\{([^}]*)\}', r'<sub>\1</sub>', s); s = re.sub(r'\^\{([^}]*)\}', r'<sup>\1</sup>', s); return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
 def pair(s):
     if ' || ' in s: a, b = s.split(' || ', 1); return mk(a.strip()), mk(b.strip())
     return mk(s.strip()), '='
@@ -64,7 +64,7 @@ def main():
         for ln in open(miss, encoding='utf-8'):
             if not ln.strip() or ln.startswith('#'): continue
             k, hu = ln.rstrip('\n').split('\t')[:2]
-            if hu in EN: add.append(f'{k}\t{EN[hu]}')
+            if hu in EN: en = EN[hu]; en = re.sub(r'(\d),(\d)', r'\1.\2', hu) if en == '=' and re.search(r'\d,\d', hu) else en; add.append(f'{k}\t{en}')
             else: no.append(ln.rstrip('\n')[:160])
         if add: open(out, 'a', encoding='utf-8').write('\n'.join(add) + '\n')
         print('pótolva:', len(add), '· nincs párja:', len(no)); [print('  ', x) for x in no]
