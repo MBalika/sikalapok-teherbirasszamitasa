@@ -41,7 +41,7 @@ d18bc63	Multipliers that depend solely on φ and rise exponentially with it: N<s
 fe1767d	Passive wedge
 d60ff36	The zone between the active and passive wedges, bounded by a logarithmic spiral (r = r<sub>0</sub>·e<sup>θ·tan φ</sup>); a circular arc at φ = 0.
 d1d1d7e	Radial shear zone
-e8e3633	The soil wedge beneath the footing that moves down with it; its sides make an angle of 45° + φ/2 with the base.
+e8e3633	The soil wedge beneath the footing that moves down with it; its sides make an angle of 45° + φ/2 with the base.
 2cf2094	Active wedge
 bde555b	The mechanism that forms in bearing failure: active wedge, radial shear zone (logarithmic spiral) and passive wedge.
 5d42b15	Prandtl failure mechanism
