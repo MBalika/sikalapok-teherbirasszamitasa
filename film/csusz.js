@@ -90,7 +90,7 @@ export default function csusz(ctx, cfg) {
     row(1, [cfg.dL, (EN ? 'tan' : 'tg') + ' δ<sub>k</sub> = ' + fmt(R.tgd, cfg.tgd || 3), 'γ<sub>R;h</sub> = ' + fmt(GRH, 1)], T.fric + 5);
     row(2, cfg.krL.map((s, i) => s + ' = ' + fmt(R.seg[cfg.kaI ? cfg.kaI[i] : i].Kr, 3)).concat([cfg.rs + ' = ' + fmt(R.Er, 1) + U]), T.pas + 2);
     /* a két földnyomási ábra a mélység mentén (széles nézetben) */
-    if (!g.narrow) { const cy0 = yN + f(1.6) * 2 + f(2.4), cy1 = yV - f(2.6), cxm = (x0 + x1) / 2, z1 = R.seg[0].z1, z2 = R.seg[R.seg.length - 1].z2, Y = (z) => cy0 + (cy1 - cy0) * (z - z1) / (z2 - z1), wm = (x1 - x0) / 2 - 62, kA = wm * 0.55 / R.maxA, kR = Math.min(kA, wm / R.maxR);
+    if (!g.narrow) { const cy0 = yN + f(1.6) * 2 + f(2.4), cy1 = yV - f(3.9), cxm = (x0 + x1) / 2, z1 = R.seg[0].z1, z2 = R.seg[R.seg.length - 1].z2, Y = (z) => cy0 + (cy1 - cy0) * (z - z1) / (z2 - z1), wm = (x1 - x0) / 2 - 62, kA = wm * 0.55 / R.maxA, kR = Math.min(kA, wm / R.maxR);
       const aAx = sm(t, T.hd + 1.5, T.hd + 2.5), aRr = sm(t, T.pas + 2.5, T.pas + 3.5); if (cy1 - cy0 > 40) { g.line([cxm, cy0 - 6], [cxm, cy1 + 6], { color: C.ax, width: 1.4, alpha: aAx });
         g.text(fmt(-z1, nd1(z1) ? 2 : 1) + ' m', cxm, cy0 - 10, { k: 0.8, align: 'center', color: C.mute, halo: false, alpha: aAx }); g.text(fmt(-z2, nd1(z2) ? 2 : 1) + ' m', cxm, cy1 + f(1.5), { k: 0.8, align: 'center', color: C.mute, halo: false, alpha: aAx });
         const pl = (k, side, kk) => { const p = [[cxm, Y(z1)]]; R.seg.forEach((s) => p.push([cxm + side * s[k] * s.s1 * kk, Y(s.z1)], [cxm + side * s[k] * s.s2 * kk, Y(s.z2)])); p.push([cxm, Y(z2)]); return p; };
