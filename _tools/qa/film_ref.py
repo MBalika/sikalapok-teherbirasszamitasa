@@ -33,9 +33,26 @@ def mp37(eq=0.3, hsign=+1, deep=False, alpha=0):
 def mp8():
     Gf = (2 * 1.5 - 0.16) * 0.4 * 18; Gb = 2 * 1.5 * 1.2 * 25; Gk = 1000 + Gf + Gb; Vd = 1.35 * Gk; e = 100 * 1.2 / Gk; Bp = 2 - 2 * e; q = 18 * 1.0 + 9 * 0.5 + 10 * 0.1
     d = drained(Bp, 1.5, 10, q, 32, 0, 100, Gk, strip=False); d.update(Gf=Gf, Gb=Gb, Gk=Gk, Vd=Vd, eabs=e, q=q); return d
-REF = {'mp1': mp1, 'mp2': mp2, 'mp3': mp37, 'mp4': lambda: mp37(deep=True), 'mp5': lambda: mp37(hsign=-1), 'mp6': lambda: mp37(eq=0.5), 'mp7': lambda: mp37(alpha=5), 'mp8': mp8}
+def mp9():
+    Nq, Nc, Ng = N(30); a = 0.5 * 10 * Ng; b = 19 * 1.65 * Nq; Rk = 255 * 1.4; D = sqrt(b * b + 4 * a * Rk); Bp = (-b + D) / (2 * a)
+    return dict(Vd=255, Rk=Rk, q=19 * 1.65, Nq=Nq, Ng=Ng, a2=a, b2=b, Bp=Bp, Bneg=(-b - D) / (2 * a), B=Bp + 0.04)
+def mp10():
+    """elcsúszás: a levezetés kerekítési láncával (a földnyomási szorzók három tizedesre, a tervezési teher a kiírt E_a,k-val)"""
+    s = lambda z: 18 * min(z, 1.0) + 9 * max(0, min(z, 1.5) - 1.0) + 10 * max(0, z - 1.5)
+    E = lambda K1, K2: (K1 * (s(0.4) + s(1.0)) / 2 * 0.6 + K1 * (s(1.0) + s(1.5)) / 2 * 0.5 + K2 * (s(1.5) + s(1.6)) / 2 * 0.1) * 1.5
+    Ka1 = round(tan(radians(30)) ** 2, 3); Ka2 = round(tan(radians(31)) ** 2, 3); K01 = round(1 - sin(radians(30)), 3); K02 = round(1 - sin(radians(28)), 3)
+    EaX = E(Ka1, Ka2); Ea = round(EaX, 2); Er = E(K01, K02); Hd = 1.35 * Ea + 1.5 * 100; tgd = tan(radians(28)); Rd = 320 * tgd / 1.1; Rpd = Er / 1.1
+    return dict(Ka1=Ka1, Ka3=Ka2, Kr1=K01, Kr3=K02, EaX=EaX, Ea=Ea, Er=Er, Hd=Hd, tgd=tgd, Rd=Rd, Rpd=Rpd, sum=Rd + Rpd)
+def mp11():
+    Ka = round(tan(radians(29)) ** 2, 3); Kp = round(tan(radians(61)) ** 2, 3); s1 = 19.5 * 2.05; s2 = s1 + 10.5 * 0.95
+    EaX = Ka * (s1 + s2) / 2 * 0.95 * 1.45; Ea = float(round(EaX)); Er = Kp * (s1 + s2) / 2 * 0.95 * 1.45; Hd = 1.35 * Ea + 1.5 * 250; tgd = tan(radians(2 / 3 * 16)); Rd = 490 * tgd / 1.1; Rpd = Er / 1.1
+    return dict(Ka1=Ka, Kr1=Kp, EaX=EaX, Ea=Ea, Er=Er, Hd=Hd, tgd=tgd, Rd=Rd, Rpd=Rpd, sum=Rd + Rpd, sa1=Ka * s1, sa2=Ka * s2, sr1=Kp * s1, sr2=Kp * s2)
+REF = {'mp10': mp10, 'mp11': mp11, 'mp9': mp9, 'mp1': mp1, 'mp2': mp2, 'mp3': mp37, 'mp4': lambda: mp37(deep=True), 'mp5': lambda: mp37(hsign=-1), 'mp6': lambda: mp37(eq=0.5), 'mp7': lambda: mp37(alpha=5), 'mp8': mp8}
 S3 = {'Gf': 7.2, 'Gb': 32.5, 'Gk': 289.7, 'Vd': 646.1, 'Vk': 459.7, 'Nq': 11.85, 'Nc': 22.25, 'Ng': 10.59}
 SHOWN = {
+  'mp10': {'Ka1': 0.333, 'Ka3': 0.361, 'Kr1': 0.5, 'Kr3': 0.531, 'Ea': 10.08, 'Er': 15.1, 'Hd': 163.6, 'tgd': 0.532, 'Rd': 154.7, 'Rpd': 13.7, 'sum': 168.4},
+  'mp11': {'Ka1': 0.307, 'Kr1': 3.255, 'Ea': 19, 'Er': 201.6, 'Hd': 400.65, 'tgd': 0.1883, 'Rd': 83.9, 'Rpd': 183.3, 'sum': 267.2, 'sa1': 12.27, 'sa2': 15.33, 'sr1': 130.12, 'sr2': 162.59},
+  'mp9': {'Rk': 357, 'q': 31.35, 'Nq': 18.40, 'Ng': 20.09, 'Bp': 0.56, 'B': 0.60, 'Bneg': -6.31},
   'mp1': {'Gf': 6.8, 'Gb': 16.5, 'Gk': 243.3, 'Vd': 433, 'q': 19, 'RkA': 490, 'Rk': 539, 'Rd': 385, 'tw': 76, 'td': 182, 'tc': 232, 'Vd2': 440, 'RkA2': 504, 'Rd2': 468, 'tw2': 90, 'Gk2': 248, 'Nq': 9.60, 'Nc': 19.32, 'Ng': 7.66},
   'mp2': {'Gk': 243.3, 'Vd': 433, 'q': 19, 'Nc': 5.14, 'tc': 771, 'RkA': 790, 'Rk': 869, 'Rd': 621},
   'mp3': {**S3, 'eabs': 0.0457, 'Bp': 1.209, 'q': 20.1, 'gp': 10, 'f': 0.0562, 'iq': 0.891, 'ig': 0.841, 'ic': 0.881, 'tw': 54, 'td': 212, 'tc': 588, 'RkA': 854, 'Rk': 1032, 'Rd': 737},

@@ -432,7 +432,6 @@ a76fdd5	2. Sliding resistance — base adhesion
 0644a1a	1. Governing horizontal load — active earth pressure + column load
 95e863d	Horizontal column load: Q<sub>x,k</sub> = 250 kN. &nbsp; Coefficient of the active earth pressure acting on the foundation (sand fill): K<sub>a</sub> = tan²(45°−φ/2) = tan²(45°−16°) = <b>0.307</b>
 49c582d	The vertical geostatic stress over the height of the foundation (groundwater at the top of the foundation): σ′<sub>v,top</sub> = 19.5·2.05 = <b>39.98 kPa</b>; &nbsp; σ′<sub>v,bot</sub> = 39.98 + (20.5−10)·0.95 = <b>49.95 kPa</b>
-d2b6ed1	Horizontal active stress: σ′<sub>h</sub> = K<sub>a</sub>·σ′<sub>v</sub> → <b>12.27</b> and <b>15.34 kPa</b>. &nbsp; Resultant: E<sub>a,k</sub> = (12.27+15.34)/2·h·L = 13.80·0.95·1.45 = <b>19 kN</b>
 b56ad88	H<sub>d</sub> = γ<sub>G</sub>·E<sub>a,k</sub> + γ<sub>Q</sub>·Q<sub>x,k</sub> = 1.35·19 + 1.5·250 = <b>400.65 kN</b>
 677f3b8	2. Base friction resistance
 5307dd6	Only the <b>permanent</b> vertical load contributes: V′<sub>k</sub> = G<sub>z,k</sub> = 490 kN (on the safe side, the variable Q<sub>z,k</sub> and the cohesion at the base are neglected).
@@ -617,3 +616,4 @@ acedbbe	<b>Result:</b> R<sub>d</sub> + R<sub>p;d</sub> = 168.4 kN &gt; H<sub>d</
 5f8e4ae	V<sub>k</sub> = G<sub>k</sub> = 1110.4 kN; &nbsp; H<sub>k</sub> = Q<sub>x,k</sub> = 100 kN
 818e614	G<sub>k</sub> = 1000 + 20.4 + 90 = <b>1110.4 kN</b>; &nbsp; V<sub>d</sub> = 1.35·1110.4 + 1.5·0 = <b>1499 kN</b> &nbsp;<span style="color:var(--ink-mute)">(buoyancy is neglected)</span>
 5b9a679	Fill: G<sub>f,k</sub> = (B·L − b·l)·t·γ = (2·1.5 − 0.4·0.4)·0.4·18 = <b>20.4 kN</b>; &nbsp; Foundation: G<sub>b,k</sub> = B·L·h·γ<sub>b</sub> = 2·1.5·1.2·25 = <b>90 kN</b>
+646bafd	Horizontal active stress: σ′<sub>h</sub> = K<sub>a</sub>·σ′<sub>v</sub> → <b>12.27</b> and <b>15.33 kPa</b>. &nbsp; Resultant: E<sub>a,k</sub> = (12.27+15.33)/2·h·L = 13.80·0.95·1.45 = <b>19 kN</b>

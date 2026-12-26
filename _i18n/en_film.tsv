@@ -139,3 +139,57 @@ e772aba	Pause
 4f7dc07	Play
 3d5127c	The film cannot be loaded right now. The derivation of the solution can be read below.
 505ca76	The solution as a film
+700f507	effective width, B′ [m]
+ec0f562	Required resistance
+f9dd9e1	required width
+86024ee	groundwater at foundation level
+1d1158c	Adding twice the eccentricity to the effective width gives the width of the footing. In practice we round up to the chosen module.
+80add2d	5. The required width
+6347e28	B′ = <b>0.56 m</b>; the other root is negative
+eb86bd7	In the bearing resistance formula the effective width is now the unknown. It appears twice, so we get a quadratic equation. A wider footing gives more resistance: we look for the width at which the resistance is exactly 357 kN/m.
+7d63fad	4. The equation: the effective width is the unknown
+6423eec	Strip footing, vertical load, horizontal base: the modifying factors are 1. The bearing layer has no cohesion, so the cohesion term vanishes.
+ea45b98	The groundwater is at foundation level: above it we use the moist unit weight, below it the effective unit weight.
+1213183	2. Overburden pressure and γ′
+499ace5	For a footing that is just satisfactory, the design resistance equals the design load. This gives the characteristic resistance that is needed.
+ebce636	Bearing layer: γ<sub>sat</sub> = 20 kN/m³, φ = 30°, c = 0
+3117257	Strip footing: B = ?, b = 0.3 m; foundation level −1.65 m
+f8e94d3	How wide does the strip footing have to be? The given load is a design value that already includes the weight of the footing and the soil. The groundwater is at foundation level. We design for the case that is just satisfactory.
+9872738	<span class="mpf-badge">Film</span><span class="mpf-title">The solution of WE9, step by step</span><span class="mpf-meta">6 steps · about 2 min</span>
+b7db379	passive earth pressure
+409ff48	active earth pressure
+8db1f52	Sliding resistance
+223ef3d	Base friction and the full passive earth resistance together are still not enough for the large horizontal load: a wider footing or deeper embedment is needed.
+e97572b	σ′<sub>h,p</sub> = K<sub>p</sub>·σ′<sub>v</sub> → <b>130.12</b> and <b>162.59 kPa</b>
+3b0d5fe	K<sub>p</sub> = tan²(45° + 32°/2) = <b>3.255</b>
+fcaa023	Friction is far from enough. On the front face of the footing we take the full passive earth resistance here: more than ten times the active earth pressure on the back.
+5b7cfee	3. Passive earth resistance on the front face
+58eb1ea	δ<sub>k</sub> = ⅔·16° = 10.67° → tan δ<sub>k</sub> = <b>0.1883</b>
+0f729fd	=
+2f01a8b	Sliding is resisted by base friction. Only the permanent vertical load counts: the variable load and the cohesion are neglected to be on the safe side. For a precast footing the base friction angle is smaller.
+6a4903f	2. Base friction
+ae9e628	σ′<sub>h</sub> = K<sub>a</sub>·σ′<sub>v</sub> → <b>12.27</b> and <b>15.33 kPa</b>
+7829533	K<sub>a</sub> = tan²(45° − 32°/2) = <b>0.307</b>
+3f7f98f	The back of the footing is pushed by the active earth pressure of the soil: the effective vertical stress times the earth pressure coefficient. Its resultant is a permanent load, the horizontal column load is variable.
+4fc567e	1. The horizontal design load
+ddd4a3d	Q<sub>x,k</sub> = 250 kN, horizontal
+7c090db	=
+feee293	Silt: φ = 16°, c = 40 kPa; δ = ⅔·φ
+b6877a9	Pad footing: B = 0.95 m, L = 1.45 m, h = 0.95 m; foundation level −3.0 m
+fe417d3	A large horizontal force acts on a deep, precast pad footing. The groundwater reaches the top of the footing. Is the footing satisfactory against sliding in the drained case?
+94228a2	<span class="mpf-badge">Film</span><span class="mpf-title">The solution of WE11, step by step</span><span class="mpf-meta">5 steps · about 2 min</span>
+f9081b5	earth pressure at rest
+68acd80	Base friction and earth resistance together exceed the horizontal design load: the footing is satisfactory. If the soil in front of the footing may be removed or heave by frost, its resistance must not be taken into account.
+0fc2975	K<sub>0</sub> = 1 − sin φ → <b>0.500</b> and <b>0.531</b>
+f5ae18c	Friction alone is not enough. On the front face of the footing the soil also resists: to be on the safe side we use only the earth pressure at rest, not the passive pressure.
+14aaca0	3. Earth resistance on the front face
+ee136f0	R<sub>d</sub> = V′<sub>k</sub>·tan δ<sub>k</sub>/γ<sub>R;h</sub> = 320·0.532/1.1 = <b>154.7 kN</b>
+099b402	δ<sub>k</sub> = φ = 28° → tan δ<sub>k</sub> = <b>0.532</b>
+356305c	=
+e82827d	Sliding is resisted by the friction acting at foundation level: the vertical load times the tangent of the base friction angle. For a cast-in-place reinforced concrete footing the base friction angle equals the angle of internal friction.
+76d090a	E<sub>a,k</sub> = <b>10.08 kN</b> over the height of the footing
+992fad8	K<sub>a1</sub> = tan²(45° − 30°/2) = <b>0.333</b>; K<sub>a2</sub> = tan²(45° − 28°/2) = <b>0.361</b>
+75c9fe4	G<sub>z,k</sub> = 320 kN, including self-weight
+fadcc6a	Silty sand: φ = 28°, c = 0
+7ffb70e	Besides the vertical load, a horizontal column load acts on the pad footing, and the soil also pushes on the back of the footing. Is the footing satisfactory against sliding in the drained case?
+5cfa171	<span class="mpf-badge">Film</span><span class="mpf-title">The solution of WE10, step by step</span><span class="mpf-meta">5 steps · about 2.5 min</span>

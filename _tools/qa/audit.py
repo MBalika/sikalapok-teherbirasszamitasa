@@ -69,7 +69,7 @@ JS = r"""
 async def main():
     res = {}
     async with async_playwright() as p:
-        b = await p.chromium.launch(args=ARGS)
+        b = await p.chromium.launch(args=ARGS, **({'executable_path': __import__('os').environ['CHROME']} if __import__('os').environ.get('CHROME') else {}))
         for W in widths:
             pg = await b.new_page(viewport={'width': W, 'height': 1000})
             errs = []

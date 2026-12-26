@@ -5,3 +5,4 @@ _i18n/unused.txt
 _i18n/carry.json
 _i18n/carry_auto.tsv
 _i18n/carry_todo.txt
+__pycache__/
