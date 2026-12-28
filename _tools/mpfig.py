@@ -201,19 +201,19 @@ def kern(pid, B, Vk, Mk, W=760):
     return F.svg()
 def plan2(pid, B, L, b, eB, eL, Gl, HBl, HLl, note, W=460):
     """MP18: alaprajz két vízszintes erővel; az eredő döféspontja és a körülötte szimmetrikus dolgozó keresztmetszet (B′ × L′)"""
-    sc = 96; w, hh = B * sc, L * sc; x0 = (W - w) / 2 + 26; y0 = 96; H = round(y0 + hh + 96); F = Fig(W, H, pid); cx, cy = x0 + w / 2, y0 + hh / 2; bs = b * sc
+    sc = 96; w, hh = B * sc, L * sc; x0 = (W - w) / 2 + 26; y0 = 58; H = round(y0 + hh + 118); F = Fig(W, H, pid); cx, cy = x0 + w / 2, y0 + hh / 2; bs = b * sc
     F.add(f'<rect x="{x0:.1f}" y="{y0}" width="{w:.1f}" height="{hh:.1f}" fill="#C9CDD1" stroke="{INK}" stroke-width="1.6"/><rect x="{x0:.1f}" y="{y0}" width="{w:.1f}" height="{hh:.1f}" fill="url(#{pid}conc)"/>')
-    px, py = cx + eB * sc, cy + eL * sc; bp, lp = (B - 2 * eB) * sc, (L - 2 * eL) * sc
+    px, py = cx + eB * sc, cy - eL * sc; bp, lp = (B - 2 * eB) * sc, (L - 2 * eL) * sc   # a H_L erő alulról (a néző felől) hat, ahogy a filmben: a döféspont fölfelé tolódik
     F.add(f'<rect x="{px-bp/2:.1f}" y="{py-lp/2:.1f}" width="{bp:.1f}" height="{lp:.1f}" fill="{RES}" fill-opacity=".20" stroke="{RES}" stroke-width="1.8" stroke-dasharray="7 4"/>')
     F.line(cx, y0 - 8, cx, y0 + hh + 8, DIM, 0.7, '8 3 2 3'); F.line(x0 - 8, cy, x0 + w + 8, cy, DIM, 0.7, '8 3 2 3')
     F.add(f'<rect x="{cx-bs/2:.1f}" y="{cy-bs/2:.1f}" width="{bs:.1f}" height="{bs:.1f}" fill="#9AA3AA" stroke="{INK}" stroke-width="1.3"/>')
     F.add(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="4.5" fill="{RES}" stroke="#fff" stroke-width="1.2"/>')
     F.arrow(x0 - 78, cy, cx - bs / 2 - 3, cy, PERM, 4, 11); F.text(x0 - 6, cy - 11, HBl, 'end', 12.5, 700, PERM)
-    F.arrow(cx, y0 - 62, cx, cy - bs / 2 - 3, PERM, 4, 11); F.text(cx + 10, y0 - 48, HLl, 'start', 12.5, 700, PERM)
-    for k, t in enumerate(Gl): F.text(px - bp / 2 + 12, py + lp / 2 - 14 - (len(Gl) - 1 - k) * 16, t, 'start', 12.5, 700, PERM)
-    F.text(px + 9, py + bs / 2 + 30, 'az eredő döféspontja', 'start', 11.5, 700, '#1F5C39'); F.line(px + 3, py + 4, px + 14, py + bs / 2 + 18, '#1F5C39', 0.9)
-    F.dimh(x0, x0 + w, y0 + hh + 24, 'B = ' + m(B)); F.dimv(x0 + w + 22, y0, y0 + hh, 'L = ' + m(L), 'right')
-    F.text(x0 + w - 6, py - lp / 2 + 16, 'B′ × L′', 'end', 12.5, 700, '#1F5C39')
+    F.arrow(cx, y0 + hh + 62, cx, cy + bs / 2 + 3, PERM, 4, 11); F.text(cx + 10, y0 + hh + 56, HLl, 'start', 12.5, 700, PERM)
+    for k, t in enumerate(Gl): F.text(px - bp / 2 + 12, py - lp / 2 + 22 + k * 16, t, 'start', 12.5, 700, PERM)
+    F.text(px + 24, py - bs / 2 - 22, 'az eredő döféspontja', 'start', 11.5, 700, '#1F5C39'); F.line(px + 3, py - 4, px + 22, py - bs / 2 - 16, '#1F5C39', 0.9)
+    F.dimh(x0, x0 + w, y0 - 22, 'B = ' + m(B), False); F.dimv(x0 + w + 22, y0, y0 + hh, 'L = ' + m(L), 'right')
+    F.text(x0 + w - 6, py + lp / 2 - 8, 'B′ × L′', 'end', 12.5, 700, '#1F5C39')
     F.text(W / 2, H - 30, 'alaprajzi nézet', 'middle', 12, 700, MUTE); F.text(W / 2, H - 12, note, 'middle', 11.5, 500, '#8F3A1B', True)
     return F.svg()
 P = lambda g, gs, phi, c, cu=None: ([f'γ = {num(g)} · γ_{{sat}} = {num(gs)} kN/m³'] if gs else [f'γ = {num(g)} kN/m³']) + ([f'φ = {num(phi)}° · c = {num(c)} kPa'] if cu is None else [f'φ_{{u}} = 0° · c_{{u}} = {num(cu)} kPa'])

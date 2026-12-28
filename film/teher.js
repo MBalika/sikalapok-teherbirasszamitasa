@@ -3,7 +3,10 @@
    cfg: { strip, B, L, b, hf (az alaptest magassága), tf (az alapsík mélysége), gb, Gz, Qz, eq (előjeles: a Q helye a tengelytől), Hk, Hdir (+1 jobbra, −1 balra), HQ (a vízszintes erő esetleges),
           layers: [{ to, soil, tag }, { soil, tag }], gfill (a leterhelő talaj térfogatsúlya), qp: [[γ, t], …] (a q′ tagjai a tereptől lefelé), gp (γ′; függvény is lehet: B′ → γ′),
           phi, c | cu, alpha (az alapsík dőlése fokban), water (a talajvíz mélysége a terep alatt), sd (a V_d tizedesei), ref: { v, key } (másik példa R_d értéke),
-          alt: { cfg, seg, t0, t1, tv, tag } (változat, pl. szélesebb alap), seq, cams, overlay, graph, update, vals } */
+          alt: { cfg, seg, t0, t1, tv, tag } (változat, pl. szélesebb alap), seq, cams, overlay, graph, update, vals,
+          VdL (a teher jele, ha nem V_d), noVerdict (a megfelelőséget a jelenet maga írja ki: ext.verdict), fade: (t, T, rész) → 0…1 szorzó a sablon részeire
+          ('mech', 'q', 'vd', 'bp', 'verdict' a képen; 'load', 'vdl', 'chk', 'fact', 'res', 'verdict' a grafikonon), rdd (az R_d tizedesei a grafikonon), reach és depth (a talajtömb legalább ekkora törési alakzatra készül), layers[].ty (a rétegcímke helye) }
+   A kiegészítő rajzolók (overlay, graph) az ext-ben megkapják a sablon segédeit: ext.verdict(Q, a, { rl, vl, msg }) és ext.G (a grafikon elrendezése és rajzolói). */
 import { THREE, sm, lerp, win, clamp, fmt, C, world, padFoot, stripFoot, loadArrow, ovh, timeline, niceMax } from './lib.js';
 
 export const GG = 1.35, GQ = 1.5, GR = 1.4;
@@ -32,14 +35,14 @@ export function slipLine(xl, xr, yb, phi, dir = 1) {
 }
 
 export default function teher(ctx, cfg) {
-  const { L } = ctx, R = solve(cfg), { strip, LL, und } = R, { B, b, hf, tf } = cfg, hb = B / 2, yF = -tf, yT = yF + hf, hd = cfg.Hdir || 1, dir = cfg.dir || hd, xr = R.e, hasE = Math.abs(R.e) > 1e-6, hasH = R.Hk > 0, sd = cfg.sd || 0, U = strip ? ' kN/m' : ' kN';
+  const { L } = ctx, R = solve(cfg), { strip, LL, und } = R, { B, b, hf, tf } = cfg, hb = B / 2, yF = -tf, yT = yF + hf, hd = cfg.Hdir || 1, dir = cfg.dir || hd, xr = R.e, hasE = Math.abs(R.e) > 1e-6, hasH = R.Hk > 0, sd = cfg.sd || 0, U = strip ? ' kN/m' : ' kN', VL = cfg.VdL || 'V<sub>d</sub>', fd = (p, t) => (cfg.fade ? cfg.fade(t, T, p) : 1);
   const SL = slipLine(xr - R.Bp / 2, xr + R.Bp / 2, yF, R.phi, dir), vals = { ...R, EXIT: SL.len };
   const ALT = cfg.alt ? { ...cfg.alt, R: solve({ ...cfg, ...cfg.alt.cfg }) } : null; if (ALT) Object.assign(vals, { Vd2: ALT.R.Vd, RkA2: ALT.R.RkA, Rd2: ALT.R.Rd, Gk2: ALT.R.Gk, tw2: ALT.R.tw });
   if (cfg.vals) Object.assign(vals, cfg.vals(R));
   const rich3 = hasH || cfg.alpha || !strip, seq = [['intro', 14], ['load', 16], hasE && ['ecc', 16], ['qg', 15], ['fact', rich3 ? 19 : 14], ['res', 20], ['chk', 13]].filter(Boolean);
   const T = timeline(cfg.seq ? cfg.seq(seq) : seq, ['intro', 'load', 'ecc', 'qg', 'fact', 'res', 'chk']);
   /* ---- a jelenet ---- */
-  const reach = SL.len + 1.0, X0 = dir > 0 ? -hb - 2.7 : -hb - reach, X1 = dir > 0 ? hb + reach : hb + 2.7, YB = yF - Math.max(SL.depth + 0.7, 1.6), ZB = strip ? -3.2 : -(LL / 2 + 1.8);
+  const reach = Math.max(SL.len, cfg.reach || 0) + 1.0, X0 = dir > 0 ? -hb - 2.7 : -hb - reach, X1 = dir > 0 ? hb + reach : hb + 2.7, YB = yF - Math.max(Math.max(SL.depth, cfg.depth || 0) + 0.7, 1.6), ZB = strip ? -3.2 : -(LL / 2 + 1.8);
   const lay = cfg.layers.map((l, i) => (i < cfg.layers.length - 1 ? { y: -l.to, soil: l.soil } : { soil: l.soil }));
   const W = world(ctx, { X0, X1, ZB, YB, layers: lay }), F = strip ? stripFoot(W, { B, h: tf, ts: hf, ww: b, wallH: tf - hf + 1.0, zf: 1 }) : padFoot(W, { B, L: LL, h: tf, ts: hf, cw: b, colH: tf - hf + 1.0 });
   const AG = loadArrow(W, { r: 0.9 }), AQ = cfg.Qz ? loadArrow(W, { r: 0.8, color: 0x2c6fb0 }) : null;
@@ -64,7 +67,7 @@ export default function teher(ctx, cfg) {
       tx('α = ' + fmt(cfg.alpha, 0) + '°', S(hd * (hb + 1.3), yF + dyB), { dy: -2, align: hd > 0 ? 'left' : 'right', weight: 800, color: C.sti, alpha: aA }); }
     /* szintek, rétegek, talajvíz */
     o.level(yF, n ? '' : L.as + ' ' + fmt(yF) + ' m', sm(t, T.intro + 3, T.intro + 4), { gap: [-hb, hb] });
-    const aLy = sm(t, T.intro + 4, T.intro + 5) * (1 - sm(t, T.load + 0.4, T.load + 1.4)); cfg.layers.forEach((l, i) => { const y = i ? Math.min(-cfg.layers[i - 1].to, i === cfg.layers.length - 1 ? yF : 0) - (n ? 0.27 : 0.5) : cfg.water != null && cfg.water < 0.95 ? -0.2 : -0.42; o.layerTag(y, L['so' + (i + 1)] || '', n ? '' : l.tag || '', aLy); });
+    const aLy = sm(t, T.intro + 4, T.intro + 5) * (1 - sm(t, T.load + 0.4, T.load + 1.4)); cfg.layers.forEach((l, i) => { const y = l.ty != null ? l.ty : i ? Math.min(-cfg.layers[i - 1].to, i === cfg.layers.length - 1 ? yF : 0) - (n ? 0.27 : 0.5) : cfg.water != null && cfg.water < 0.95 ? -0.2 : -0.42; o.layerTag(y, L['so' + (i + 1)] || '', n ? '' : l.tag || '', aLy); });
     if (cfg.water != null) { const yW = -cfg.water, aW = sm(t, T.intro + 5, T.intro + 6); O.poly([S(X0, yW), S(X1, yW), S(X1, YB), S(X0, YB)], { fill: 'rgba(44,111,176,.12)', alpha: aW });
       if (yW > yF) { O.line(S(X0, yW), S(-hb, yW), { color: C.blue, width: 1.6, alpha: aW }); O.line(S(hb, yW), S(X1, yW), { color: C.blue, width: 1.6, alpha: aW }); } else O.line(S(X0, yW), S(X1, yW), { color: C.blue, width: 1.6, alpha: aW });
       const xw = -hb - 1.5, pw = S(xw, yW); O.poly([[pw[0] - 7, pw[1] - 12], [pw[0] + 7, pw[1] - 12], [pw[0], pw[1] - 1]], { fill: C.blue, alpha: aW }); tx(L.tv, S(xw - 0.2, yW), { dy: -6, align: 'right', k: 0.86, weight: 700, color: C.bluei, alpha: aW * win(t, T.intro + 5, T.load + 0.6) * (n ? 0 : 1) }); }
@@ -83,26 +86,26 @@ export default function teher(ctx, cfg) {
     const aG = win(t, T.load + 1.4, T.load + 9.4), aB = win(t, T.load + 4.4, T.load + 9.4);
     [[-hb, -b / 2], [b / 2, hb]].forEach(([x1, x2]) => O.poly(q4(x1, 0, x2, yT), { fill: 'rgba(169,120,28,.38)', stroke: C.gold, width: 1.4, alpha: aG })); tx('G<sub>f,k</sub> = ' + fmt(R.Gf, 1) + U, S(hb + 0.12, yT / 2), { dy: 4, weight: 800, color: C.goldi, alpha: aG * sm(t, T.load + 2.2, T.load + 3), k: lk });
     O.poly(q4(-hb, yT, hb, yF), { fill: 'rgba(86,99,111,.42)', stroke: C.grey, width: 1.4, alpha: aB }); tx('G<sub>b,k</sub> = ' + fmt(R.Gb, 1) + U, S(hb + 0.12, (yT + yF) / 2), { dy: 4, weight: 800, color: C.greyi, alpha: aB * sm(t, T.load + 5.2, T.load + 6), k: lk });
-    const tV = T.load + 11.4, aV = sm(t, tV, tV + 0.9) * (1 - sm(t, T.res + 0.5, T.res + 1.5) * (1 - sm(t, T.chk + 0.5, T.chk + 1.5))), xV = hasE ? xr * sm(t, T.ecc + 8, T.ecc + 10) : 0;
+    const tV = T.load + 11.4, aV = sm(t, tV, tV + 0.9) * (1 - sm(t, T.res + 0.5, T.res + 1.5) * (1 - sm(t, T.chk + 0.5, T.chk + 1.5))) * fd('vd', t), xV = hasE ? xr * sm(t, T.ecc + 8, T.ecc + 10) : 0;
     O.arrow(S(xV, yF + 0.95), S(xV, yF + 0.05), { color: C.red, width: 4, head: 11, alpha: aV });
-    tx('V<sub>d</sub> = ' + fmt(R.Vd, sd) + U, S(-dir * (hb + 0.15), yF + 0.5), { dy: 4, align: dir > 0 ? 'right' : 'left', weight: 800, color: '#fff', box: C.red, alpha: aV * fA(t) });
+    tx(VL + ' = ' + fmt(R.Vd, sd) + U, S(-dir * (hb + 0.15), yF + 0.5), { dy: 4, align: dir > 0 ? 'right' : 'left', weight: 800, color: '#fff', box: C.red, alpha: aV * fA(t) });
     /* külpontosság és hasznos (dolgozó) szélesség */
     if (hasE) { const aE = sm(t, T.ecc + 1.5, T.ecc + 2.5) * (1 - sm(t, T.res + 0.5, T.res + 1.5)), aM = win(t, T.ecc + 2, T.ecc + 9.6);
       if (hasH) O.dim(S(hd * (hb + 0.3), yT), S(hd * (hb + 0.3), yF), 'h = ' + fmt(hf, 1) + ' m', { side: -hd * 7, align: hd > 0 ? 'left' : 'right', alpha: aM, weight: 700 });
       if (xq) { O.line(S(xq, yTop), S(xq, yF + 0.04), { color: C.blue, width: 1.6, dash: [5, 3], alpha: aM }); O.dim(S(0, yF + 0.26), S(xq, yF + 0.26), 'e<sub>q</sub>', { side: -8, color: C.bluei, alpha: aM, weight: 700 }); }
       O.line(S(0, yT + 0.25), S(0, yF - 0.5), { color: C.ax, dash: [8, 4, 2, 4], width: 1.2, alpha: aE });
       tx('e<sub>B</sub> = ' + fmt(R.eabs, cfg.ed || 3) + ' m', S(xr / 2, yF - 0.3), { dy: O.fs(1.0), align: 'center', weight: 800, color: C.red, alpha: sm(t, T.ecc + 9.4, T.ecc + 10.2) * (1 - sm(t, T.ecc + 12, T.ecc + 13)) });
-      const aBp = sm(t, T.ecc + 11.4, T.ecc + 12.4); O.poly(q4(xr - R.Bp / 2, yF, xr + R.Bp / 2, yF - 0.13), { fill: C.green, alpha: aBp }); O.poly(q4(xr > 0 ? -hb : xr + R.Bp / 2, yF, xr > 0 ? xr - R.Bp / 2 : hb, yF - 0.13), { fill: 'rgba(86,99,111,.5)', alpha: aBp });
+      const aBp = sm(t, T.ecc + 11.4, T.ecc + 12.4) * fd('bp', t); O.poly(q4(xr - R.Bp / 2, yF, xr + R.Bp / 2, yF - 0.13), { fill: C.green, alpha: aBp }); O.poly(q4(xr > 0 ? -hb : xr + R.Bp / 2, yF, xr > 0 ? xr - R.Bp / 2 : hb, yF - 0.13), { fill: 'rgba(86,99,111,.5)', alpha: aBp });
       O.dim(S(xr - R.Bp / 2, yF - 0.5), S(xr + R.Bp / 2, yF - 0.5), 'B′ = ' + fmt(R.Bp, cfg.bd || 3) + ' m', { side: 11, color: C.green, alpha: aBp * (1 - sm(t, T.qg + 0.4, T.qg + 1.4)), weight: 800, k: 1 }); }
     /* geosztatikus nyomás az alapsíkon: a hasznos felület melletti talaj súlya */
-    const aQ = sm(t, T.qg + 1.4, T.qg + 2.4) * (1 - 0.55 * sm(t, T.res + 0.5, T.res + 1.5)), xs = dir * hb, xe2 = dir > 0 ? Math.min(X1 - 0.1, hb + Math.max(2.2, SL.len)) : Math.max(X0 + 0.1, -hb - Math.max(2.2, SL.len));
+    const aQ = sm(t, T.qg + 1.4, T.qg + 2.4) * (1 - 0.55 * sm(t, T.res + 0.5, T.res + 1.5)) * fd('q', t), xs = dir * hb, xe2 = dir > 0 ? Math.min(X1 - 0.1, hb + Math.max(2.2, SL.len)) : Math.max(X0 + 0.1, -hb - Math.max(2.2, SL.len));
     if (aQ > 0.01) { let yy = 0; cfg.qp.forEach(([g, th], i) => { const a = aQ * sm(t, T.qg + 1.6 + i * 2.2, T.qg + 2.4 + i * 2.2); O.poly(q4(Math.min(xs, xe2), yy, Math.max(xs, xe2), yy - th), { fill: ['rgba(169,120,28,.30)', 'rgba(120,120,170,.34)', 'rgba(90,110,150,.40)'][i % 3], stroke: C.gold, width: 1.1, alpha: a });
         if (!n && th >= 0.28) tx(fmt(g, nd(g)) + '·' + fmt(th, Math.max(1, nd(th))), S(xs + dir * 1.1, yy - th / 2), { dy: 4, align: 'center', weight: 700, color: C.goldi, alpha: a * (1 - sm(t, T.fact + 0.4, T.fact + 1.4)), k: 0.92 }); yy -= th; });
       const na = 8; for (let i = 0; i < na; i++) { const x = xs + (xe2 - xs) * (i + 0.5) / na; O.arrow(S(x, yF + 0.32), S(x, yF + 0.03), { color: C.goldi, width: 1.4, head: 5, alpha: aQ * sm(t, T.qg + 7, T.qg + 8) }); }
       tx((und ? 'q = ' : 'q′ = ') + fmt(R.q, nd(R.q)) + ' kPa', S(xs + dir * 1.25, 0), { dy: -O.fs(0.9), align: 'center', weight: 800, color: '#fff', box: C.gold, alpha: sm(t, T.qg + 8, T.qg + 8.8) * (1 - sm(t, T.res + 0.5, T.res + 1.5)) });
       if (!und) tx('γ′ = ' + fmt(R.gp, Math.min(1, nd(R.gp))) + ' kN/m³', S(xr, yF - 0.75), { dy: 4, align: 'center', weight: 800, color: C.teali, alpha: win(t, T.qg + 10.6, T.fact + 1) }); }
     /* a törési mechanizmus a hasznos szélesség alatt: ék, spirál, passzív ék */
-    const gM = sm(t, T.fact + 3.2, T.fact + 9), aMch = sm(t, T.fact + 3, T.fact + 4), SP = (q2) => S(q2[0], q2[1]);
+    const gM = sm(t, T.fact + 3.2, T.fact + 9), aMch = sm(t, T.fact + 3, T.fact + 4) * fd('mech', t), SP = (q2) => S(q2[0], q2[1]);
     if (aMch > 0.01) { const all = [SL.far, SL.apex].concat(SL.sp, [SL.exit]), nP = Math.max(2, Math.round(all.length * gM)), line = all.slice(0, nP).map(SP);
       const aT = [sm(t, T.res + 2, T.res + 3), sm(t, T.res + 7, T.res + 8), sm(t, T.res + 12, T.res + 13)], fT = 1 - sm(t, T.chk + 0.3, T.chk + 1.3);
       if (gM > 0.98) { O.poly([SL.far, SL.apex].concat(SL.sp, [SL.exit, SL.edge]).map(SP), { fill: 'rgba(30,122,132,' + (0.10 + 0.20 * aT[0]) + ')', alpha: aMch }); O.line(SP(SL.apex), SP(SL.edge), { color: C.ink, width: 1.1, dash: [4, 3], alpha: aMch * 0.8 }); O.line(SP(SL.edge), SP(SL.sp[SL.sp.length - 1]), { color: C.ink, width: 1.1, dash: [4, 3], alpha: aMch * 0.8 }); }
@@ -114,9 +117,10 @@ export default function teher(ctx, cfg) {
       tx((und ? 'q: ' : 'q′: ') + fmt(R.td, cfg.td || 0) + ' kPa', SP([(SL.edge[0] + SL.exit[0]) / 2, yF + 0.52]), { dy: 4, align: 'center', weight: 800, color: '#fff', box: C.blue, alpha: aT[1] * fT, k: k2 });
       if (R.tc > 0.5) tx((und ? 'c<sub>u</sub>: ' : 'c: ') + fmt(R.tc, cfg.td || 0) + ' kPa', SP(SL.sp[Math.round(SL.sp.length * 0.3)]), { dx: -dir * 10, dy: O.fs(1.6), align: dir > 0 ? 'right' : 'left', weight: 800, color: '#fff', box: C.gold, alpha: aT[und ? 0 : 2] * fT, k: k2 }); }
     /* megfelelőség */
-    const verdict = (Q, a) => { if (a < 0.01) return; const ok = Q.ok, pv = P(0, yTop + 0.9, 0); pv[1] = Math.max(pv[1], O.fs(2.3)); tx('R<sub>d</sub> = ' + fmt(Q.Rd, 0) + U + (ok ? ' > ' : ' < ') + 'V<sub>d</sub> = ' + fmt(Q.Vd, 0) + U, pv, { align: 'center', weight: 800, color: '#fff', box: ok ? C.green : C.red, alpha: a, k: n ? 0.95 : 1.15 });
-      tx(ok ? L.ok + ' ✓' : L.no, pv, { dy: O.fs(n ? 2.0 : 2.3), align: 'center', weight: 800, color: ok ? C.green : C.red, alpha: a, k: n ? 1 : 1.2 }); };
-    verdict(R, sm(t, T.chk + 4.4, T.chk + 5.4) * fA(t)); if (ALT) verdict(ALT.R, sm(t, T[ALT.seg] + ALT.tv, T[ALT.seg] + ALT.tv + 1));
+    const verdict = (Q, a, v = {}) => { if (a < 0.01) return; const ok = Q.ok, pv = P(0, yTop + 0.9, 0); pv[1] = Math.max(pv[1], O.fs(2.3)); tx(v.line || (v.rl || 'R<sub>d</sub>') + ' = ' + fmt(Q.Rd, 0) + U + (ok ? ' > ' : ' < ') + (v.vl || 'V<sub>d</sub>') + ' = ' + fmt(Q.Vd, 0) + U, pv, { align: 'center', weight: 800, color: '#fff', box: v.box || (ok ? C.green : C.red), alpha: a, k: n ? 0.95 : 1.15 });
+      tx(v.msg || (ok ? L.ok + ' ✓' : L.no), pv, { dy: O.fs(n ? 2.0 : 2.3), align: 'center', weight: 800, color: v.box || (ok ? C.green : C.red), alpha: a, k: n ? 1 : 1.2 }); };
+    ext.verdict = verdict; ext.pv = () => { const pv = P(0, yTop + 0.9, 0); pv[1] = Math.max(pv[1], O.fs(2.3)); return pv; };
+    if (!cfg.noVerdict) { verdict(R, sm(t, T.chk + 4.4, T.chk + 5.4) * fA(t) * fd('verdict', t)); if (ALT) verdict(ALT.R, sm(t, T[ALT.seg] + ALT.tv, T[ALT.seg] + ALT.tv + 1)); }
     if (cfg.overlay) cfg.overlay(O, t, ext);
   }
 
@@ -128,30 +132,30 @@ export default function teher(ctx, cfg) {
     const bar = (y, xa, xb, fill, a) => { if (a > 0.01 && xb - xa > 0.5) g.poly([[xa, y], [xb, y], [xb, y + bh], [xa, y + bh]], { fill, alpha: a }); }, base = (y, a) => g.poly([[x0, y], [x1, y], [x1, y + bh], [x0, y + bh]], { fill: '#EDF0F2', alpha: a });
     const dec = fmt(1.5, 1)[1], tl = (s, y, a, o = {}) => g.text(s, o.right ? x1 : x0, y, { k: (o.k || 0.92) * k1, weight: o.w || 700, color: o.color || C.ax, halo: false, alpha: a, align: o.right ? 'right' : 'left' });
     /* 1. a tervezési teher összetétele */
-    const a1 = sm(t, T.load + 0.6, T.load + 1.6); tl(L.g1 + ' [' + U.trim() + ']', yT1, a1); base(yA, a1);
+    const a1 = sm(t, T.load + 0.6, T.load + 1.6) * fd('load', t); tl(L.g1 + ' [' + U.trim() + ']', yT1, a1); base(yA, a1);
     const p1 = sm(t, T.load + 1.4, T.load + 3), p2 = sm(t, T.load + 2.2, T.load + 4), p3 = sm(t, T.load + 5.2, T.load + 7), p4 = sm(t, T.load + 8, T.load + 10), v1 = GG * cfg.Gz, v2 = GG * M('Gf'), v3 = GG * M('Gb'), v4 = GQ * (cfg.Qz || 0);
     bar(yA, XF(0), XF(v1 * p1), '#B4432B', a1); bar(yA, XF(v1), XF(v1 + v2 * p2), C.goldf, a1); bar(yA, XF(v1 + v2), XF(v1 + v2 + v3 * p3), C.grey, a1); bar(yA, XF(v1 + v2 + v3), XF(v1 + v2 + v3 + v4 * p4), C.blue, a1);
     g.text('1' + dec + '35·G<sub>k</sub>', XF((v1 + v2 + v3) * 0.5), yA + bh / 2 + f(0.34), { k: 0.84 * k1, align: 'center', weight: 800, color: '#fff', halo: false, alpha: a1 * clamp(p3 * 3 - 2) }); if (v4 > Fmax * 0.12) g.text('1' + dec + '5·Q<sub>k</sub>', XF(v1 + v2 + v3 + v4 * 0.5), yA + bh / 2 + f(0.34), { k: 0.84 * k1, align: 'center', weight: 800, color: '#fff', halo: false, alpha: a1 * clamp(p4 * 3 - 2) });
-    tl('V<sub>d</sub> = ' + fmt(M('Vd'), sd) + U, yT1, sm(t, T.load + 11.4, T.load + 12.3), { right: 1, color: C.red, w: 800, k: 0.98 });
+    tl(VL + ' = ' + fmt(M('Vd'), sd) + U, yT1, sm(t, T.load + 11.4, T.load + 12.3) * fd('load', t) * fd('vdl', t), { right: 1, color: C.red, w: 800, k: 0.98 });
     /* 2. a tervezési ellenállás ugyanazon a tengelyen */
-    const a3 = sm(t, T.chk + 0.4, T.chk + 1.4), pR = sm(t, T.chk + 1.4, T.chk + 4), ok = Q.ok; tl(L.g3 + ' [' + U.trim() + ']', yT2, a1, { color: a3 > 0.5 ? C.ax : C.mute }); base(yC, a1); bar(yC, XF(0), XF(M('Rd') * pR), ok ? C.green : C.red, a3);
+    const a3 = sm(t, T.chk + 0.4, T.chk + 1.4) * fd('chk', t), pR = sm(t, T.chk + 1.4, T.chk + 4), ok = Q.ok; tl(L.g3 + ' [' + U.trim() + ']', yT2, a1, { color: a3 > 0.5 ? C.ax : C.mute }); base(yC, a1); bar(yC, XF(0), XF(M('Rd') * pR), ok ? C.green : C.red, a3);
     const st = Fmax <= 500 ? 100 : Fmax <= 1000 ? 200 : 500; for (let v = 0; v <= Fmax + 1e-6; v += st) g.text(fmt(v, 0), XF(v), yC + bh + f(0.95), { k: 0.78, align: v === 0 ? 'left' : v > Fmax - 1 ? 'right' : 'center', color: C.mute, halo: false, alpha: a1 });
     [yA, yC].forEach((y) => g.line([XF(M('Vd')), y - 3], [XF(M('Vd')), y + bh + 3], { color: C.ink, width: 1.6, dash: [4, 2], alpha: a3 }));
-    tl('R<sub>d</sub> = ' + fmt(M('Rd'), 0) + U, yT2, sm(t, T.chk + 3.6, T.chk + 4.4), { right: 1, color: ok ? C.green : C.red, w: 800, k: 0.98 });
+    tl('R<sub>d</sub> = ' + fmt(M('Rd'), cfg.rdd || 0) + U, yT2, sm(t, T.chk + 3.6, T.chk + 4.4) * fd('chk', t), { right: 1, color: ok ? C.green : C.red, w: 800, k: 0.98 });
     if (cfg.ref) { const aF = sm(t, T.chk + 6.4, T.chk + 7.4), xf = XF(cfg.ref.v); g.line([xf, yC - 3], [xf, yC + bh + 3], { color: C.bluei, width: 2, alpha: aF }); g.text(L[cfg.ref.key] + ': R<sub>d</sub> = ' + fmt(cfg.ref.v, 0) + U, x0, yV + f(1.55), { k: 0.92 * k1, weight: 800, color: C.bluei, halo: false, alpha: aF }); }
     /* 3. tényezők és a teherbírási képlet tagjai */
-    const a2 = sm(t, T.fact + 0.6, T.fact + 1.6), fa = (i) => sm(t, T.fact + 2 + i * 2.4, T.fact + 2.8 + i * 2.4), fl = und ? ['N<sub>c</sub> = 2 + π = ' + fmt(R.Nc, 2)] : ['N<sub>q</sub> = ' + fmt(R.Nq, 2), 'N<sub>c</sub> = ' + fmt(R.Nc, 2), 'N<sub>γ</sub> = ' + fmt(R.Ng, 2)];
+    const a2r = sm(t, T.fact + 0.6, T.fact + 1.6) * fd('res', t), a2 = sm(t, T.fact + 0.6, T.fact + 1.6) * fd('fact', t), fa = (i) => sm(t, T.fact + 2 + i * 2.4, T.fact + 2.8 + i * 2.4), fl = und ? ['N<sub>c</sub> = 2 + π = ' + fmt(R.Nc, 2)] : ['N<sub>q</sub> = ' + fmt(R.Nq, 2), 'N<sub>c</sub> = ' + fmt(R.Nc, 2), 'N<sub>γ</sub> = ' + fmt(R.Ng, 2)];
     fl.forEach((s, i) => g.text(s, x0 + (x1 - x0) * i / 3, yN, { k: 0.92 * k1, weight: 800, color: C.ink, halo: false, alpha: fa(i) * a2 }));
     const extra = []; if (!strip) extra.push('s<sub>q</sub> = ' + fmt(R.sq, 2), 's<sub>c</sub> = ' + fmt(R.sc, 2), 's<sub>γ</sub> = ' + fmt(R.sg, 2)); if (R.f) extra.push('i<sub>q</sub> = ' + fmt(R.iq, 3), 'i<sub>c</sub> = ' + fmt(R.ic, 3), 'i<sub>γ</sub> = ' + fmt(R.ig, 3)); if (cfg.alpha) extra.push('b<sub>q</sub> = ' + fmt(R.bq, 3), 'b<sub>c</sub> = ' + fmt(R.bc, 3), 'b<sub>γ</sub> = ' + fmt(R.bq, 3));
     extra.forEach((s, i) => { const row = Math.floor(i / 3), t0 = T.fact + 9.4 + row * (extra.length > 3 ? 3.6 : 0) + (i % 3) * 0.5; g.text(s, x0 + (x1 - x0) * (i % 3) / 3, yN + f(1.5) * (1 + row), { k: 0.88 * k1, weight: 700, color: C.sti, halo: false, alpha: sm(t, t0, t0 + 0.8) * a2 }); });
-    tl((und ? 'σ<sub>t</sub> = ' : '') + 'R<sub>k</sub>/A′ [kPa]', yT3, a2); base(yB2, a2);
+    tl((und ? 'σ<sub>t</sub> = ' : '') + 'R<sub>k</sub>/A′ [kPa]', yT3, a2r); base(yB2, a2r);
     const terms = und ? [[M('tc'), C.goldf, '(2 + π)·c<sub>u</sub>'], [M('td'), C.blue, 'q']] : [[M('tw'), C.teal, 'γ′'], [M('td'), C.blue, 'q′'], [M('tc'), C.goldf, 'c']]; let acc = 0;
-    terms.forEach(([v, col, nm], i) => { const pp = sm(t, T.res + 2 + i * 5, T.res + 4 + i * 5); bar(yB2, XS(acc), XS(acc + v * pp), col, a2); if (v > Smax * 0.06) g.text(fmt(v, cfg.td || 0), XS(acc + v / 2), yB2 + bh / 2 + f(0.34), { k: 0.86 * k1, align: 'center', weight: 800, color: '#fff', halo: false, alpha: clamp(pp * 3 - 2) });
-      if (v > Smax * 0.035) g.text(nm, XS(acc + v / 2), yB2 + bh + f(1.05), { k: 0.84 * k1, align: 'center', weight: 700, color: C.ax, halo: false, alpha: clamp(pp * 3 - 1) }); acc += v; });
-    tl('= ' + fmt(M('RkA'), 0) + ' kPa', yT3, sm(t, T.res + 16, T.res + 16.8), { right: 1, color: C.ink, w: 800, k: 0.98 });
+    terms.forEach(([v, col, nm], i) => { const pp = sm(t, T.res + 2 + i * 5, T.res + 4 + i * 5); bar(yB2, XS(acc), XS(acc + v * pp), col, a2r); if (v > Smax * 0.06) g.text(fmt(v, cfg.td || 0), XS(acc + v / 2), yB2 + bh / 2 + f(0.34), { k: 0.86 * k1, align: 'center', weight: 800, color: '#fff', halo: false, alpha: clamp(pp * 3 - 2) * fd('res', t) });
+      if (v > Smax * 0.035) g.text(nm, XS(acc + v / 2), yB2 + bh + f(1.05), { k: 0.84 * k1, align: 'center', weight: 700, color: C.ax, halo: false, alpha: clamp(pp * 3 - 1) * fd('res', t) }); acc += v; });
+    tl('= ' + fmt(M('RkA'), 0) + ' kPa', yT3, sm(t, T.res + 16, T.res + 16.8) * fd('res', t), { right: 1, color: C.ink, w: 800, k: 0.98 });
     /* 4. megfelelőség */
-    g.text((ALT && p > 0.5 ? ALT.tag + ': ' : '') + (ok ? L.ok + ' ✓' : L.no) + ' (' + fmt(M('Vd') / M('Rd') * 100, 0) + ' %)', x0, yV, { k: 1.08 * k1, weight: 800, color: ok ? C.green : C.red, halo: false, alpha: sm(t, T.chk + 4.4, T.chk + 5.4) * (ALT ? 1 - win(t, T[ALT.seg] + ALT.t0 - 0.6, T[ALT.seg] + ALT.tv) : 1) });
-    if (cfg.graph) cfg.graph(g, t, ext);
+    g.text((ALT && p > 0.5 ? ALT.tag + ': ' : '') + (ok ? L.ok + ' ✓' : L.no) + ' (' + fmt(M('Vd') / M('Rd') * 100, 0) + ' %)', x0, yV, { k: 1.08 * k1, weight: 800, color: ok ? C.green : C.red, halo: false, alpha: (cfg.noVerdict ? 0 : 1) * fd('verdict', t) * sm(t, T.chk + 4.4, T.chk + 5.4) * (ALT ? 1 - win(t, T[ALT.seg] + ALT.t0 - 0.6, T[ALT.seg] + ALT.tv) : 1) });
+    if (cfg.graph) { ext.G = { g, x0, x1, H, bh, yT1, yA, yT2, yC, yN, yT3, yB2, yV, XF, XS, Fmax, Smax, tl, bar, base, f, k1, dec, p, M }; cfg.graph(g, t, ext); }
   }
   return { update, overlay, graph, vals, ts: T.ts, T };
 }

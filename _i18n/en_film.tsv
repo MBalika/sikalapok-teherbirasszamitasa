@@ -193,3 +193,136 @@ e82827d	Sliding is resisted by the friction acting at foundation level: the vert
 fadcc6a	Silty sand: φ = 28°, c = 0
 7ffb70e	Besides the vertical load, a horizontal column load acts on the pad footing, and the soil also pushes on the back of the footing. Is the footing satisfactory against sliding in the drained case?
 5cfa171	<span class="mpf-badge">Film</span><span class="mpf-title">The solution of WE10, step by step</span><span class="mpf-meta">5 steps · about 2.5 min</span>
+b55e2b1	plan view
+02c8762	The design resistance is the unit value times the effective foundation area, divided by the partial factor. The footing is satisfactory; the utilisation is 59%.
+de201a4	=
+97cc265	0.5·19·1.695·27.72·0.747·0.786 = <b>262 kPa</b>
+73d813e	q′ = 18·0.3 + 19·1.2 = <b>28.2 kPa</b>; γ′ = <b>19 kN/m³</b>
+5d32db2	s<sub>γ</sub> = 1 − 0.3·0.843 = <b>0.747</b>; s<sub>q</sub> = 1 + 0.843·sin 32° = <b>1.447</b>
+3c22c73	The shape factors are calculated with the ratio of the effective sides. The inclination of the load is taken into account with the resultant of the two horizontal forces. The soil has no cohesion, so the cohesion term vanishes.
+eacaec7	3. The effective foundation area
+731306b	To the column load we add the weight of the footing and of the fill resting on it. There is no vertical variable load, and the horizontal forces do not increase the vertical design load.
+00b9ad7	H<sub>B,k</sub> = 90 kN and H<sub>L,k</sub> = 50 kN, permanent
+fbf8de1	Sandy gravel: γ = 19 kN/m³, φ = 32°, c = 0
+fa230fc	Pad footing: B = 2.2 m, L = 1.8 m, h = 1.2 m; foundation level −1.5 m
+5b7c20c	Besides the central vertical load, two horizontal forces at right angles to each other act on a pad footing. Because of them the resultant is eccentric in both directions. Is the footing satisfactory against bearing failure? The groundwater is deep.
+e795fa4	<span class="mpf-badge">Film</span><span class="mpf-title">The solution of WE18, step by step</span><span class="mpf-meta">7 steps · about 3.5 min</span>
+5b4ada7	Position of the resultant
+67d622d	trapezoid formula
+6712a2a	tension
+d7ecdfe	part in compression
+8aebdde	eccentricity, e [m]
+02537db	not permissible
+f7aff97	partly lifts off
+f1c87f5	kern
+59de189	σ<sub>max</sub> = <b>454.5 kPa</b>; B/6 < e < B/3
+6b00d3d	The eccentricity is still permissible, but part of the base does not work. In the bearing failure check we use the effective width, symmetrical about the resultant.
+31b7b20	5. Effective width
+cd9c24c	The trapezoid formula would wrongly give 440 kPa
+dec6c42	σ<sub>max</sub> = 2·V<sub>k</sub>/[3·(B/2 − e)] = 2·280/1.232 = <b>454.5 kPa</b>
+fae0ba7	Over the part in compression a triangular distribution develops, whose centroid lies under the resultant. This gives the length of the part in compression and then the maximum contact pressure.
+d66afdf	4. Triangular distribution
+0ca279c	No tension is possible → part of the base lifts off
+dd7a8f9	σ<sub>min</sub> = V<sub>k</sub>/B·(1 − 6·e/B) = 280/1.5·(1 − 6·0.3393/1.5) = <b>−66.7 kPa</b>
+e1b93aa	With the formula for a linear, trapezoidal distribution the smaller edge pressure would be negative. But tension cannot be transferred between the base and the soil: the edge of the base in tension lifts off the soil.
+70227e6	3. A trapezoidal distribution?
+0154e15	As long as the resultant stays within the kern, the middle third of the base, the whole base is in compression. The largest permissible eccentricity is one third of the width. Here the resultant falls between the two.
+b2970af	2. The two limits: B/6 and B/3
+88f03b3	The moment and the vertical force together can be replaced by a single resultant shifted from the centre line. The shift is the eccentricity: the moment divided by the vertical force.
+37f87c4	M<sub>k</sub> = 95 kNm/m about the centre line of the base
+cadcf22	G<sub>z,k</sub> = 220 kN/m, Q<sub>z,k</sub> = 60 kN/m, including the self-weights
+0ebc60f	Strip footing: B = 1.5 m
+31682fa	<span class="mpf-badge">Film</span><span class="mpf-title">The solution of WE17, step by step</span><span class="mpf-meta">6 steps · about 2.5 min</span>
+6083335	Sliding: 120/511.9 = <b>23%</b>
+7d67398	Bearing failure: 1216.5/1814 = <b>67%</b>
+a2c2256	The footing is satisfactory in both limit states. The utilisation in bearing failure is the larger one, so that check governs. A footing loaded by a horizontal force must always be checked for both.
+e41d6dd	8. Which check governs?
+993792d	R<sub>d</sub> = V′<sub>k</sub>·tan δ<sub>k</sub>/γ<sub>R;h</sub> = 901.1·0.6249/1.1 = <b>511.9 kN</b>
+48fdee3	δ<sub>k</sub> = φ = 32° → tan δ<sub>k</sub> = <b>0.6249</b>
+a70c3d1	7. Sliding: load and base friction
+69c01fc	Against bearing failure the footing is satisfactory; the utilisation is 67%. But the horizontal force does not only make the load inclined and eccentric: it can also make the footing slide.
+3bf06fa	6. Bearing failure: verification
+ba730e2	=
+b165be6	0.5·19·1.387·27.72·0.769·0.788 = <b>221 kPa</b>
+ddb0ce1	s<sub>q</sub> = 1 + (B′/L′)·sin φ = <b>1.408</b>; s<sub>γ</sub> = 1 − 0.3·B′/L′ = <b>0.769</b>
+b26eb4b	Groundwater deep: γ′ = γ = <b>19 kN/m³</b>
+cb3dd66	3. Overburden pressure at foundation level
+3529095	Q<sub>x,k</sub> = 80 kN, horizontal
+08426b5	G<sub>z,k</sub> = 800 kN, central
+6d99972	Pad footing: B = 1.6 m, L = 1.8 m, h = 1.2 m; foundation level −1.5 m
+54bb1e5	Besides the vertical permanent load, a horizontal variable force acts on a pad footing. The footing has to be checked for two limit states: bearing failure and sliding. The groundwater is deep.
+e39ae97	<span class="mpf-badge">Film</span><span class="mpf-title">The solution of WE16, step by step</span><span class="mpf-meta">9 steps · about 4 min</span>
+e9c27d9	width term
+8e568ab	foundation depth, D [m]
+0665255	adopted depth
+a1884eb	required depth
+8811e05	The depth is rounded up, and the foundation level must also lie below the frost depth. With the adopted depth of 1.1 m the resistance is greater than the design load.
+a4625eb	4. The adopted depth
+d63dcbc	The surcharge is proportional to the foundation depth, so in the bearing resistance formula the depth is now the unknown. The width term does not depend on the depth, and the depth term is directly proportional to it: the equation is linear. A deeper footing gives more resistance.
+4820b95	3. The equation: the depth is the unknown
+b602034	Strip footing, vertical load, horizontal base: the modifying factors are 1. The sand has no cohesion, so the cohesion term vanishes.
+b501a87	2. Bearing capacity factors
+1a3daf9	V<sub>d</sub> = 300 kN/m, central
+cdcb80a	Sand: γ = 18.5 kN/m³, φ = 28°, c = 0
+645ea76	Strip footing: B = 1.0 m; foundation depth: D = ?
+81e9985	How deep does the strip footing have to be placed? The given load is a design value that already includes the weight of the footing and the soil. The width of the footing is given, the ground is homogeneous sand and the groundwater is deep. We design for the case that is just satisfactory.
+57d02cd	<span class="mpf-badge">Film</span><span class="mpf-title">The solution of WE15, step by step</span><span class="mpf-meta">5 steps · about 2 min</span>
+5a45244	satisfactory for the upper layer
+3b8e2f9	On the soft layer the resistance of the fictitious footing is smaller than the design load: the footing is not satisfactory, although the layer below the base could easily carry it. A weak layer close to the failure zone must always be checked separately.
+5316beb	8. Verification
+4dd1be8	We check the fictitious footing with the parameters of the soft layer. Its foundation depth is larger, so the surcharge is larger too, but because of the small friction angle the bearing capacity factors are much smaller.
+2e100ce	7. Second check: fictitious footing on the soft layer
+55fb53e	B* = B + Δz = 1.6 + 1.0 = <b>2.6 m</b>
+682e823	6. The load spreads down to the top of the soft layer
+e4111cb	The sandy gravel could easily carry the load: the utilisation is only 32%. But this is true only if this layer extends throughout the failure zone.
+d1b0210	5. First check: verification
+10a4978	=
+58c432a	Without cohesion the bearing resistance has two terms: the weight of the failure body and the surcharge beside the footing.
+7a82973	4. First check: the unit resistance
+9679220	First we calculate as if the sandy gravel continued downwards. The gravel has no cohesion, and the modifying factors are 1. But the slip surface reaches deep: it cuts into the soft layer.
+0da8b20	3. First check: bearing capacity factors
+7caf256	Loads: G<sub>v,k</sub> = 240 kN/m, Q<sub>v,k</sub> = 80 kN/m
+ec44eb6	Sandy gravel: γ = 19 kN/m³, φ = 35°, c = 0; soft clay: γ = 18 kN/m³, φ = 16°, c = 4 kPa
+9f13a3d	Strip footing: B = 1.6 m, b = 0.3 m, h = 0.6 m; foundation level −1.0 m
+45353c6	A strip footing rests on sandy gravel of good bearing capacity, but 1.0 m below foundation level there is soft silty clay. The load is central and vertical, and the groundwater is deep. Is it enough to check the layer directly below the footing?
+7566c22	<span class="mpf-badge">Film</span><span class="mpf-title">The solution of WE14, step by step</span><span class="mpf-meta">9 steps · about 4 min</span>
+bc90b50	R<sub>d,u</sub> = 430.5 kN/m > V<sub>d</sub> = 416.0 kN/m; R<sub>d,dr</sub> = 573.0 kN/m
+d45c8ab	We widen the footing to 1.4 m. The undrained case still governs, but the resistance is now greater than the design load: the footing is satisfactory.
+b547393	7. Solution: a wider footing
+25a0632	R<sub>d,u</sub> = 399.7 kN/m < R<sub>d,dr</sub> = 525.5 kN/m → the undrained case governs
+56ef50a	6. Drained case
+806f59e	In the undrained state the design resistance is smaller than the design load: in the short term the 1.3 m wide footing is not satisfactory. But what does the long-term, drained case give?
+91e55f2	5. Undrained case: verification
+f2b6a2a	3. Undrained case: bearing capacity factor
+1eab275	q = q′ = 17·0.8 + 18.5·0.3 = <b>19.15 kPa</b>
+76ee9e9	At foundation level the weight of the soil beside the footing acts as a surcharge. The groundwater is deep, so the total and the effective stress are the same: the same value is needed for both cases.
+3cc7235	Loads: G<sub>v,k</sub> = 200 kN/m, Q<sub>v,k</sub> = 70 kN/m
+b95b292	Clay: c<sub>u</sub> = 80 kPa; φ′ = 24°, c′ = 15 kPa
+f138776	Strip footing: B = 1.3 m, b = 0.3 m, h = 0.6 m; foundation level −1.1 m
+8593ccc	A strip footing rests on clay. On cohesive soil the bearing resistance differs between the short-term, undrained state and the long-term, drained state. Which one governs, and is the 1.3 m wide footing satisfactory?
+173fc5b	<span class="mpf-badge">Film</span><span class="mpf-title">The solution of WE13, step by step</span><span class="mpf-meta">8 steps · about 3.5 min</span>
+ddf9d67	reserve for the variable load
+884abfd	allowable
+35afe91	1.35·G<sub>k</sub> + 1.5·Q<sub>max</sub> = R<sub>d</sub>
+31b1334	6. The allowable variable load
+96c9b92	The characteristic resistance is the unit value times the effective area. The design resistance does not depend on the variable load, so it has to be calculated only once. There is a reserve above the permanent load.
+259ffba	5. The design resistance
+b04cb54	=
+5b05954	N<sub>γ</sub> = 2·(N<sub>q</sub> − 1)·tan φ = <b>10.59</b>
+b00d30f	N<sub>c</sub> = (N<sub>q</sub> − 1)·cot φ = <b>22.25</b>
+ce54a55	N<sub>q</sub> = e<sup>π·tan φ</sup>·tan²(45° + φ/2) = <b>11.85</b>
+be77973	Groundwater deep: γ′ = γ = <b>18.5 kN/m³</b>
+3ef48fd	To the permanent load from the wall we add the weight of the footing and of the fill resting on it. In the design load the variable load is unknown for now.
+b8424e7	Loads: G<sub>v,k</sub> = 200 kN/m, Q<sub>v,k</sub> = ?
+0e74876	Silty sand: γ = 18.5 kN/m³, φ = 26°, c = 8 kPa
+5c05a31	Strip footing: B = 1.5 m, b = 0.3 m, h = 0.6 m; foundation level −1.1 m
+cc411ec	A strip footing rests on silty sand; the load is central and vertical, and the groundwater is deep. The permanent load is known. How much variable load can still be allowed so that the footing is just satisfactory against bearing failure?
+4c4f272	<span class="mpf-badge">Film</span><span class="mpf-title">The solution of WE12, step by step</span><span class="mpf-meta">7 steps · about 3 min</span>
+515f01c	The effective foundation area is centred on the point where the resultant meets the base, so both side lengths decrease. In the formulas the smaller effective side is always the width, here the one in direction L.
+3a31130	Both horizontal forces act at the top of the footing, so both give a moment at foundation level. The resultant shifts from the centre in direction B and in direction L as well. Both eccentricities stay within the kern.
+5957701	A vertical force and a moment act at the foundation level of the strip footing; both are characteristic values. What is the eccentricity of the resultant, what does the contact pressure distribution look like, and what is its maximum value?
+0dc0e51	In sliding the horizontal force is the action itself, so as a variable load it is multiplied by 1.5. The resistance comes from the friction acting at foundation level, for which only the permanent vertical load is taken into account. For a cast-in-place footing the base friction angle equals the angle of internal friction.
+4842b46	The contact pressure spreads downwards at 2 : 1, so at the top of the soft layer it acts over a wider strip with a smaller stress. Here we imagine a fictitious footing. The magnitude of the force does not change.
+957dbcf	In the long term the pore water pressure equalises: we use effective parameters, and the bearing resistance has three terms. Here the drained resistance is the larger one. If only this were calculated, the footing would wrongly be judged satisfactory.
+25ce715	In the short term the water cannot escape from the pores, so we work with total stresses. The strength is given by the undrained shear strength. The friction angle is zero, so only the cohesion factor remains.
+416f391	In the case that is just satisfactory the design load equals the design resistance: from this the largest variable load can be expressed. The allowable value has to be rounded down.
