@@ -235,10 +235,8 @@ f0e99fc	Test and glossary
 96900ec	Each change appears in one of the worked examples or in one of the terms of the formula. Drag the cards into the right box, or tap a card and then the box.
 29c8799	1. Does the bearing resistance increase or decrease?
 08e0bf7	You have worked through the bearing resistance of shallow foundations – now check how much has stuck! First decide for thirteen changes whether they increase or decrease the bearing resistance, then for forty statements whether they are true; every answer is followed by a short explanation. Finally, the searchable glossary helps you revise.
-2b30bf4	<b>Test and glossary</b> — a sorting game (does the bearing resistance increase or decrease?), <b>40 true/false statements</b> with explanations and a <b>54-term</b> glossary with search, topic filter and a jump to where each term appears.
 50436d7	The top bar lets you switch between the <b>main chapters</b>, and the sub-menu that appears beneath it lets you move between the sections of a given chapter. Beyond the introduction, five chapters build on one another, and a sixth helps you check what you have learnt:
 cb29396	<a onclick="setChapter('menete')">The calculation procedure</a><a class="ghost" onclick="setChapter('drenezes')">Drained or undrained?</a><a class="ghost" onclick="setChapter('keplet')">The terms of the formula</a><a class="ghost" onclick="setChapter('mintapeldak')">Worked examples</a><a class="ghost" onclick="setChapter('kalkulator')">Calculator</a><a class="ghost" onclick="setChapter('teszt')">Test and glossary</a>
-650af49	<span><b>11</b> worked examples</span><span><b>1</b> multi-layer calculator with a 3D model</span><span><b>40</b> true/false statements · <b>54</b> terms</span><span><b>EC7</b> · MSZ EN 1997-1</span>
 2306d01	True
 e7676db	False
 6888643	True.

@@ -4,7 +4,8 @@ Helyi szerver a repó gyökerében (`python3 -m http.server 8851`), Playwright +
 
 | Eszköz | Mire való |
 |---|---|
-| `verify.py` | az N-táblázat és az MP1–MP11 mintapéldák független újraszámolása (nem az app kódja) |
+| `verify.py` | az N-táblázat és az MP1–MP18 mintapéldák független újraszámolása (nem az app kódja) |
+| `chain.py [index.html] [s-mpNN …]` | kerekítési lánc: a levezetésekben kiírt számokból újraszámolja az „… = érték” lépéseket, és jelzi, ha a kiírt eredmény nem jön ki belőlük (alapból MP12–MP18) |
 | `calcs.py` | a mini-kalkulátorok és a kalkulátor-presetek számainak kiolvasása (HU ↔ EN összevetéshez) |
 | `audit.py url hu\|en [szélességek] --tabs '#chTabs button'` | fejezetenként: túlcsordulás, lyukas sorkizárt sor, tiltott sorvég, dobozcím, U+200B (SVG-n kívül), konzolhiba, tétlen DOM-módosítás; angolban magyar szó és tizedesvessző |
 | `tabs_full.py url mappa szélesség '#chTabs button'` | fejezetenként teljes oldalas kép |

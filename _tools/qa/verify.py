@@ -66,3 +66,28 @@ print(f'MP10 Ka1={Ka1:.3f} Ka2={Ka2:.3f} Ea={Ea:.3f} E0={E0:.3f} Hd={Hd:.2f} Rd=
 Ka=tan(radians(45-16))**2; Kp=tan(radians(45+16))**2; s1=19.5*2.05; s2=s1+10.5*0.95
 Ea=Ka*(s1+s2)/2*0.95*1.45; Ep=Kp*(s1+s2)/2*0.95*1.45; td=tan(radians(2/3*16)); Rd=490*td/1.1
 print(f'MP11 Ka={Ka:.4f} Kp={Kp:.4f} s1={s1:.3f} s2={s2:.3f} sha={Ka*s1:.2f},{Ka*s2:.2f} shp={Kp*s1:.2f},{Kp*s2:.2f} Ea={Ea:.2f} Ep={Ep:.2f} Hd={1.35*Ea+375:.2f} tgd={td:.4f} Rd={Rd:.2f} Rpd={Ep/1.1:.2f} sum={Rd+Ep/1.1:.2f}')
+# MP12 — megengedhető esetleges teher
+Gk=200+(1.5-0.3)*0.5*17+1.5*0.6*25; q=17*0.8+18.5*0.3; d=drained(1.5,1,18.5,q,26,8); Qm=(d['Rd']-1.35*Gk)/1.5
+print(f"MP12 Gk={Gk:.2f} q={q:.2f} N={d['Nq']:.2f}/{d['Nc']:.2f}/{d['Ng']:.2f} tagok={d['tw']:.1f}+{d['td']:.1f}+{d['tc']:.1f}={d['RkA']:.1f} Rk={d['Rk']:.1f} Rd={d['Rd']:.1f} Qmax={Qm:.1f} → {floor(Qm/5)*5} Vd={1.35*Gk+1.5*floor(Qm/5)*5:.1f}")
+# MP13 — drénezett vagy drénezetlen
+for B in (1.3,1.4):
+    Gk=200+(B-0.3)*0.5*17+B*0.6*25; Vd=1.35*Gk+1.5*70; q=17*0.8+18.5*0.3; sig=(2+pi)*80+q; d=drained(B,1,18.5,q,24,15)
+    print(f"MP13 B={B}: Gk={Gk:.2f} Vd={Vd:.1f} sig_t={sig:.2f} Rd,u={sig*B/1.4:.1f} dren={d['tw']:.1f}+{d['td']:.1f}+{d['tc']:.1f}={d['RkA']:.1f} Rd,dr={d['Rd']:.1f}")
+# MP14 — gyenge fekvőréteg, fiktív alap (2 : 1 szétterülés)
+Gk=240+(1.6-0.3)*0.4*19+1.6*0.6*25; Vd=1.35*Gk+1.5*80; d=drained(1.6,1,19,19*1.0,35,0); Bs=1.6+1.0; s0=Vd/1.6; ds=drained(Bs,1,18,19*2.0,16,4)
+print(f"MP14 Gk={Gk:.2f} Vd={Vd:.1f} | talp alatt {d['tw']:.0f}+{d['td']:.0f}={d['RkA']:.0f} Rd={d['Rd']:.0f} ({Vd/d['Rd']*100:.0f} %) | s0={s0:.1f} B*={Bs} sz={s0*1.6/Bs:.1f} | fiktív {ds['tw']:.1f}+{ds['td']:.1f}+{ds['tc']:.1f}={ds['RkA']:.1f} R*d={ds['Rd']:.0f}")
+# MP15 — szükséges alapozási mélység
+Nq,Nc,Ng=N(28); Rk=300*1.4; w=0.5*18.5*1.0*Ng; D=(Rk/1.0-w)/(18.5*Nq); Da=max(0.8,ceil(D*10-1e-9)/10)
+print(f"MP15 Rk={Rk:.0f} Nq={Nq:.2f} Ng={Ng:.2f} szél.tag={w:.1f} D={D:.3f} → {Da} Rd={(w+18.5*Da*Nq)*1.0/1.4:.1f}")
+# MP16 — talajtörés és elcsúszás (pilléralap)
+Gf=(1.6*1.8-0.16)*0.3*18; Gb=1.6*1.8*1.2*25; Gk=800+Gf+Gb; Vd=1.35*Gk; e=80*1.2/Gk; Bp=1.6-2*e; q=18*0.3+19*1.2
+d=drained(Bp,1.8,19,q,32,0,80,Gk,strip=False); td=tan(radians(32)); Rs=Gk*td/1.1
+print(f"MP16 Gf={Gf:.2f} Gb={Gb:.1f} Gk={Gk:.1f} Vd={Vd:.1f} e={e:.4f} B'={Bp:.3f} s={d['sg']:.3f}/{d['sq']:.3f} f={d['f']:.4f} m={d['m']:.3f} i={d['ig']:.3f}/{d['iq']:.3f} {d['tw']:.0f}+{d['td']:.0f}={d['RkA']:.0f} Rd={d['Rd']:.0f} ({Vd/d['Rd']*100:.0f} %) | csúszás Hd={1.5*80:.0f} tgδ={td:.4f} Rd={Rs:.1f} ({120/Rs*100:.0f} %)")
+# MP17 — belső mag, talpfeszültség
+B=1.5; Vk=220+60; e=95/Vk; lc=3*(B/2-e)
+print(f"MP17 Vk={Vk} e={e:.4f} B/6={B/6:.3f} B/3={B/3:.3f} s_min(trapéz)={Vk/B*(1-6*e/B):.1f} s_max(trapéz)={Vk/B*(1+6*e/B):.1f} l_c={lc:.3f} s_max={2*Vk/lc:.1f} B'={B-2*e:.3f}")
+# MP18 — kétirányú külpontosság (a kisebb hatékony oldal a szélesség; m a nagyobbik kitevő)
+Gf=(2.2*1.8-0.16)*0.3*18; Gb=2.2*1.8*1.2*25; Gk=1000+Gf+Gb; Vd=1.35*Gk; eB=90*1.2/Gk; eL=50*1.2/Gk; Bp=2.2-2*eB; Lp=1.8-2*eL; r=min(Bp,Lp)/max(Bp,Lp)
+H=hypot(90,50); m=(2+r)/(1+r); q=18*0.3+19*1.2; d=drained(min(Bp,Lp),max(Bp,Lp),19,q,32,0,H,Gk,m=m,strip=False)
+th=atan2(90,50); mL=(2+Lp/Bp)/(1+Lp/Bp); mB=(2+Bp/Lp)/(1+Bp/Lp); mt=mL*cos(th)**2+mB*sin(th)**2; dk=drained(min(Bp,Lp),max(Bp,Lp),19,q,32,0,H,Gk,m=mt,strip=False)
+print(f"MP18 Gk={Gk:.1f} Vd={Vd:.1f} eB={eB:.4f} eL={eL:.4f} B'={Bp:.3f} L'={Lp:.3f} A'={Bp*Lp:.3f} arány={r:.3f} s={d['sg']:.3f}/{d['sq']:.3f} H={H:.1f} f={d['f']:.4f} m={m:.3f} i={d['ig']:.3f}/{d['iq']:.3f} {d['tw']:.0f}+{d['td']:.0f}={d['RkA']:.0f} Rd={d['Rd']:.0f} ({Vd/d['Rd']*100:.0f} %) | kalkulátor (m_θ={mt:.3f}): Rd={dk['Rd']:.0f}")

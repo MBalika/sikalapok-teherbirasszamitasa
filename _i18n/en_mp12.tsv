@@ -1,0 +1,270 @@
+# MP12–MP18 (megengedhető teher … kétirányú külpontosság): a szakaszok, az ábrák, a mini-kalkulátorok, a presetek és a hét új fogalom fordítása
+2096b64	<span><b>18</b> worked examples</span><span><b>1</b> multi-layer calculator with a 3D model</span><span><b>40</b> true/false statements · <b>61</b> terms</span><span><b>EC7</b> · MSZ EN 1997-1</span>
+9f13a69	<b>Worked examples</b> — <b>18 examples</b> derived step by step: drained and undrained strip and pad footings, concentric and eccentric, vertical and inclined loads, the effect and depth of groundwater, the effect of the direction of the horizontal force, the required foundation width, the <b>sliding check</b> (drained and undrained) with passive earth resistance; then the allowable load, choosing the governing case, a weak underlying layer, the required foundation depth, bearing failure and sliding together, the eccentricity limits and two-way eccentricity.
+e77de50	<b>Test and glossary</b> — a sorting game (does the bearing resistance increase or decrease?), <b>40 true/false statements</b> with explanations and a <b>61-term</b> glossary with search, topic filter and a jump to where each term appears.
+92887ad	<b>18</b> worked examples derived in detail. WE1–WE11 cover the basic cases: drained and undrained strip and pad footings, concentric and eccentric, vertical and inclined loads, the effect and depth of groundwater, the effect of the direction of the horizontal force, the required foundation width, and the sliding check (drained and undrained) with passive earth resistance. WE12–WE18 build on these: the allowable load, choosing the governing case, a weak underlying layer, the required foundation depth, bearing failure and sliding together, the eccentricity limits and two-way eccentricity. Each example comes with a figure, a step-by-step solution and a mini calculator.
+af14582	Worked Example 12 — Determining the allowable variable load
+a875081	What is the largest <b>variable</b> vertical load (Q<sub>v,k</sub>) that the <b>strip footing</b> (L ≫ B) shown in the figure can still carry against bearing failure in the drained case? The permanent load: <b>G<sub>v,k</sub> = 200 kN/m</b> (concentric, vertical). Geometry: b = 0.3 m, B = 1.5 m, h = 0.6 m, with the foundation base 1.1 m below ground level. γ<sub>b</sub> = 25 kN/m³. The groundwater is deep. <b>Sandy gravel fill:</b> γ = 17 kN/m³ (t<sub>fill</sub> = 0.8 m). <b>Silty sand:</b> γ = 18.5 kN/m³, φ = 26°, c = 8 kPa. In the governing (just-adequate) condition <b>V<sub>d</sub> = R<sub>d</sub></b>.
+c967c5b	WE12
+e1c3687	=
+dee4de3	1. The known permanent load
+c774fce	Weight of fill: G<sub>f,k</sub> = (B−b)·t·γ = (1.5−0.3)·0.5·17 = <b>10.2 kN/m</b>
+44c84ea	Weight of the foundation: G<sub>b,k</sub> = B·h·γ<sub>b</sub> = 1.5·0.6·25 = <b>22.5 kN/m</b>
+f81ba7d	Permanent loads: G<sub>k</sub> = 200 + 10.2 + 22.5 = <b>232.7 kN/m</b>
+186033b	In the design load Q<sub>v,k</sub> is now the unknown: V<sub>d</sub> = γ<sub>G</sub>·G<sub>k</sub> + γ<sub>Q</sub>·Q<sub>v,k</sub> = 1.35·G<sub>k</sub> + 1.5·Q<sub>v,k</sub>
+4ac4874	Concentric load → B = B′, A′ = B′·L′ = 1.5 m²/m.
+947c389	q′ = Σγ<sub>i</sub>·t<sub>i</sub> = 17·0.8 + 18.5·0.3 = <b>19.15 kPa</b>
+98c2f4b	Groundwater deep: t<sub>wd</sub>/B′ &gt; 1.5 → γ′ = γ = <b>18.5 kN/m³</b>
+b09e9b0	3. Bearing resistance factors (φ = 26°)
+e1898de	N<sub>q</sub> = e<sup>π·tan26°</sup>·tan²(45°+13°) = <b>11.85</b>; &nbsp; N<sub>c</sub> = (N<sub>q</sub>−1)·cot26° = <b>22.25</b>; &nbsp; N<sub>γ</sub> = 2·(N<sub>q</sub>−1)·tan26° = <b>10.59</b>
+da5d2d1	=
+9067d92	5. The largest variable load
+852b9ae	In the governing condition: 1.35·G<sub>k</sub> + 1.5·Q<sub>max</sub> = R<sub>d</sub> → Q<sub>max</sub> = (R<sub>d</sub> − 1.35·G<sub>k</sub>)/1.5
+fab01c1	Q<sub>max</sub> = (591.4 − 1.35·232.7)/1.5 = <b>184.8 kN/m</b>
+7ffbe4e	6. Rounding — always down
+dbd35bf	The allowable load is rounded <b>down</b>: rounded up, the design load would exceed the resistance. Allowable: <b>Q<sub>v,k</sub> = 180 kN/m</b>.
+6d686c9	Check: V<sub>d</sub> = 1.35·232.7 + 1.5·180 = <b>584.1 kN/m</b> &lt; R<sub>d</sub> = 591.4 kN/m ✓
+7017c0f	<b>Result:</b> Q<sub>max</sub> = 184.8 kN/m <wbr>→ the strip footing can be allowed a variable load of at most <b>Q<sub>v,k</sub> = 180 kN/m</b>. ✓
+5117d5e	<b>Lesson:</b> the check can be turned around: we do not ask whether the footing is adequate, but how much more load it can take. With a concentric, vertical load the design resistance does not depend on the variable load, so it needs to be calculated only once; Q<sub>max</sub> follows directly from the equation V<sub>d</sub> = R<sub>d</sub>.
+dc3bcdd	WE12 — allowable variable load
+ed7f151	γ of the fill (kN/m³)
+6a333a9	G<sub>v,k</sub> permanent load (kN/m)
+dcf960e	γ below the foundation (kN/m³)
+47116c1	Constants: b = 0.3 m; h = 0.6 m; depth of the foundation base 1.1 m; t<sub>fill</sub> = 0.8 m; γ<sub>b</sub> = 25 kN/m³; the groundwater is deep. The allowable load is rounded down to the nearest 5 kN/m.
+52fa70d	Worked Example 13 — Drained or undrained: which governs?
+4b3fc82	The <b>strip footing</b> (L ≫ B) is founded on <b>clay</b>. Loads: <b>G<sub>v,k</sub> = 200 kN/m</b>, <b>Q<sub>v,k</sub> = 70 kN/m</b> (concentric, vertical). Geometry: b = 0.3 m, B = 1.3 m, h = 0.6 m, with the foundation base 1.1 m below ground level. γ<sub>b</sub> = 25 kN/m³. The groundwater is deep. <b>Sandy gravel fill:</b> γ = 17 kN/m³ (t<sub>fill</sub> = 0.8 m). <b>Clay:</b> γ = 18.5 kN/m³; undrained parameters: φ<sub>u</sub> = 0°, c<sub>u</sub> = 80 kPa; effective (drained) parameters: φ′ = 24°, c′ = 15 kPa. Calculate the design resistance for <b>both cases</b>, decide which one governs, and check the footing.
+1c75acd	WE13
+895a14d	=
+8c7d89c	=
+b7cd3cd	=
+c3c9bec	G<sub>f,k</sub> = (1.3−0.3)·0.5·17 = <b>8.5 kN/m</b>; &nbsp; G<sub>b,k</sub> = 1.3·0.6·25 = <b>19.5 kN/m</b>
+4403893	2. Overburden pressure
+33ad07b	q = Σγ<sub>i</sub>·t<sub>i</sub> = 17·0.8 + 18.5·0.3 = <b>19.15 kPa</b> &nbsp;<span style="color:var(--ink-mute)">(the groundwater is deep, so the total and the effective values are the same: q = q′)</span>
+d639de8	3. Undrained case — short-term state
+910ddc3	We work with total stresses, φ<sub>u</sub> = 0° → N<sub>c</sub> = 2 + π = 5.14. Strip footing, concentric vertical load, horizontal base → s<sub>c</sub> = i<sub>c</sub> = b<sub>c</sub> = 1.
+45859e4	4. Drained case — long-term state
+fadc2a3	We work with effective parameters, φ′ = 24° → N<sub>q</sub> = <b>9.60</b>; &nbsp; N<sub>c</sub> = <b>19.32</b>; &nbsp; N<sub>γ</sub> = <b>7.66</b>; &nbsp; s = i = b = 1.
+b467d81	=
+ee3d960	R<sub>d,dr</sub> = 565.9·1.3/1.4 = <b>525.5 kN/m</b>
+d0547b6	5. Which case governs?
+97e9b02	R<sub>d,u</sub> = 399.7 kN/m &lt; R<sub>d,dr</sub> = 525.5 kN/m → the <b>undrained</b> (short-term) case governs: R<sub>d</sub> = <b>399.7 kN/m</b>.
+ced385d	<b>Result (B = 1.3 m):</b> R<sub>d</sub> = 399.7 kN/m &lt; V<sub>d</sub> = 412.8 kN/m <wbr>→ <b>NOT ADEQUATE.</b> &nbsp; If only the drained case were calculated (525.5 kN/m), the footing would wrongly be judged adequate.
+5546cd2	6. Remedy: widen the foundation — B = 1.4 m
+3f28994	New weights: G<sub>f,k</sub> = (1.4−0.3)·0.5·17 = 9.35; &nbsp; G<sub>b,k</sub> = 1.4·0.6·25 = 21 → G<sub>k</sub> = 230.35 → V<sub>d</sub> = 1.35·230.35 + 1.5·70 = <b>416.0 kN/m</b>
+74d4989	Undrained: R<sub>d,u</sub> = 430.48·1.4/1.4 = <b>430.5 kN/m</b>
+cdacc2a	Drained: R<sub>k</sub>/A′ = 99.2 + 183.9 + 289.9 = 573.0 kPa → R<sub>d,dr</sub> = 573.0·1.4/1.4 = <b>573.0 kN/m</b>
+27da960	<b>Result (B = 1.4 m):</b> R<sub>d</sub> = R<sub>d,u</sub> = 430.5 kN/m &gt; V<sub>d</sub> = 416.0 kN/m <wbr>→ <b>ADEQUATE.</b> ✓ &nbsp; The undrained case still governs.
+68ed820	<b>Lesson:</b> on cohesive soil, of the short-term (undrained) and the long-term (drained) case the one that gives the <b>smaller</b> resistance governs. Which one that is depends on the values of c<sub>u</sub>, c′ and φ′, so both must always be calculated. The background is explained in the chapter <a onclick="setChapter('drenezes')">Drained or undrained?</a>
+10129c8	WE13 — drained and undrained resistance
+d34f4d2	c<sub>u</sub> undrained shear strength (kPa)
+e08d59a	c′ cohesion (kPa)
+d6884df	Constants: b = 0.3 m; h = 0.6 m; depth of the foundation base 1.1 m; t<sub>fill</sub> = 0.8 m (γ = 17 kN/m³); clay γ = 18.5 kN/m³; γ<sub>b</sub> = 25 kN/m³; the groundwater is deep.
+4bb57e6	Worked Example 14 — Checking a weak underlying layer with a fictitious footing
+93bfea2	The <b>strip footing</b> (L ≫ B) is founded on sandy gravel of good bearing capacity, but <b>Δz = 1.0 m</b> below the foundation base there is soft silty clay. Loads: <b>G<sub>v,k</sub> = 240 kN/m</b>, <b>Q<sub>v,k</sub> = 80 kN/m</b> (concentric, vertical). Geometry: b = 0.3 m, B = 1.6 m, h = 0.6 m, t = 0.4 m, with the foundation base 1.0 m below ground level. γ<sub>b</sub> = 25 kN/m³. The groundwater is deep. <b>Sandy gravel:</b> γ = 19 kN/m³, φ = 35°, c = 0 kPa. <b>Soft silty clay:</b> γ = 18 kN/m³, φ = 16°, c = 4 kPa. Check the footing against bearing failure in the drained case: first for the layer below the foundation base, then with a <b>fictitious footing</b> assumed at the top of the weak layer, with the load spreading at 2 : 1.
+929d264	WE14
+11509a1	fictitious footing
+1833530	=
+4c24bb4	=
+9618d31	B* = B + Δz = 2.6 m
+c645e17	=
+ce66690	Δz = 1.0 m
+ce9c98e	soft silty clay
+db14e04	=
+50a418a	G<sub>f,k</sub> = (1.6−0.3)·0.4·19 = <b>9.88 kN/m</b>; &nbsp; G<sub>b,k</sub> = 1.6·0.6·25 = <b>24 kN/m</b>
+b35eeca	G<sub>k</sub> = 240 + 9.88 + 24 = <b>273.88 kN/m</b> → V<sub>d</sub> = 1.35·273.88 + 1.5·80 = <b>489.7 kN/m</b>
+2eda858	2. First check — the sandy gravel below the foundation base
+1cc2fd0	q′ = γ·D = 19·1.0 = <b>19 kPa</b>; &nbsp; γ′ = γ = 19 kN/m³; &nbsp; φ = 35° → N<sub>q</sub> = <b>33.30</b>; &nbsp; N<sub>γ</sub> = <b>45.23</b> &nbsp;<span style="color:var(--ink-mute)">(c = 0 → the cohesion term vanishes; s = i = b = 1)</span>
+4f1c8b7	R<sub>k</sub>/A′ = 0.5·γ′·B′·N<sub>γ</sub> + q′·N<sub>q</sub> = 0.5·19·1.6·45.23 + 19·33.30 = 687 + 633 = <b>1320 kPa</b>
+f6b96fa	R<sub>d</sub> = 1320·1.6/1.4 = <b>1509 kN/m</b> &gt; V<sub>d</sub> = 489.7 kN/m → for the layer below the foundation base the footing is <b>adequate</b> (utilisation 32%).
+7bbf2e9	3. The load spreads down to the top of the weak layer
+b681d27	Contact pressure: σ<sub>z,0</sub> = V<sub>d</sub>/B = 489.7/1.6 = <b>306.1 kPa</b>
+e7676a8	With a 2 : 1 load spread the width of the fictitious footing is: B* = B + Δz = 1.6 + 1.0 = <b>2.6 m</b>
+3528b78	Stress at the top of the weak layer: σ<sub>z</sub> = σ<sub>z,0</sub>·B/B* = 306.1·1.6/2.6 = <b>188.4 kPa</b>
+05bb051	Load on the fictitious footing: V*<sub>d</sub> = σ<sub>z</sub>·B* = V<sub>d</sub> = <b>489.7 kN/m</b> — the spread does not reduce the force, it only distributes it over a wider strip.
+16c46ee	4. Second check — the fictitious footing on the soft layer
+45ac148	Depth of the fictitious footing: D* = D + Δz = 1.0 + 1.0 = 2.0 m → q*′ = γ·D* = 19·2.0 = <b>38 kPa</b>; &nbsp; γ′ = 18 kN/m³
+da30d7f	=
+0761609	<b>Result:</b> for the layer below the foundation base R<sub>d</sub> = 1509 kN/m &gt; V<sub>d</sub> = 489.7 kN/m ✓, but on the soft layer R*<sub>d</sub> = 475 kN/m &lt; V*<sub>d</sub> = 489.7 kN/m <wbr>→ <b>NOT ADEQUATE.</b>
+3c0128d	<b>Lesson:</b> the layer below the foundation base could easily carry the load on its own, yet the footing would fail on the soft layer lying deeper. In layered ground a weak layer close to the failure zone must <b>always</b> be checked separately. Possible remedies are a wider footing (larger B*, smaller σ<sub>z</sub>), soil replacement, ground improvement or a deep foundation.
+a84b69c	WE14 — weak underlying layer, fictitious footing
+032c61f	φ below the foundation base (°)
+f8c55a7	Δz to the top of the soft layer (m)
+9f6ad86	φ of the soft layer (°)
+21c8dcf	c of the soft layer (kPa)
+c2d6294	Constants: b = 0.3 m; h = 0.6 m; t = 0.4 m; depth of the foundation base 1.0 m; sandy gravel γ = 19 kN/m³, c = 0; soft layer γ = 18 kN/m³; γ<sub>b</sub> = 25 kN/m³; the groundwater is deep; the load spreads at 2 : 1.
+d0a191f	Worked Example 15 — Determining the required foundation depth
+9d3b9ec	Determine the required foundation depth D of the <b>strip footing</b>. The load given is a <b>design value</b> that already includes the self-weight of the foundation and the overlying soil: <b>V<sub>d</sub> = 300 kN/m</b> (concentric, vertical). The width is given: <b>B = 1.0 m</b>. The soil is homogeneous <b>sand</b>: γ = 18.5 kN/m³, φ = 28°, c = 0 kPa. The groundwater is deep. We design for the governing (just-adequate) condition: <b>V<sub>d</sub> = R<sub>d</sub></b>.
+08847fc	WE15
+e0033d5	=
+1a2ceb0	In the governing condition V<sub>d</sub> = R<sub>d</sub> = R<sub>k</sub>/γ<sub>R</sub>, so the required characteristic resistance is: R<sub>k</sub> = V<sub>d</sub>·γ<sub>R</sub> = 300·1.4 = <b>420 kN/m</b>
+0e2fc4e	2. Bearing resistance factors (φ = 28°)
+de1fe0d	N<sub>q</sub> = e<sup>π·tan φ</sup>·tan²(45°+φ/2) = <b>14.72</b>; &nbsp; N<sub>γ</sub> = 2·(N<sub>q</sub>−1)·tan φ = <b>14.59</b>. &nbsp; Strip footing → s = 1; vertical load → i = 1; c = 0 → the cohesion term vanishes.
+c2d02c0	3. The bearing resistance formula — now D is the unknown
+b598054	In homogeneous soil with deep groundwater q′ = γ·D and γ′ = γ; the load is concentric, so B′ = B:
+44b28e8	The width term does not depend on the depth: 0.5·γ·B·N<sub>γ</sub> = 0.5·18.5·1.0·14.59 = <b>135.0 kPa</b>
+d7cd3b0	The equation is <b>linear</b> in D (in WE9 it was quadratic in the width), so the depth can be expressed directly.
+0b55b00	4. The required depth
+c1b766a	5. Adopted value and check
+1f33f4d	The depth is rounded <b>up</b>, and the foundation base must also lie below the frost depth. Adopted value: <b>D = 1.1 m</b>.
+c228bdf	Check: R<sub>d</sub> = (135.0 + 18.5·1.1·14.72)·1.0/1.4 = <b>310.4 kN/m</b> &gt; V<sub>d</sub> = 300 kN/m ✓
+c3d0144	<b>Result:</b> the required foundation depth is D = 1.05 m <wbr>→ adopted <b>D = 1.1 m</b>; with this R<sub>d</sub> = 310.4 kN/m &gt; V<sub>d</sub> = 300 kN/m. ✓
+5ff5d36	<b>Lesson:</b> the depth appears only in the depth term (q′·N<sub>q</sub>), so deepening the foundation increases the bearing resistance in direct proportion. In reality a deeper foundation base also means a heavier footing and backfill; here that is already included in the given V<sub>d</sub>.
+ab060ce	WE15 — required foundation depth
+c5fa664	γ unit weight (kN/m³)
+6a31a3d	Homogeneous granular soil, c = 0; the groundwater is deep; V<sub>d</sub> = R<sub>d</sub>. The adopted depth: rounded up to 0.1 m, at least 0.8 m (frost depth).
+6b512c6	Worked Example 16 — Bearing failure and sliding in one task
+3b442db	Check the <b>pad footing</b> (B = 1.6 m, L = 1.8 m) against both <b>bearing failure and horizontal sliding</b> (both are GEO limit states, drained case). Column: b = l = 0.4 m; h = 1.2 m; t = 0.3 m; γ<sub>b</sub> = 25 kN/m³. Loads: <b>G<sub>z,k</sub> = 800 kN</b> (concentric) and a horizontal force <b>Q<sub>x,k</sub> = 80 kN</b> at the top of the footing (parallel to side B). The groundwater is deep. <b>Sand fill:</b> γ = 18 kN/m³ (t<sub>fill</sub> = 0.3 m). <b>Sandy gravel:</b> γ = 19 kN/m³, φ = 32°, c = 0 kPa. Cast-in-situ reinforced-concrete foundation: δ<sub>k</sub> = φ.
+4299118	WE16
+589d9a6	Pad footing (L = 1.8 m)
+0b76ca5	=
+4bbaf95	the horizontal force is parallel to side B
+9aad045	=
+285d504	Fill: G<sub>f,k</sub> = (B·L − b·l)·t·γ = (1.6·1.8 − 0.4·0.4)·0.3·18 = <b>14.69 kN</b>; &nbsp; Foundation: G<sub>b,k</sub> = B·L·h·γ<sub>b</sub> = 1.6·1.8·1.2·25 = <b>86.4 kN</b>
+ffbfa6a	G<sub>k</sub> = 800 + 14.69 + 86.4 = <b>901.1 kN</b>; &nbsp; V<sub>d</sub> = 1.35·901.1 = <b>1216.5 kN</b> &nbsp;<span style="color:var(--ink-mute)">(the horizontal force gives no vertical load)</span>
+fa54939	2. Bearing failure — eccentricity and effective foundation area
+0d79fc9	V<sub>k</sub> = G<sub>k</sub> = 901.1 kN; &nbsp; H<sub>k</sub> = Q<sub>x,k</sub> = 80 kN
+aef9922	B′ = 1.6 − 2·0.1065 = <b>1.387 m</b>; &nbsp; L′ = L = 1.8 m &nbsp;<span style="color:var(--ink-mute)">(B′ &lt; L′, so B′ is the smaller effective side)</span>
+2a03dce	3. q′ and γ′
+5d50d0c	4. Bearing resistance, shape and inclination factors (φ = 32°, c = 0)
+ab5e8f2	B′/L′ = 1.387/1.8 = 0.771 → s<sub>γ</sub> = 1 − 0.3·0.771 = <b>0.769</b>; &nbsp; s<sub>q</sub> = 1 + 0.771·sin 32° = <b>1.408</b>
+056381c	5. Bearing failure — resistance and verification
+5c65824	=
+847a123	R<sub>d</sub> = (R<sub>k</sub>/A′)·B′·L′/γ<sub>R</sub> = 1017·1.387·1.8/1.4 = <b>1814 kN</b> &gt; V<sub>d</sub> = 1216.5 kN → adequate (utilisation 67%).
+b41a194	6. Sliding — horizontal load and base friction
+4ebcc51	The horizontal load is variable: H<sub>d</sub> = γ<sub>Q</sub>·Q<sub>x,k</sub> = 1.5·80 = <b>120 kN</b>
+46ee93b	Base friction comes only from the permanent vertical load: V′<sub>k</sub> = G<sub>k</sub> = 901.1 kN. Cast-in-situ foundation → δ<sub>k</sub> = φ = 32° → tan δ<sub>k</sub> = <b>0.6249</b>; &nbsp; γ<sub>R;h</sub> = 1.1
+7835c3d	R<sub>d</sub> = V′<sub>k</sub>·tan δ<sub>k</sub>/γ<sub>R;h</sub> = (901.1·0.6249)/1.1 = <b>511.9 kN</b> &gt; H<sub>d</sub> = 120 kN → adequate (utilisation 23%).
+6849170	<span style="color:var(--ink-mute)">The earth pressures on the two sides of the footing are not taken into account here: the earth resistance on the front face is larger than the active earth pressure on the back, so neglecting both is on the safe side.</span>
+0b0dbab	7. Which check governs?
+713346f	Bearing failure: 67%; &nbsp; sliding: 23% → <b>bearing failure</b> governs; the footing is adequate in both checks.
+e51f18f	<b>Result:</b> bearing failure: R<sub>d</sub> = 1814 kN &gt; V<sub>d</sub> = 1216.5 kN ✓; &nbsp; sliding: R<sub>d</sub> = 511.9 kN &gt; H<sub>d</sub> = 120 kN ✓ <wbr>→ <b>ADEQUATE</b> in both checks.
+5494131	<b>Lesson:</b> the horizontal force appears twice: in the bearing check it causes eccentricity (B′) and load inclination (i factors), while in the sliding check it is the action itself. A footing carrying a horizontal force must therefore always be checked for both (see also the sliding checks in WE10 and WE11).
+c97218d	WE16 — bearing failure and sliding
+a477a08	GEO · bearing failure + sliding
+efbca3a	Q<sub>x,k</sub> horizontal (kN)
+e055026	Constants: b = l = 0.4 m; t = 0.3 m; h = 1.2 m; fill γ = 18 kN/m³; sandy gravel γ = 19 kN/m³, c = 0; γ<sub>b</sub> = 25 kN/m³; the groundwater is deep; γ<sub>R</sub> = 1.4; γ<sub>R;h</sub> = 1.1. The horizontal force is parallel to side B.
+35611b1	Worked Example 17 — Eccentricity limits: the kern and the contact pressure
+d0bf696	At the foundation base of the <b>strip footing</b> (B = 1.5 m) the characteristic vertical loads are <b>G<sub>z,k</sub> = 220 kN/m</b> and <b>Q<sub>z,k</sub> = 60 kN/m</b> (including the self-weights), and the moment about the centre line of the base is <b>M<sub>k</sub> = 95 kNm/m</b>. What is the eccentricity of the resultant? Compare it with the <b>limit of the kern (B/6)</b> and with the <b>B/3 limit</b>, establish the contact pressure distribution and calculate the <b>maximum contact pressure</b> (σ<sub>max</sub>).
+fffed41	WE17
+1696b79	=
+892bd7a	=
+8985857	Strip footing (L ≫ B) — contact pressure distribution
+bbd1402	=
+b8a4262	kern: e ≤ B/6
+54073b1	1. The resultant and the eccentricity
+16c8d52	V<sub>k</sub> = G<sub>z,k</sub> + Q<sub>z,k</sub> = 220 + 60 = <b>280 kN/m</b>
+0fe2434	2. The two limits
+8a04b56	The limit of the kern: B/6 = 1.5/6 = <b>0.25 m</b>; &nbsp; the largest permissible eccentricity: B/3 = 1.5/3 = <b>0.50 m</b>
+8508e1e	B/6 = 0.25 m &lt; e = 0.339 m &lt; B/3 = 0.50 m → the resultant is outside the kern but within the B/3 limit.
+135aaa3	3. Why is the distribution not trapezoidal?
+459cad3	With the formula for a linear (trapezoidal) distribution, the smaller edge pressure is: σ<sub>min</sub> = V<sub>k</sub>/B·(1 − 6·e/B) = 280/1.5·(1 − 6·0.3393/1.5) = <b>−66.7 kPa</b>
+2264722	A negative value would mean tension, but tension cannot be transferred between the base and the soil: the edge of the base in tension <b>lifts off</b> the soil, and a triangular pressure distribution develops over the part in compression.
+96a804a	4. The maximum contact pressure — triangular distribution
+fc3759e	The centroid of the triangle lies under the resultant, so the length of the part in compression is: 3·(B/2 − e) = 3·(0.75 − 0.3393) = <b>1.232 m</b> &nbsp;<span style="color:var(--ink-mute)">(82% of the base; the base lifts off over a 0.27 m wide strip)</span>
+8ec019c	σ<sub>max</sub> = 2·V<sub>k</sub>/[3·(B/2 − e)] = 2·280/1.232 = <b>454.5 kPa</b> &nbsp;<span style="color:var(--ink-mute)">(the trapezoidal formula would wrongly give 440 kPa)</span>
+edbfc39	5. Effective width for the bearing resistance calculation
+b741956	In the bearing failure check we use the effective width, symmetrical about the resultant: B′ = B − 2·e = 1.5 − 2·0.3393 = <b>0.821 m</b>
+26a33c6	<b>Result:</b> e = 0.339 m, i.e. B/6 &lt; e &lt; B/3: part of the base lifts off and the maximum contact pressure is <b>σ<sub>max</sub> = 454.5 kPa</b>. The eccentricity is still permissible, but bearing failure must be checked with the effective width B′ = 0.82 m.
+84dfebd	<b>Lesson:</b> if e ≤ B/6, the resultant is within the kern (the middle third of the base): the distribution is trapezoidal, σ<sub>max</sub> = V<sub>k</sub>/B·(1 + 6·e/B), and the whole base is in compression. If B/6 &lt; e ≤ B/3, part of the base lifts off and the distribution is triangular. If e &gt; B/3, the footing is not adequate as it is: a wider footing, or one shifted towards the load, is needed. Changing the moment in the mini calculator shows all three cases.
+a3175be	WE17 — eccentricity and contact pressure
+dd8bcf1	contact pressure
+758679b	=
+c70c92e	=
+d615390	M<sub>k</sub> moment (kNm/m)
+e8793ce	We work with characteristic values. The figure shows the contact pressure distribution: the green band is the kern (the middle third of the base), the dashed lines mark the B/3 limit.
+79d1eff	Worked Example 18 — Pad footing with two-way eccentricity
+8dac6cd	Check the <b>pad footing</b> (B = 2.2 m, L = 1.8 m) against bearing failure in the drained case. Column: b = l = 0.4 m; h = 1.2 m; t = 0.3 m; γ<sub>b</sub> = 25 kN/m³. Loads: <b>G<sub>z,k</sub> = 1000 kN</b> (concentric) and two permanent horizontal forces at the top of the footing: <b>H<sub>B,k</sub> = 90 kN</b> (parallel to side B) and <b>H<sub>L,k</sub> = 50 kN</b> (parallel to side L). The groundwater is deep. <b>Sand fill:</b> γ = 18 kN/m³ (t<sub>fill</sub> = 0.3 m). <b>Sandy gravel:</b> γ = 19 kN/m³, φ = 32°, c = 0 kPa. Because of the two horizontal forces the resultant is <b>eccentric in both directions</b>.
+4546343	WE18
+595df85	Figure — cross-section (direction B)
+44d67ad	sand fill · γ = 18 kN/m³
+58152a5	Pad footing (L = 1.8 m) — section in direction B
+a42aee8	=
+c8fb5db	Figure — plan view with the effective foundation area
+4bfeefe	=
+97a067b	resultant acts here
+9c6db0b	the green area is the effective foundation area
+a9de9db	=
+a0d43a6	Fill: G<sub>f,k</sub> = (B·L − b·l)·t·γ = (2.2·1.8 − 0.4·0.4)·0.3·18 = <b>20.52 kN</b>; &nbsp; Foundation: G<sub>b,k</sub> = B·L·h·γ<sub>b</sub> = 2.2·1.8·1.2·25 = <b>118.8 kN</b>
+1dc62ef	G<sub>k</sub> = 1000 + 20.52 + 118.8 = <b>1139.3 kN</b>; &nbsp; V<sub>d</sub> = 1.35·1139.3 = <b>1538.1 kN</b>
+962b3fa	2. Eccentricity in both directions
+5b55afa	V<sub>k</sub> = G<sub>k</sub> = 1139.3 kN; the lever arm of the horizontal forces about the foundation base is h = 1.2 m.
+4419719	e<sub>B</sub> = (H<sub>B,k</sub>·h)/V<sub>k</sub> = (90·1.2)/1139.3 = <b>0.0948 m</b> &nbsp;<span style="color:var(--ink-mute)">(less than B/6 = 0.367 m)</span>
+689bd06	e<sub>L</sub> = (H<sub>L,k</sub>·h)/V<sub>k</sub> = (50·1.2)/1139.3 = <b>0.0527 m</b> &nbsp;<span style="color:var(--ink-mute)">(less than L/6 = 0.300 m)</span>
+75e8528	The resultant is within the kern in both directions.
+7692b6a	3. The effective foundation area decreases in both directions
+676612b	Since L′ &lt; B′, in the formulas the <b>smaller</b> effective side (1.695 m) is the width; the ratio of the smaller to the larger side: 1.695/2.010 = <b>0.843</b>
+9c48404	4. Bearing resistance and shape factors (φ = 32°, c = 0)
+2276047	N<sub>q</sub> = <b>23.18</b>; &nbsp; N<sub>γ</sub> = <b>27.72</b>; &nbsp; c = 0 → the cohesion term vanishes. &nbsp; Horizontal base → b = 1.
+3804cd0	s<sub>γ</sub> = 1 − 0.3·0.843 = <b>0.747</b>; &nbsp; s<sub>q</sub> = 1 + 0.843·sin 32° = <b>1.447</b>
+b4f2641	5. Load inclination with the resultant of the two forces
+a96925a	H<sub>k</sub> = √(H<sub>B,k</sub>² + H<sub>L,k</sub>²) = √(90² + 50²) = <b>103.0 kN</b>; &nbsp; f = H<sub>k</sub>/V<sub>k</sub> = 103.0/1139.3 = <b>0.0904</b>
+97b7b3d	m = (2 + 0.843)/(1 + 0.843) = <b>1.543</b> &nbsp;<span style="color:var(--ink-mute)">(the larger of the exponents for the two directions, on the safe side)</span>
+c3b28ff	6. Resistance and verification
+05ed759	q′ = 18·0.3 + 19·1.2 = <b>28.2 kPa</b>; &nbsp; groundwater deep → γ′ = γ = <b>19 kN/m³</b>
+4f927e6	=
+14dea57	<b>Result:</b> R<sub>d</sub> = 2626 kN &gt; V<sub>d</sub> = 1538.1 kN <wbr>→ <b>ADEQUATE.</b> ✓ &nbsp; Utilisation: 59%.
+ff53ab8	<b>Lesson:</b> with two-way eccentricity the effective foundation area decreases in both directions, and in the formulas the smaller effective side is always the “width”. Load inclination is taken into account with the resultant of the two horizontal forces. Here the exponent was simplified by taking the larger value; the multi-layer calculator uses m = m<sub>L</sub>·cos²θ + m<sub>B</sub>·sin²θ, weighted according to the directions, so it gives a slightly larger R<sub>d</sub>.
+a40771a	WE18 — two-way eccentricity
+b85a1df	H<sub>B,k</sub> parallel to side B (kN)
+60f7c2a	H<sub>L,k</sub> parallel to side L (kN)
+80d73db	Constants: b = l = 0.4 m; t = 0.3 m; h = 1.2 m; fill γ = 18 kN/m³; sandy gravel γ = 19 kN/m³, c = 0; γ<sub>b</sub> = 25 kN/m³; the groundwater is deep. The horizontal forces are permanent.
+bdc8f38	WE12 — allowable variable load (Q = 180 kN/m)
+d74ea2a	WE13 — drained or undrained: which governs?
+dc565c7	WE15 — required foundation depth (D = 1.1 m)
+8be7197	Q<sub>max</sub> = (R<sub>d</sub> − 1.35·G<sub>k</sub>) / 1.5
+935d5e6	q′ overburden pressure
+5a3775f	allowable variable load &nbsp;(rounded down to the nearest 5 kN/m)
+aba96e0	NO RESERVE ✗
+a52d740	the permanent load alone already reaches the resistance: 1.35·G<sub>k</sub> = 
+63e2ec4	Undrained: σ<sub>t</sub> = (2 + π)·c<sub>u</sub> + q
+0215fb5	Undrained: R<sub>d,u</sub> = σ<sub>t</sub> · B′ / 1.4
+d964968	Drained: N<sub>q</sub> / N<sub>c</sub> / N<sub>γ</sub> (φ′=
+7feaece	Drained: R<sub>k</sub>/A′ = width + surcharge + cohesion
+d3d5396	Drained: R<sub>d,dr</sub> = R<sub>k</sub>/A′ · B′ / 1.4
+59a7abd	undrained (short-term)
+7bf7582	drained (long-term)
+3c27c00	Layer below the base: R<sub>k</sub>/A′ = width + surcharge
+d702a8f	Layer below the base: R<sub>d</sub>
+537294a	Fictitious footing: B* = B + Δz and q*′ = γ·D*
+4f94330	Fictitious footing: R*<sub>k</sub>/A* = width + surcharge + cohesion
+4fb01db	Fictitious footing: R*<sub>d</sub>
+59a15cf	below the base: R<sub>d</sub> = 
+7a051eb	 kN/m; &nbsp; on the soft layer: R*<sub>d</sub> = 
+e06f71c	Width term: 0.5·γ·B·N<sub>γ</sub>
+c3ba008	the width term alone is enough
+2f23114	R<sub>d</sub> with the adopted depth
+b6748b8	adopted foundation depth &nbsp;(rounded up, at least 0.8 m)
+eaadec9	s<sub>γ</sub> / s<sub>q</sub> shape factors
+ad7216d	i<sub>γ</sub> / i<sub>q</sub> inclination factors
+2994e9f	R<sub>k</sub>/A′ = width + surcharge
+e40175a	Bearing failure: R<sub>d</sub> = R<sub>k</sub> / 1.4
+30143bf	Sliding: R<sub>d</sub> = V′<sub>k</sub>·tan δ / γ<sub>R;h</sub>
+11860a5	Utilisation: bearing failure / sliding
+ce9400a	Governing check
+3d524e6	bearing failure
+e3e68c4	bearing failure: R<sub>d</sub> = 
+6b68003	 kN; &nbsp; sliding: R<sub>d</sub> = 
+ce8a618!	Length of the part in compression: 3·(B/2 − e)
+d7741cb	lifts off
+4dc7ccf	B/6 and B/3
+8ff19f6	 m and 
+5d33700	the resultant is within the kern: trapezoidal distribution, the whole base is in compression
+10049af	part of the base lifts off: triangular distribution; the eccentricity is still permissible
+224f042	the eccentricity is not permissible: a wider footing, or one shifted towards the load, is needed
+9ddd51f	e<sub>B</sub> and e<sub>L</sub>
+f4216c9	 — outside the kern
+526b679	m → i<sub>γ</sub> / i<sub>q</sub> inclination factors
+8e3ce86	Kern (middle third)
+3b6ea2d	The middle third of the base: if the resultant acts within it (e ≤ B/6), the whole base is in compression and the contact pressure distribution is trapezoidal (WE17).
+04d1acb	Contact pressure distribution
+56352ed	Taken as linear beneath a rigid footing: trapezoidal if e ≤ B/6; triangular if B/6 < e ≤ B/3, because the edge of the base in tension lifts off, and then σ<sub>max</sub> = 2·V<sub>k</sub> / [3·(B/2 − e)].
+d23c784	Two-way eccentricity
+7e3c6df	If the resultant is eccentric in both directions, both sides of the effective foundation area decrease (B′ = B − 2·e<sub>B</sub>, L′ = L − 2·e<sub>L</sub>), and in the formulas the smaller effective side is the width (WE18).
+c38ac7d	Allowable load
+2c27fcf	The largest load for which the footing is just adequate (V<sub>d</sub> = R<sub>d</sub>); the allowable value is always rounded down (WE12).
+e5d5dc2	Fictitious footing
+1f85966	A substitute footing assumed at the top of a deeper weak layer: because of the load spread its width is B* = B + Δz and its depth is D* = D + Δz; the weak layer is checked for this footing (WE14).
+b540a9a	Load spread (2 : 1)
+6453d26	A simplification: below the foundation base the contact pressure spreads at a slope of 2 : 1, so at a depth Δz it is distributed over a width B + Δz; the magnitude of the force does not change.
+0dd1093	Required foundation depth
+7af60d8	The D for which V<sub>d</sub> = R<sub>d</sub> exactly; the depth appears only in the depth term, so it follows from a linear equation and is then rounded up (WE15).

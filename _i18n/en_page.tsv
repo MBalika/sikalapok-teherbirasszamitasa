@@ -9,7 +9,6 @@ b2a5ad4	Determining the resistance of strip and pad footings against bearing fai
 0d1ef1b	<span><b>Course</b> Foundation Engineering BSc · BMEEOGMAT45</span>
 a98edaa	How to use this material
 f25bb54	<b>The calculation procedure</b> — the design workflow, then the complete formula for the <b>bearing resistance</b> of a shallow foundation against bearing failure for the <b>drained</b> and <b>undrained</b> cases, the treatment of the effective foundation area and the groundwater, the verification of adequacy, and finally the <b>sliding check</b> (drained and undrained).
-e024c3a	<b>Worked examples</b> — <b>11 examples</b> reconstructed from the practical material and derived step by step: drained and undrained strip and pad footings, concentric and eccentric, vertical and inclined loads, the effect and depth of groundwater, the effect of the direction of the horizontal force, the required foundation width, and the <b>sliding check</b> (drained and undrained) with passive earth resistance.
 56597dd	<b>Calculator</b> — a multi-layer, interactive calculator: any number of soil layers, strip or pad footing, eccentric and horizontal loads, groundwater; the program computes the drained and the undrained design resistance R<sub>d</sub> and the sliding check at the same time, derived step by step. The model can be rotated in 3D, and the data of the worked examples can be loaded with one click.
 270747b	1. The calculation procedure
 0c39f92	Designing a shallow foundation consists of successive, interdependent steps. This chapter details the theory of two of them — <b>bearing resistance (bearing failure)</b> and <b>sliding</b> — for both the drained and the undrained case.
@@ -238,7 +237,6 @@ fea08e4	Cohesion c <span class="v" id="kp-v6c"></span>
 85856f6	<b>Vertical load on an inclined base:</b> V also has a <b>component parallel to the foundation base</b> (H = V·sin α), which the load-inclination factors i account for — the b factors additionally express the effect of the inclined plane itself. In the calculation V and H always mean the components perpendicular and parallel to the foundation base (see WE7).
 cc656a5	<b>In summary:</b> the three terms of the formula are the three resisting effects (soil weight, overburden, cohesion); the N factors account for the geometry of the mechanism, the s factors for its three-dimensional nature, the i factors for the mechanism shrinking under an inclined load, and the b factors for the inclined foundation base. In the calculator you can see all of this together, step by step.
 8452c38	Worked examples
-fb6ae9c	<b>11</b> worked examples derived in detail from the practical material — drained and undrained strip and pad footings, concentric and eccentric, vertical and inclined loads, the effect and depth of groundwater, the effect of the direction of the horizontal force, the required foundation width, and the sliding check (drained and undrained) with passive earth resistance. Each example comes with a figure reconstructed from the practical material and a step-by-step solution.
 45ffd8a	Worked Example 1 — Checking a drained strip footing
 76523fd	Task
 cbe3d6c	WE1
